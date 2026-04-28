@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <!-- Meta headers for SEO -->
+<meta name="author" content="">
+<meta name="generator" content="EDGP - Django Static Blog Generator">
+    <title>Python3实现埃筛求素数 - 我的博客</title>
+    <link rel="stylesheet" href="../../static/css/main.css">
+    
+<link rel="stylesheet" href="../../static/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../static/css/highlight.css">
+
+</head>
+<body>
+    <!-- site_templates/components/navbar.html -->
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="../../index.html" class="navbar-brand">我的博客</a>
+    <div class="navbar-actions">
+      <button class="theme-toggle" onclick="toggleTheme()" title="切换主题">
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+      <button class="navbar-toggle" onclick="toggleMenu()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12h18M3 6h18M3 18h18"></path>
+        </svg>
+      </button>
+    </div>
+    <ul class="navbar-menu" id="navMenu">
+      <li><a href="../../index.html">首页</a></li>
+      <li><a href="../../posts.html">博文</a></li>
+      <li><a href="../../archive.html">归档</a></li>
+      <li><a href="../../tags/index.html">标签</a></li>
+      <li><a href="../../moments.html">说说</a></li>
+      <li><a href="../../friends.html">友链</a></li>
+      <li><a href="../../about.html">关于</a></li>
+    </ul>
+  </div>
+</nav>
+    
+    
+<main class="container" style="padding-top: 3rem; padding-bottom: 3rem;">
+    <article class="post-detail">
+        <header class="post-header">
+            <h1 class="post-title">Python3实现埃筛求素数</h1>
+            
+            <div class="post-meta">
+                <span class="post-meta-item">
+                    <svg class="post-meta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    2020 年 10 月 24 日
+                </span>
+                
+                <a href="../../categories/yu-yan-xue-xi.html" class="post-meta-item category">
+                    <svg class="post-meta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    语言学习
+                </a>
+                
+                
+                
+                <a href="../../tags/python.html" class="post-meta-item tag">python</a>
+                
+                <a href="../../tags/shu-lun.html" class="post-meta-item tag">数论</a>
+                
+                
+            </div>
+            
+            
+        </header>
+        
+        <div class="post-content">
+            <p>最近在精进Python，发现Python的语言特性使它能简洁优雅的描述埃筛求素数的过程，所以写篇博做个记录。</p>
+<h2>原理</h2>
+<p>更详细的内容可以参考我的<a rel="noreferrer noopener" aria-label="这篇（在新窗口打开）" href="../../posts/2020/shu-lun-zhi-su-shu-shai.html" target="_blank">这篇</a>博文，这里只做一个简略的介绍。</p>
+<p>筛法，顾名思义，用数去筛选。具体流程是这样的：</p>
+<ol><li>对于所有待选整数：2,3,4,5,6,7,8,9,10.....</li><li>选择第一个素数2，筛掉它所有的倍数得到：<br> 2,3,5,7,9,11,13,15.....</li><li>接着用下一个数3，根据步骤2可以知道这“下一个数一定是素数”，用它继续筛掉自己的倍数：<br>2,3,5,7,11,13,17.....</li><li>重复这个步骤筛下去，剩下的就全是素数了</li></ol>
+<h2>具体实现</h2>
+<h3>完整代码</h3>
+<div class="highlight"><pre><span></span><span class="c1"># 构造一个奇数生成器</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_odd_iter</span><span class="p">():</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">n</span> <span class="o">+=</span> <span class="mi">2</span>
+        <span class="k">yield</span> <span class="n">n</span>
+
+<span class="c1"># 构造筛选器</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_not_divsible</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">return</span> <span class="k">lambda</span> <span class="n">x</span> <span class="p">:</span> <span class="n">x</span> <span class="o">%</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">0</span>
+
+<span class="c1"># 筛法素数生成器</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_find_prime</span><span class="p">():</span>
+    <span class="k">yield</span> <span class="mi">2</span> <span class="c1"># 返回第一个素数&quot;2&quot;</span>
+    <span class="n">it</span> <span class="o">=</span> <span class="n">_odd_iter</span><span class="p">()</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">it</span><span class="p">)</span>
+        <span class="k">yield</span> <span class="n">n</span>
+        <span class="n">it</span> <span class="o">=</span> <span class="nb">filter</span><span class="p">(</span><span class="n">_not_divsible</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">it</span><span class="p">)</span> <span class="c1"># 根据filter不断产生新的素数</span>
+
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">_find_prime</span><span class="p">():</span>
+    <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="mi">100</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+</pre></div>
+<h3>分块介绍</h3>
+<h4>奇数生成器</h4>
+<p>在Python中，有一种特殊的语法叫做生成器。在此前我们知道可以通过列表生成式</p>
+<div class="highlight"><pre><span></span><span class="n">L</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">100</span><span class="p">)]</span>
+</pre></div>
+<p>来得到一个满足条件的数组，但这种方式得到的序列是有限且长度固定的，很多时候访问起来并不灵活，比如我需要数列中的(n, n+1, n+2)项。于是Python定义了<strong>生成器</strong>这种有意思的小玩意。</p>
+<p>生成器就是针对这种<em>整个序列能够通过特定算法推算出来</em>的情况而定义的一种 一边循环一边计算的机制 ，它能够大量节省空间并简化代码。</p>
+<p>上述生成式只需要稍加修改就能变成一个生成器：</p>
+<div class="highlight"><pre><span></span><span class="n">g</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">100</span><span class="p">))</span>
+</pre></div>
+<p>对于一个函数，可以用<strong>yield</strong>关键字替代return，从而使整个函数变为一个更复杂的生成器，就像我们上文中定义的_odd_iter()一样：</p>
+<div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">_odd_iter</span><span class="p">():</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">n</span> <span class="o">+=</span> <span class="mi">2</span>
+        <span class="k">yield</span> <span class="n">n</span>
+</pre></div>
+<p>我们就可以使用它来方便地、连续不断地生成奇数了。而在埃筛中，这么做是因为所有的偶数都被第一个素数“2”筛掉了。在我们已知这个大前提的情况下，只去生成偶数会让整个流程变得更直观。</p>
+<h4>筛选器</h4>
+<div class="highlight"><pre><span></span><span class="c1"># 构造筛选器</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_not_divsible</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">return</span> <span class="k">lambda</span> <span class="n">x</span> <span class="p">:</span> <span class="n">x</span> <span class="o">%</span> <span class="n">n</span> <span class="o">&gt;</span> <span class="mi">0</span>
+</pre></div>
+<p>lambda是Python中用来创建匿名函数的方法。它是一个拥有独立命名空间、函数体比传统def函数简洁很多的表达式。</p>
+<p>不难读懂，_not_divsible()方法也是一个生成器，他会挑选(生成)出所有无法被n整除的数，也就是埃筛中“无法被筛去的数 ”。</p>
+<h4>函数主体</h4>
+<div class="highlight"><pre><span></span><span class="c1"># 筛法素数生成器</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_find_prime</span><span class="p">():</span>
+    <span class="k">yield</span> <span class="mi">2</span> <span class="c1"># 返回第一个素数&quot;2&quot;</span>
+    <span class="n">it</span> <span class="o">=</span> <span class="n">_odd_iter</span><span class="p">()</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">it</span><span class="p">)</span>
+        <span class="k">yield</span> <span class="n">n</span>
+        <span class="n">it</span> <span class="o">=</span> <span class="nb">filter</span><span class="p">(</span><span class="n">_not_divsible</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">it</span><span class="p">)</span> <span class="c1"># 根据filter不断产生新的素数</span>
+</pre></div>
+<p>首先返回第一个素数2，然后筛掉所有偶数，接着通过不断的循环去更新迭代器，让它能满足筛法原理中“不断筛掉合数”的条件。</p>
+        </div>
+        
+        <footer class="post-footer" style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--color-border); color: var(--color-text-secondary); font-size: 0.875rem;">
+            <p>本文作者：博主</p>
+            <p>原文链接：<a href="../../posts/2020/python3shi-xian-ai-shai-qiu-su-shu.html">../../posts/2020/python3shi-xian-ai-shai-qiu-su-shu.html</a></p>
+        </footer>
+    </article>
+    
+    <nav class="post-nav">
+    
+    <a href="../../posts/2020/poj3278-catch-that-cow.html" class="post-nav-item prev">
+        <span class="post-nav-label">← 上一篇</span>
+        <span class="post-nav-title">poj3278：Catch That Cow</span>
+    </a>
+    
+
+    
+    <a href="../../posts/2020/poj1068-parencodings.html" class="post-nav-item next">
+        <span class="post-nav-label">下一篇 →</span>
+        <span class="post-nav-title">poj1068：Parencodings</span>
+    </a>
+    
+</nav>
+
+</main>
+
+    
+    <!-- site_templates/components/footer.html -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-links">
+      
+      
+    </div>
+    <p>© 我的博客. Powered by Django & GitHub Pages.</p>
+  </div>
+</footer>
+    
+    <script src="../../static/js/main.js"></script>
+    
+<script src="../../static/vendor/katex/katex.min.js"></script>
+<script src="../../static/vendor/mermaid/mermaid.min.js"></script>
+<script>
+    // 初始化 Mermaid
+    if (typeof mermaid !== 'undefined') {
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    }
+    
+    // 渲染 KaTeX 公式
+    document.querySelectorAll('.katex-display').forEach(function(el) {
+        if (typeof katex !== 'undefined') {
+            katex.render(el.textContent, el, { displayMode: true, throwOnError: false });
+        }
+    });
+</script>
+
+</body>
+</html>

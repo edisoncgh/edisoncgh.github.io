@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <!-- Meta headers for SEO -->
+<meta name="author" content="">
+<meta name="generator" content="EDGP - Django Static Blog Generator">
+    <title>#专题训练 - 我的博客</title>
+    <link rel="stylesheet" href="../static/css/main.css">
+    
+</head>
+<body>
+    <!-- site_templates/components/navbar.html -->
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="../index.html" class="navbar-brand">我的博客</a>
+    <div class="navbar-actions">
+      <button class="theme-toggle" onclick="toggleTheme()" title="切换主题">
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+      <button class="navbar-toggle" onclick="toggleMenu()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12h18M3 6h18M3 18h18"></path>
+        </svg>
+      </button>
+    </div>
+    <ul class="navbar-menu" id="navMenu">
+      <li><a href="../index.html">首页</a></li>
+      <li><a href="../posts.html">博文</a></li>
+      <li><a href="../archive.html">归档</a></li>
+      <li><a href="../tags/index.html">标签</a></li>
+      <li><a href="../moments.html">说说</a></li>
+      <li><a href="../friends.html">友链</a></li>
+      <li><a href="../about.html">关于</a></li>
+    </ul>
+  </div>
+</nav>
+    
+    
+<!-- 页面头部 -->
+<header class="page-header">
+    <h1 class="page-title">#专题训练</h1>
+    <p class="page-description">共 5 篇文章</p>
+</header>
+
+<!-- 主内容区 -->
+<main class="container" style="padding-bottom: 3rem;">
+    <div class="post-list">
+        
+        <article class="post-card">
+            <h2 class="post-card-title">
+                <a href="../posts/2020/zhuan-ti-xun-lian-zheng-he.html">专题训练整合</a>
+            </h2>
+            <div class="post-card-meta">
+                <span class="post-card-meta-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    2020-09-07
+                </span>
+                
+                <a href="../categories/zuo-ti.html" class="category">做题</a>
+                
+            </div>
+            <p class="post-card-excerpt">为了提升自己的码力，我会去做一些LeetCode上的专题练习，我认为它们都很有价值，于是专门开一篇文章来记录我刷专题的痕迹。 以下内容按时间升序排列。 dp专题训练查找表类算法专题训练二叉树专题训练数组与字符串专题训练 </p>
+            <div class="post-card-footer">
+                <div class="tags">
+                    
+                    <a href="../tags/zhuan-ti-xun-lian.html" class="tag">专题训练</a>
+                    
+                </div>
+                <a href="../posts/2020/zhuan-ti-xun-lian-zheng-he.html" class="btn btn-secondary">阅读全文 →</a>
+            </div>
+        </article>
+        
+        <article class="post-card">
+            <h2 class="post-card-title">
+                <a href="../posts/2020/leetcodezhuan-ti-xun-lian-shu-zu-he-zi-fu-chuan.html">LeetCode专题训练：数组和字符串</a>
+            </h2>
+            <div class="post-card-meta">
+                <span class="post-card-meta-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    2020-09-07
+                </span>
+                
+                <a href="../categories/zuo-ti.html" class="category">做题</a>
+                
+            </div>
+            <p class="post-card-excerpt">传送门 之前忙着开学，有相当一段时间没有做题了，实在是罪过... 数组 t1寻找数组的中心索引 找到数组中的一个位置，这个位置之前的所有元素和等于这个位置之后的所有元素和。如果没有就返回-1。 感觉思路有点滑动窗口的味道。维护两个变量lsum与rsum，分别表示当前位置左边的元素和与右边的元素和，然后根据题意O(n)遍历判断就行了。 ```cpp class Solution { public: int pivotIndex(vector&amp; nums) { int rsum = 0, lsum = 0; const int n = nums.size(); if(n == 0) return -1; for(auto&amp; el: nums) rsum += el; rsum -= nums[0]; if(rsum == 0) return …</p>
+            <div class="post-card-footer">
+                <div class="tags">
+                    
+                    <a href="../tags/zhuan-ti-xun-lian.html" class="tag">专题训练</a>
+                    
+                    <a href="../tags/zi-fu-chuan.html" class="tag">字符串</a>
+                    
+                    <a href="../tags/shu-zu.html" class="tag">数组</a>
+                    
+                </div>
+                <a href="../posts/2020/leetcodezhuan-ti-xun-lian-shu-zu-he-zi-fu-chuan.html" class="btn btn-secondary">阅读全文 →</a>
+            </div>
+        </article>
+        
+        <article class="post-card">
+            <h2 class="post-card-title">
+                <a href="../posts/2020/leetcodezhuan-ti-xun-lian-er-cha-shu.html">LeetCode专题训练-二叉树</a>
+            </h2>
+            <div class="post-card-meta">
+                <span class="post-card-meta-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    2020-08-19
+                </span>
+                
+                <a href="../categories/zuo-ti.html" class="category">做题</a>
+                
+            </div>
+            <p class="post-card-excerpt">这次要记录的是做leetbook：二叉树的经历，这是一本很小的book，所以决定用一晚上的时间做完。传送门 树的遍历 t1 二叉树的先序遍历 常规操作，简单题要做难，所以考虑用多种方法来写。 递归法 最常规的递归法，按照根-&amp;gt;左-&amp;gt;右的顺序来写就可以了。 ```cpp class Solution { public: void solve(TreeNode*root, vector&amp; a) { if(root == NULL) return; a.push_back(root-&gt;val); solve(root-&gt;left, a); solve(root-&gt;right, a); } vector preorderTraversal(TreeNode* root) { vector ans; solve(root, ans); return ans; } }; ``` 迭代法 迭代法是用栈模拟递归的操作。因为栈具有先入后弹的特性，所以优先压右儿子进栈。 ```cpp class Solution …</p>
+            <div class="post-card-footer">
+                <div class="tags">
+                    
+                    <a href="../tags/zhuan-ti-xun-lian.html" class="tag">专题训练</a>
+                    
+                    <a href="../tags/er-cha-shu.html" class="tag">二叉树</a>
+                    
+                    <a href="../tags/shua-ti.html" class="tag">刷题</a>
+                    
+                </div>
+                <a href="../posts/2020/leetcodezhuan-ti-xun-lian-er-cha-shu.html" class="btn btn-secondary">阅读全文 →</a>
+            </div>
+        </article>
+        
+        <article class="post-card">
+            <h2 class="post-card-title">
+                <a href="../posts/2020/leetcodezhuan-ti-xun-lian-cha-zhao-biao-lei-suan-fa.html">LeetCode专题训练：查找表类算法</a>
+            </h2>
+            <div class="post-card-meta">
+                <span class="post-card-meta-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    2020-08-13
+                </span>
+                
+                <a href="../categories/zuo-ti.html" class="category">做题</a>
+                
+            </div>
+            <p class="post-card-excerpt">LeetBook传送门 LeetCode最近一次更新中更新了大量高质量的LeetBook，做起来很舒心，于是打算开一些博文来记录我刷Book的经历。 集合set的使用 t1两个数组的交集 求两个集合的交集，重复元素计算一次。 思路很简单，C++里set元素具有唯一性，所以用两个set给两个数组去重再求交集即可。 ```cpp class Solution { public: vector intersection(vector&amp; nums1, vector&amp; nums2) { setset1; setset2; vector ans; for(int i = 0; i &lt; nums1.size(); i++) set1.insert(nums1[i]); for(int i = 0; i &lt; nums2.size(); i++) set2.insert(nums2[i]); set_intersection(set1.begin(), set1.end(), set2.begin(), set2.end(), back_inserter(ans)); return …</p>
+            <div class="post-card-footer">
+                <div class="tags">
+                    
+                    <a href="../tags/hash.html" class="tag">hash</a>
+                    
+                    <a href="../tags/zhuan-ti-xun-lian.html" class="tag">专题训练</a>
+                    
+                    <a href="../tags/shua-ti.html" class="tag">刷题</a>
+                    
+                </div>
+                <a href="../posts/2020/leetcodezhuan-ti-xun-lian-cha-zhao-biao-lei-suan-fa.html" class="btn btn-secondary">阅读全文 →</a>
+            </div>
+        </article>
+        
+        <article class="post-card">
+            <h2 class="post-card-title">
+                <a href="../posts/2020/dpwan-quan-zhang-wo-ji-hua.html">dp完全掌握计划</a>
+            </h2>
+            <div class="post-card-meta">
+                <span class="post-card-meta-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    2020-07-25
+                </span>
+                
+                <a href="../categories/zuo-ti.html" class="category">做题</a>
+                
+            </div>
+            <p class="post-card-excerpt">动态规划是一个非常非常重要的算法。众所周知LeetCode周赛中十hard九dp，接触算法那么多年，动态规划始终没有做到完全的掌握，趁着这月LeetCode周赛的主题是dp，也争取完全掌握这门 算法。 内容会不定期更新，初步目标二十道，由易到难。 LeetCode-121:买卖股票的最佳时机 传送门 lc上的dp老题了，其实它只是借用了dp思想而已，和传统的dp有一点点差别。 首先考虑暴力做法。题意不难理解，找出数组中差值最大的两个数，输出他们的差值，要求较小数的下标要小于较大数。那么可以很简洁的写出一个直译： ```cpp class Solution { public: int maxProfit(vector&amp; prices) { int n = prices.size(); int ans = 0; for(int i = 0; i &lt; n; i++) for(int j = i; j &lt; n; j++) ans = max(prices[j]-prices[i], ans); return …</p>
+            <div class="post-card-footer">
+                <div class="tags">
+                    
+                    <a href="../tags/zhuan-ti-xun-lian.html" class="tag">专题训练</a>
+                    
+                    <a href="../tags/shua-ti.html" class="tag">刷题</a>
+                    
+                    <a href="../tags/dong-tai-gui-hua.html" class="tag">动态规划</a>
+                    
+                </div>
+                <a href="../posts/2020/dpwan-quan-zhang-wo-ji-hua.html" class="btn btn-secondary">阅读全文 →</a>
+            </div>
+        </article>
+        
+    </div>
+</main>
+
+    
+    <!-- site_templates/components/footer.html -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-links">
+      
+      
+    </div>
+    <p>© 我的博客. Powered by Django & GitHub Pages.</p>
+  </div>
+</footer>
+    
+    <script src="../static/js/main.js"></script>
+    
+</body>
+</html>

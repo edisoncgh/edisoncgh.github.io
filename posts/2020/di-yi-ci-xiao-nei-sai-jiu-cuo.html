@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <!-- Meta headers for SEO -->
+<meta name="author" content="">
+<meta name="generator" content="EDGP - Django Static Blog Generator">
+    <title>第一次校内赛纠错 - 我的博客</title>
+    <link rel="stylesheet" href="../../static/css/main.css">
+    
+<link rel="stylesheet" href="../../static/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../static/css/highlight.css">
+
+</head>
+<body>
+    <!-- site_templates/components/navbar.html -->
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="../../index.html" class="navbar-brand">我的博客</a>
+    <div class="navbar-actions">
+      <button class="theme-toggle" onclick="toggleTheme()" title="切换主题">
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+      <button class="navbar-toggle" onclick="toggleMenu()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12h18M3 6h18M3 18h18"></path>
+        </svg>
+      </button>
+    </div>
+    <ul class="navbar-menu" id="navMenu">
+      <li><a href="../../index.html">首页</a></li>
+      <li><a href="../../posts.html">博文</a></li>
+      <li><a href="../../archive.html">归档</a></li>
+      <li><a href="../../tags/index.html">标签</a></li>
+      <li><a href="../../moments.html">说说</a></li>
+      <li><a href="../../friends.html">友链</a></li>
+      <li><a href="../../about.html">关于</a></li>
+    </ul>
+  </div>
+</nav>
+    
+    
+<main class="container" style="padding-top: 3rem; padding-bottom: 3rem;">
+    <article class="post-detail">
+        <header class="post-header">
+            <h1 class="post-title">第一次校内赛纠错</h1>
+            
+            <div class="post-meta">
+                <span class="post-meta-item">
+                    <svg class="post-meta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    2020 年 03 月 24 日
+                </span>
+                
+                <a href="../../categories/zuo-ti.html" class="post-meta-item category">
+                    <svg class="post-meta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    做题
+                </a>
+                
+                
+                
+                <a href="../../tags/wang-sai.html" class="post-meta-item tag">网赛</a>
+                
+                
+            </div>
+            
+            
+        </header>
+        
+        <div class="post-content">
+            <p>这么水的校内赛居然能卡掉五道，真是人间奇葩，能给自己气死。</p>
+<h3>D-矩阵</h3>
+<p><strong>题面</strong><br>体育老师觉得继续刁难小R不太好，所以他对小R发起了“扣平时分”威胁！<br>这一次他和之前不一样了，让所有同学站成一个矩形，然后他会随机点一个人，被点中的人的那一行和那一列上的所有人都会加上一个值，经过若干次点名之后，老师想让小R告诉他，数值最大的和最小的相差多少？</p>
+<p><strong>输入</strong><br>第一行输入三个整数n（表示矩阵的行数），m（表示矩阵的列数）和q（表示老师点名的次数）。<br>之后q行，每行三个整数（x，y，val），x和y表示被点名同学的坐标，val表示加上的值。</p>
+<p><strong>输出</strong><br>输出一行，表示最大和最小相差的值。 </p>
+<p><strong>样例</strong></p>
+<pre class="wp-block-preformatted">样例输入
+3 3 3 
+1 1 1 
+2 2 2 
+3 3 3 </pre>
+<pre class="wp-block-preformatted">样例输出
+4</pre>
+<p><strong>数据范围</strong><br> 1&nbsp;&lt;=&nbsp;x&nbsp;&lt;=&nbsp;n&nbsp;&lt;=&nbsp;2000<br>&nbsp;1&nbsp;&lt;=&nbsp;y&nbsp;&lt;=&nbsp;m&nbsp;&lt;=&nbsp;2000<br>&nbsp;-1000000&nbsp;&lt;=&nbsp;val&nbsp;&lt;=&nbsp;1000000<br>0&nbsp;&lt;=&nbsp;q&nbsp;&lt;=&nbsp;10000 </p>
+<p>基础模拟题，没什么好说的。需要注意的点是对于每一个被查询的点(x,y)需要预先减去一个v值，不然会重复计算，赛时就死在这，fo了。</p>
+<pre class="wp-block-code"><code>#include &lt;cmath>
+#include &lt;cstdio>
+#include &lt;cstring>
+#include &lt;iostream>
+#include &lt;algorithm>
+
+#define get(x) scanf("%d", &amp;x)
+#define lget(x) scanf("%lld", &amp;x)
+#define set(a,b) memset(a, b, sizeof(a))
+#define rep(a, b, c) for (int a = b; a &lt;= c; a++)
+
+using namespace std;
+
+const int INF = 0X7F7F7F7F;
+const int LIM = 2005;
+
+long long a[LIM][LIM];
+int n, m, q;
+int x, y;
+long long v;
+
+void plu(int x, int y, int v)
+{
+	rep(i, 1, n) a[i][y] += v;
+	rep(i, 1, m) a[x][i] += v;
+}
+
+long long find()
+{
+	long long ma = 0;
+	long long mi = 1e9;
+	rep(i, 1, n) rep(j, 1, m)
+	{
+		ma = max(ma, a[i][j]);
+		mi = min(mi, a[i][j]);
+	}
+	return ma - mi;
+}
+
+int main()
+{
+	get(n); get(m); get(q);
+	while (q--)
+	{
+		get(x); get(y); get(v);
+		a[x][y] -= v; //去重
+		plu(x, y, v);
+		printf("%lld",  find());
+	}
+	return 0;
+}</code></pre>
+<h3>E-分组</h3>
+<p><strong>题面</strong><br>期末要到了，体育老师终于要做一回好人了，他想让大家放松一下，决定权落到了小R手里。<br>老师想到了一个游戏，让所有人都参与，但是怎么分组问题就来了，他既想每个组男女生一样多，也想分的组最多。<br>如果小R分错了，那这次体育课怕是要换成数学课了。<br>每个组分多少人合适？男女比例如何？又分了多少个组？</p>
+<p><strong>输入</strong><br>输入一行，两个整数n，m&nbsp;分别表示全班男生人数和女生人数。 <br>(0&lt;=n,m&lt;= 10000000)</p>
+<p><strong>输出</strong><br>如果存在分组的方式，输出一行，四个整数a，b，c，d。分别表示每组的人数，男女生比例（最简比例形式），分的组数。<br>如果不存在，输出"There&nbsp;is&nbsp;no&nbsp;grouping&nbsp;method!"（输出数据不含引号）。</p>
+<p><strong>样例数据</strong></p>
+<pre class="wp-block-preformatted">样例输入
+48 56 </pre>
+<pre class="wp-block-preformatted">样例输出
+13 6 7 8 </pre>
+<p>就很简单的gcd，取mgcd=gcd(n,m)，这个mgcd就是分的组数。至于赛时很多铁汁纠结的男或女为0的情况，则可以用与运算来判断是否存在0。</p>
+<p>这题漏掉的原因是我觉得太简单先去A后面的，没想到被杨辉三角卡了一年，服气。</p>
+<pre class="wp-block-code"><code>#include &lt;cmath>
+#include &lt;cstdio>
+#include &lt;cstring>
+#include &lt;iostream>
+#include &lt;algorithm>
+
+#define get(x) scanf("%d", &amp;x)
+#define lget(x) scanf("%lld", &amp;x)
+#define set(a,b) memset(a, b, sizeof(a))
+#define rep(a, b, c) for (int a = b; a &lt;= c; a++)
+
+using namespace std;
+
+const int INF = 0X7F7F7F7F;
+
+int gcd(int a, int b)
+{
+    return !b ? a : gcd(b, a%b);
+}
+
+int n, m;
+int mgcd;
+
+int main()
+{
+	get(n); get(m);
+	mgcd = gcd(n, m);
+	if(m &amp; n)  printf("%d %d %d %d", (n+m)/mgcd, n/mgcd, m/mgcd, mgcd);
+	else cout &lt;&lt; "There is no grouping method!";
+	return 0;
+} </code></pre>
+<h3>F-体育课or数学课？</h3>
+<p><strong>题面</strong><br>小R想提高自己数学能力，体育课上，故意分错了组队，成为了大家的公敌。<br>数学课上，老师想让大家了解杨辉三角的构造原理，如果有人能回答出杨辉三角的第n行m列的数字是什么，那这次课还是可以继续回去上体育课的。<br>这个问题也太难了吧，为了让大家原谅自己，小R毅然挺身而出，回答了老师的每一次询问。小R的答案是多少？</p>
+<p><strong>输入</strong><br>输入一行，一个整数n，表示老师的询问次数。<br>接下来n行，每行两个整数x，y。表示老师询问的坐标。<br>1 &lt;= n &lt;= 10000000，1 &lt;= x, y &lt;= 2000</p>
+<p><strong>输出</strong><br>输出n行，每行一个整数，表示小R的回答。<br>由于输出的数可能很大，只需输出结果对&nbsp;15905368710取模就行<br>如果老师询问不存在输出"No problem"（输出数据不含引号）。</p>
+<p><strong>样例数据</strong></p>
+<pre class="wp-block-preformatted">样例输入
+5 
+1 1 
+3 2 
+3 4 
+4 2 
+6 3 </pre>
+<pre class="wp-block-preformatted">样例输出
+1 
+2 
+No problem 
+3 
+10 </pre>
+<p>能被杨辉三角卡将近一个小时也是滑天下之大稽，最开始写组合数写了半天，然后发现这题要模大数，又换暴力，暴力死活re，疯狂debug又继续疯狂re，最后就炸了。</p>
+<p><strong>[图片缺失]</strong> 原图：<a href="https://www.edisoncgh.com/wp-content/uploads/2020/03/2020032316380197.png">https://www.edisoncgh.com/wp-content/uploads/2020/03/2020032316380197.png</a></p><figcaption>传说中的疯狂RE</figcaption></figure>
+<p>其实到现在也不知道为什么会re，重写了一遍代码，清爽多了也就过了。</p>
+<pre class="wp-block-code"><code>#include &lt;cmath>
+#include &lt;cstdio>
+#include &lt;cstring>
+#include &lt;iostream>
+#include &lt;algorithm>
+
+#define get(x) scanf("%d", &amp;x)
+#define lget(x) scanf("%lld", &amp;x)
+#define set(a,b) memset(a, b, sizeof(a))
+#define rep(a, b, c) for (int a = b; a &lt;= c; a++)
+
+using namespace std;
+
+const int INF = 0X7F7F7F7F;
+const int LIM = 3005;
+const long long MOD = 15905368710;
+
+int t, n, x, y;
+long long a[LIM][LIM];
+
+int main()
+{
+	get(t);
+	a[1][1] = 1;
+	rep(i, 2, 2000) rep(j, 1, i)
+		a[i][j] = (a[i-1][j-1] % MOD + a[i-1][j] % MOD) % MOD;
+    rep(i, 1, t)
+    {
+    	get(x);get(y);
+    	if(y > x) printf("No problem\n");
+    	else printf("%lld\n", a[x][y]);
+    }
+    return 0;
+}</code></pre>
+<h3>H-几何</h3>
+<p><strong>题面</strong><br> 小R沉迷于数学作业无法自拔，导致他又忘记了今天有体育课的事情，好吧，现在还不迟，还剩最后一道题目他就写完作业啦，跑过去上体育课还不算太迟最多被罚着跑跑圈的样子，说到跑圈，因为体育老师已经不满足让他按照操场跑圈了，而是规定了操场上的三棵树，要求他每一次都需要绕着一棵树跑完一圈之后跑到下一棵树，而且必须要求绕树跑的时候跑步轨迹为以三棵树为圆心的圆，哇体育老师也太变态了，体育老师想知道什么时候可以使得小R的跑步路径最长呢？聪明的你一定知道是三个圆相互外切的时候，但操场上有那么多的树要怎么选呀，聪明的你帮体育老师选一下满足条件的树吧，但是你只知道一些树之间的距离，但是这也难不到你的！ </p>
+<p><strong>输入</strong><br>输入一行为三个正整数，表示树之间的距离，均不超过1e9 </p>
+<p><strong>输出</strong><br>如果三个距离不能构成三角形，则输出“No triangles”<br>如果三条边能构成三角形但不能画出符合要求的圆形的路径，输出“No”<br>否则输出一行“Yes”然后在第二行输出一组方案，按升序给出三个圆形路径的半径，保留两位小数</p>
+<p><strong>样例数据</strong></p>
+<pre class="wp-block-preformatted">样例输入
+2 3 3</pre>
+<pre class="wp-block-preformatted">样例输出
+Yes 
+1.00 1.00 2.00 </pre>
+<p>很简单的三元一次，而且系数一定为1。赛时想复杂了，套了个用矩阵消元做的三元一次方程通解板子，死活没整出来，后面就没时间了。</p>
+<pre class="wp-block-code"><code>#include &lt;cmath>
+#include &lt;cstdio>
+#include &lt;cstring>
+#include &lt;iostream>
+#include &lt;algorithm>
+
+#define get(x) scanf("%lf", &amp;x)
+#define lget(x) scanf("%lld", &amp;x)
+#define set(a,b) memset(a, b, sizeof(a))
+#define rep(a, b, c) for (int a = b; a &lt;= c; a++)
+
+using namespace std;
+
+const int INF = 0X7F7F7F7F;
+
+double x, y, z;
+double ans[5];
+
+int main()
+{
+	get(x); get(y); get(z);
+	if (x+y &lt;= z || x+z &lt;= y || y+z &lt;= x)
+	{
+		cout &lt;&lt; "No triangles";
+		return 0;
+	}
+	ans[1] = (x+y-z) / 2;
+	ans[2] = (x+z-y) / 2;
+	ans[3] = (z+y-x) / 2;
+	sort(ans+1, ans+4);
+	cout &lt;&lt; "Yes" &lt;&lt; endl;
+	printf("%.2lf %.2lf %.2lf", ans[1], ans[2], ans[3]);
+	return 0;
+} </code></pre>
+<h3>J-抽扑克</h3>
+<p><strong>题面：</strong><br>其实众所周知的是，集训队有两个小R……他们的分别是RT和RJ，也是这一场的出题人，终于出完题了，也不用被体育老师罚跑圈了，虽然题目背景纯属虚构，但是两个小R都非常非常非常不喜欢体育课，其实也算是题目来源于生活？<br>现在趁大家在考试，他们开始玩游戏，疫情期间条件简陋来抽扑克吧，游戏规则如下：<br>初始一共有n张卡牌<br>先手第一步最少要拿1张牌，最多要拿n-1张牌。<br>接下来每一步，双方最少要拿1张牌，最多拿等同于上一步对方拿的牌数的牌。<br>拿走最后一张牌的人将获得游戏胜利。<br>每一次都是RJ先拿。<br>此时，群主作为集训队最顶端的存在，他总是能一下子猜对两个人的胜负情况，这让小R们非常不爽，但是又不得不服气，游戏突然之间就变得索然无味。好难过。不如你也来猜一猜两个人谁会赢吧。</p>
+<p><strong>输入</strong><br>输入数据包含一个整数n，表示初始的扑克数量，2&lt;=n&lt;=1e18 </p>
+<p><strong>输出</strong><br>如果这一次比赛是RJ赢了，则输出“RJ is winner.”（输出数据不含引号）<br>如果是RT赢了，则输出“RT is winner.”（输出数据不含引号）</p>
+<p><strong>样例数据</strong></p>
+<pre class="wp-block-preformatted">样例输入
+2</pre>
+<pre class="wp-block-preformatted">样例输出
+RT is winner</pre>
+<p>这题与<a rel="noreferrer noopener" aria-label="牛客59（在新窗口打开）" href="../../posts/2020/niu-ke-lian-xi-sai-59.html" target="_blank">牛客59</a>的D题有异曲同工的地方。其实不难思考出来，赛时应该是时间不够加上疯狂re导致心态爆炸，没有仔细分析它，实在可惜。</p>
+<p>对于题目数据做以下思考：</p>
+<ul><li>n=2，RJ只能拿一张，剩一张RT拿下然后赢；</li><li>n=3，RJ可以只拿一张，然后情况回到n=2时，RJ 赢；</li><li>n=4，RJ不论拿一张还是两张，RT都赢；<br>......</li></ul>
+<p>继续打表就会发现n=2<sup>k</sup>时总是RT赢，于是判断n是不是2的幂次数就行了。</p>
+<pre class="wp-block-code"><code>#include &lt;cmath>
+#include &lt;cstdio>
+#include &lt;cstring>
+#include &lt;iostream>
+#include &lt;algorithm>
+
+#define get(x) scanf("%d", &amp;x)
+#define lget(x) scanf("%lld", &amp;x)
+#define set(a,b) memset(a, b, sizeof(a))
+#define rep(a, b, c) for (int a = b; a &lt;= c; a++)
+
+using namespace std;
+
+const int INF = 0X7F7F7F7F;
+
+int n;
+
+int main()
+{
+	get(n);
+	if(n &amp; (n-1)) cout &lt;&lt; "RJ is winner.";
+	else cout &lt;&lt; "RT is winner.";
+	return 0;
+}</code></pre>
+<p>此处用(n&amp;(n-1))来判断n是否是二的幂次数。显然，二进制中2的k次幂等于</p>
+<p><strong>[图片缺失]</strong> 原图：<a href="https://www.edisoncgh.com/wp-content/uploads/2020/03/2020032403251940.png">https://www.edisoncgh.com/wp-content/uploads/2020/03/2020032403251940.png</a></p>
+<p>不难看出对于每一个n=2<sup>k</sup>，它与n-1一定<strong>每一位都不同</strong>，所以用与运算可以很方便的判断n是不是二的幂次数。</p>
+<hr class="wp-block-separator"/>
+<p>这次比赛是真的很简单，但就是因为一些因素导致我没有ak，这个故事告诉我们人不能方，不能乱了阵脚。</p>
+        </div>
+        
+        <footer class="post-footer" style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--color-border); color: var(--color-text-secondary); font-size: 0.875rem;">
+            <p>本文作者：博主</p>
+            <p>原文链接：<a href="../../posts/2020/di-yi-ci-xiao-nei-sai-jiu-cuo.html">../../posts/2020/di-yi-ci-xiao-nei-sai-jiu-cuo.html</a></p>
+        </footer>
+    </article>
+    
+    <nav class="post-nav">
+    
+    <a href="../../posts/2020/niu-ke-lian-xi-sai-60.html" class="post-nav-item prev">
+        <span class="post-nav-label">← 上一篇</span>
+        <span class="post-nav-title">牛客练习赛60</span>
+    </a>
+    
+
+    
+    <a href="../../posts/2020/7-7-you-li-shu-jun-zhi.html" class="post-nav-item next">
+        <span class="post-nav-label">下一篇 →</span>
+        <span class="post-nav-title">7-7 有理数均值</span>
+    </a>
+    
+</nav>
+
+</main>
+
+    
+    <!-- site_templates/components/footer.html -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-links">
+      
+      
+    </div>
+    <p>© 我的博客. Powered by Django & GitHub Pages.</p>
+  </div>
+</footer>
+    
+    <script src="../../static/js/main.js"></script>
+    
+<script src="../../static/vendor/katex/katex.min.js"></script>
+<script src="../../static/vendor/mermaid/mermaid.min.js"></script>
+<script>
+    // 初始化 Mermaid
+    if (typeof mermaid !== 'undefined') {
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    }
+    
+    // 渲染 KaTeX 公式
+    document.querySelectorAll('.katex-display').forEach(function(el) {
+        if (typeof katex !== 'undefined') {
+            katex.render(el.textContent, el, { displayMode: true, throwOnError: false });
+        }
+    });
+</script>
+
+</body>
+</html>

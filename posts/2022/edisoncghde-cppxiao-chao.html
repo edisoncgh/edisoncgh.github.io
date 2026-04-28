@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <!-- Meta headers for SEO -->
+<meta name="author" content="">
+<meta name="generator" content="EDGP - Django Static Blog Generator">
+    <title>edisoncgh的cpp小抄 - 我的博客</title>
+    <link rel="stylesheet" href="../../static/css/main.css">
+    
+<link rel="stylesheet" href="../../static/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../static/css/highlight.css">
+
+</head>
+<body>
+    <!-- site_templates/components/navbar.html -->
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="../../index.html" class="navbar-brand">我的博客</a>
+    <div class="navbar-actions">
+      <button class="theme-toggle" onclick="toggleTheme()" title="切换主题">
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+      <button class="navbar-toggle" onclick="toggleMenu()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12h18M3 6h18M3 18h18"></path>
+        </svg>
+      </button>
+    </div>
+    <ul class="navbar-menu" id="navMenu">
+      <li><a href="../../index.html">首页</a></li>
+      <li><a href="../../posts.html">博文</a></li>
+      <li><a href="../../archive.html">归档</a></li>
+      <li><a href="../../tags/index.html">标签</a></li>
+      <li><a href="../../moments.html">说说</a></li>
+      <li><a href="../../friends.html">友链</a></li>
+      <li><a href="../../about.html">关于</a></li>
+    </ul>
+  </div>
+</nav>
+    
+    
+<main class="container" style="padding-top: 3rem; padding-bottom: 3rem;">
+    <article class="post-detail">
+        <header class="post-header">
+            <h1 class="post-title">edisoncgh的cpp小抄</h1>
+            
+            <div class="post-meta">
+                <span class="post-meta-item">
+                    <svg class="post-meta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    2022 年 04 月 01 日
+                </span>
+                
+                <a href="../../categories/zuo-ti.html" class="post-meta-item category">
+                    <svg class="post-meta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    做题
+                </a>
+                
+                
+                
+                <a href="../../tags/c-c.html" class="post-meta-item tag">C/C++</a>
+                
+                <a href="../../tags/yu-yan-xue-xi.html" class="post-meta-item tag">语言学习</a>
+                
+                
+            </div>
+            
+            
+        </header>
+        
+        <div class="post-content">
+            <p>开篇文章记录一下C++在算法竞赛中好用的一些小技巧。</p>
+<pre><code class="language-cpp ">// string转int
+int num = atoi(str.c_str());
+// 数组最大元素
+int maxElement = *max_element(arr.begin(), arr.end());
+// 数组最大元素下标
+int *p = max_element(arr.begin(), arr.end()) - arr.begin();
+// 数组最小元素
+int minElement = *min_element(arr.begin(), arr.end());
+// 判断是否是数字
+if(isdigit(c))
+// 计算一个数二进制形式数位中1的个数
+__builtin_popcount(n)
+// 用数组初始化set
+// unordered_set也可以
+set&lt;int&gt; myset(arr,arr+n)
+// 两个集合求交集
+// 结果返回在ans数组里
+set_intersection(
+            set1.begin(), set1.end(), 
+            set2.begin(), set2.end(), 
+            back_inserter(ans)
+        );
+// 判断一个整数是否是2的n次幂
+(number &amp; number - 1) == 0
+</code></pre>
+        </div>
+        
+        <footer class="post-footer" style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--color-border); color: var(--color-text-secondary); font-size: 0.875rem;">
+            <p>本文作者：博主</p>
+            <p>原文链接：<a href="../../posts/2022/edisoncghde-cppxiao-chao.html">../../posts/2022/edisoncghde-cppxiao-chao.html</a></p>
+        </footer>
+    </article>
+    
+    <nav class="post-nav">
+    
+    <a href="../../posts/2022/leetcode307-qu-yu-he-jian-suo.html" class="post-nav-item prev">
+        <span class="post-nav-label">← 上一篇</span>
+        <span class="post-nav-title">LeetCode307-区域和检索</span>
+    </a>
+    
+
+    
+    <a href="../../posts/2022/pythonyu-yan-xiang-guan-zheng-ze-ding-yi-ji-qi-shi-xian.html" class="post-nav-item next">
+        <span class="post-nav-label">下一篇 →</span>
+        <span class="post-nav-title">Python语言相关正则定义及其实现</span>
+    </a>
+    
+</nav>
+
+</main>
+
+    
+    <!-- site_templates/components/footer.html -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-links">
+      
+      
+    </div>
+    <p>© 我的博客. Powered by Django & GitHub Pages.</p>
+  </div>
+</footer>
+    
+    <script src="../../static/js/main.js"></script>
+    
+<script src="../../static/vendor/katex/katex.min.js"></script>
+<script src="../../static/vendor/mermaid/mermaid.min.js"></script>
+<script>
+    // 初始化 Mermaid
+    if (typeof mermaid !== 'undefined') {
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    }
+    
+    // 渲染 KaTeX 公式
+    document.querySelectorAll('.katex-display').forEach(function(el) {
+        if (typeof katex !== 'undefined') {
+            katex.render(el.textContent, el, { displayMode: true, throwOnError: false });
+        }
+    });
+</script>
+
+</body>
+</html>

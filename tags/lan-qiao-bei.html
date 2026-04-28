@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <!-- Meta headers for SEO -->
+<meta name="author" content="">
+<meta name="generator" content="EDGP - Django Static Blog Generator">
+    <title>#蓝桥杯 - 我的博客</title>
+    <link rel="stylesheet" href="../static/css/main.css">
+    
+</head>
+<body>
+    <!-- site_templates/components/navbar.html -->
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="../index.html" class="navbar-brand">我的博客</a>
+    <div class="navbar-actions">
+      <button class="theme-toggle" onclick="toggleTheme()" title="切换主题">
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+      <button class="navbar-toggle" onclick="toggleMenu()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12h18M3 6h18M3 18h18"></path>
+        </svg>
+      </button>
+    </div>
+    <ul class="navbar-menu" id="navMenu">
+      <li><a href="../index.html">首页</a></li>
+      <li><a href="../posts.html">博文</a></li>
+      <li><a href="../archive.html">归档</a></li>
+      <li><a href="../tags/index.html">标签</a></li>
+      <li><a href="../moments.html">说说</a></li>
+      <li><a href="../friends.html">友链</a></li>
+      <li><a href="../about.html">关于</a></li>
+    </ul>
+  </div>
+</nav>
+    
+    
+<!-- 页面头部 -->
+<header class="page-header">
+    <h1 class="page-title">#蓝桥杯</h1>
+    <p class="page-description">共 4 篇文章</p>
+</header>
+
+<!-- 主内容区 -->
+<main class="container" style="padding-bottom: 3rem;">
+    <div class="post-list">
+        
+        <article class="post-card">
+            <h2 class="post-card-title">
+                <a href="../posts/2020/lan-qiao-zhuan-ti-xun-lian-dfs.html">蓝桥专题训练：DFS</a>
+            </h2>
+            <div class="post-card-meta">
+                <span class="post-card-meta-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    2020-05-17
+                </span>
+                
+                <a href="../categories/zuo-ti.html" class="category">做题</a>
+                
+            </div>
+            <p class="post-card-excerpt">A 中国象棋 [图片缺失] 原图：https://img-blog.csdnimg.cn/20200506201533473.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L3dlaXhpbl80MzkxMDMyMA==,size_16,color_FFFFFF,t_70#pic_center 一道挺标准的DFS模板，只不过走法换成了走日字。 ```cpp #include  using namespace std; char g[10][9]; bool book[10][9]; int dx[] = { -2,-1,1,2,2,1,-1,-2 }; int dy[] = { 1,2,2,1,-1,-2,-2,-1 }; bool dfs(int x, int y) { book[x][y] = true; if (g[x][y] == &#x27;T&#x27;)return true; for (int i = 0; i &lt; 8; …</p>
+            <div class="post-card-footer">
+                <div class="tags">
+                    
+                    <a href="../tags/dfs.html" class="tag">DFS</a>
+                    
+                    <a href="../tags/suan-fa-xue-xi.html" class="tag">算法学习</a>
+                    
+                    <a href="../tags/lan-qiao-bei.html" class="tag">蓝桥杯</a>
+                    
+                </div>
+                <a href="../posts/2020/lan-qiao-zhuan-ti-xun-lian-dfs.html" class="btn btn-secondary">阅读全文 →</a>
+            </div>
+        </article>
+        
+        <article class="post-card">
+            <h2 class="post-card-title">
+                <a href="../posts/2020/lan-qiao-bei-bzu-mo-ni-sai-di-er-chang.html">蓝桥杯B组模拟赛第二场</a>
+            </h2>
+            <div class="post-card-meta">
+                <span class="post-card-meta-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    2020-05-12
+                </span>
+                
+                <a href="../categories/zuo-ti.html" class="category">做题</a>
+                
+            </div>
+            <p class="post-card-excerpt">传送门→ A猴子摘桃 小学奥数，掰手指都能数出来是22. B平方和 也没啥好说的，填空题暴力就完事了。 ```cpp #include  #include  using namespace std; bool check(int x) { while(x &gt; 0) { int t = x % 10; if(t == 2 || t == 0) return true; x /= 10; } return false; } int main() …</p>
+            <div class="post-card-footer">
+                <div class="tags">
+                    
+                    <a href="../tags/wang-sai.html" class="tag">网赛</a>
+                    
+                    <a href="../tags/lan-qiao-bei.html" class="tag">蓝桥杯</a>
+                    
+                </div>
+                <a href="../posts/2020/lan-qiao-bei-bzu-mo-ni-sai-di-er-chang.html" class="btn btn-secondary">阅读全文 →</a>
+            </div>
+        </article>
+        
+        <article class="post-card">
+            <h2 class="post-card-title">
+                <a href="../posts/2020/2020-lan-qiao-bei-sheng-sai-mo-ni-sai-bzu.html">2020 蓝桥杯省赛模拟赛B组</a>
+            </h2>
+            <div class="post-card-meta">
+                <span class="post-card-meta-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    2020-04-29
+                </span>
+                
+                <a href="../categories/zuo-ti.html" class="category">做题</a>
+                
+            </div>
+            <p class="post-card-excerpt">A有趣的数字 我们称一个数是质数，而且数位中出现了&amp;nbsp;5&amp;nbsp;的数字是有趣的。例如&amp;nbsp;5,59,457&amp;nbsp;都是有趣的，而&amp;nbsp;15,7&amp;nbsp;不是。求&amp;nbsp;1&amp;nbsp;到&amp;nbsp;100000&amp;nbsp;中有趣的数的个数。&amp;nbsp;  没啥好说的，就硬来。先用筛法打出素数表，再用check函数确认数位里是否含5。时间复杂度肯定是不优的，但填空题嘛能解出来就是AC。最后答案是3282.  ```cpp #include  #include  #include  #include  #define get(x) scanf(&quot;%d&quot;, &amp;x;) #define lget(x) scanf(&quot;%lld&quot;, &amp;x;) #define set(a,b) memset(a, b, sizeof(a)) #define rep(a, b, c) for (int a = b; a &lt;= c; a++) using namespace std; typedef long long ll; const int …</p>
+            <div class="post-card-footer">
+                <div class="tags">
+                    
+                    <a href="../tags/hash.html" class="tag">hash</a>
+                    
+                    <a href="../tags/dong-tai-gui-hua.html" class="tag">动态规划</a>
+                    
+                    <a href="../tags/shu-lun.html" class="tag">数论</a>
+                    
+                </div>
+                <a href="../posts/2020/2020-lan-qiao-bei-sheng-sai-mo-ni-sai-bzu.html" class="btn btn-secondary">阅读全文 →</a>
+            </div>
+        </article>
+        
+        <article class="post-card">
+            <h2 class="post-card-title">
+                <a href="../posts/2020/lan-qiao-bei-adv298-he-xie-su-she-2.html">蓝桥杯ADV298:和谐宿舍2</a>
+            </h2>
+            <div class="post-card-meta">
+                <span class="post-card-meta-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    2020-03-17
+                </span>
+                
+                <a href="../categories/zuo-ti.html" class="category">做题</a>
+                
+            </div>
+            <p class="post-card-excerpt">传送门 题面 我的某室友学过素描，墙上有n张他的作品。这些作品都是宽度为1，高度不定的矩形，从左到右排成一排，且底边在同一水平线上。宿舍评比就要来了，为了及格，我们决定买不多于m块的矩形木板，把这些作品和谐掉。要求木板也从左到右排成一排，且底边与作品的底边在同一水平线上。在能够把所有作品和谐掉的前提下，我们希望这些木板的面积和最小，问最小面积和。  [图片缺失] 原图：http://lx.lanqiao.cn/RequireFile.do?fid=FaHtNHE3 输入 第一行两个数n和m，表示作品数和木板数；第二行n个数Hi，表示从左到右第i个作品的高度。  输出 一行一个数ans表示答案。 样例数据 样例输入 5 2 4 2 3 5 4  样例输出 22 数据规模 对于30%的数据：1&amp;lt;=n，m&amp;lt;=10；对于100%的数据：1&amp;lt;=n，m&amp;lt;=100，1&amp;lt;=Hi&amp;lt;=10000。  思路 题面意思转述一下就是：将若干幅矩形的画作通过不同的相邻组合方式，在用尽m块木板的情况下，使得覆盖它们的面积最小。显然这个面积由被覆盖区间中最高的画作来决定，所以需要设hmax[i][j]为hi~hj中画的最大高度。  设 dp[i][j]为用j块板子覆盖前i幅画的最小面积，记k为在dp[i][j]状态下还剩的板子数量。可以得到状态转移方程： [图片缺失] 原图：https://www.edisoncgh.com/wp-content/uploads/2020/03/2020031713184378-1024x61.png 关于初始状态的确定，这里在求最小值，所以dp初始化为INF。如果用一块板子来覆盖前i幅画，显然面积只能为i·hmax[1][i]，所以dp[i][1]初始化为 i·hmax[1][i] 。 ```cpp #include  #include  …</p>
+            <div class="post-card-footer">
+                <div class="tags">
+                    
+                    <a href="../tags/shua-ti.html" class="tag">刷题</a>
+                    
+                    <a href="../tags/dong-tai-gui-hua.html" class="tag">动态规划</a>
+                    
+                    <a href="../tags/lan-qiao-bei.html" class="tag">蓝桥杯</a>
+                    
+                </div>
+                <a href="../posts/2020/lan-qiao-bei-adv298-he-xie-su-she-2.html" class="btn btn-secondary">阅读全文 →</a>
+            </div>
+        </article>
+        
+    </div>
+</main>
+
+    
+    <!-- site_templates/components/footer.html -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-links">
+      
+      
+    </div>
+    <p>© 我的博客. Powered by Django & GitHub Pages.</p>
+  </div>
+</footer>
+    
+    <script src="../static/js/main.js"></script>
+    
+</body>
+</html>

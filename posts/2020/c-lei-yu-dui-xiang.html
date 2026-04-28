@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <!-- Meta headers for SEO -->
+<meta name="author" content="">
+<meta name="generator" content="EDGP - Django Static Blog Generator">
+    <title>C++类与对象 - 我的博客</title>
+    <link rel="stylesheet" href="../../static/css/main.css">
+    
+<link rel="stylesheet" href="../../static/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../static/css/highlight.css">
+
+</head>
+<body>
+    <!-- site_templates/components/navbar.html -->
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="../../index.html" class="navbar-brand">我的博客</a>
+    <div class="navbar-actions">
+      <button class="theme-toggle" onclick="toggleTheme()" title="切换主题">
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+      <button class="navbar-toggle" onclick="toggleMenu()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12h18M3 6h18M3 18h18"></path>
+        </svg>
+      </button>
+    </div>
+    <ul class="navbar-menu" id="navMenu">
+      <li><a href="../../index.html">首页</a></li>
+      <li><a href="../../posts.html">博文</a></li>
+      <li><a href="../../archive.html">归档</a></li>
+      <li><a href="../../tags/index.html">标签</a></li>
+      <li><a href="../../moments.html">说说</a></li>
+      <li><a href="../../friends.html">友链</a></li>
+      <li><a href="../../about.html">关于</a></li>
+    </ul>
+  </div>
+</nav>
+    
+    
+<main class="container" style="padding-top: 3rem; padding-bottom: 3rem;">
+    <article class="post-detail">
+        <header class="post-header">
+            <h1 class="post-title">C++类与对象</h1>
+            
+            <div class="post-meta">
+                <span class="post-meta-item">
+                    <svg class="post-meta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    2020 年 03 月 30 日
+                </span>
+                
+                <a href="../../categories/yu-yan-xue-xi.html" class="post-meta-item category">
+                    <svg class="post-meta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    语言学习
+                </a>
+                
+                
+                
+                <a href="../../tags/c-c.html" class="post-meta-item tag">C/C++</a>
+                
+                
+            </div>
+            
+            
+        </header>
+        
+        <div class="post-content">
+            <p>类在C++中是一个很重要的应用，十分具有学习价值。</p>
+<h4>类与对象</h4>
+<p>将数据(属性)与函数(操作)合成一个整体的行为叫封装，在计算机中用类与对象来实现。在C++的类与对象中，核心思想是“<strong>函数也可以是数据类型的成员</strong>”</p>
+<h3>C++中类的定义</h3>
+<p>C++中类是一种<em>数据类型</em>。</p>
+<h4>类的属性</h4>
+<p>在实际运用中，一种客观事物往往要用到不同的数据类型来描述它不同方面的属性。如商场中的商品：<br>名称：字符串；<br>数量：整型；<br>单价：浮点数；<br>总价：浮点数；</p>
+<p>这里运用了三种不同数据类型的四个不同数据成员来描述同一种商品。</p>
+<p>上述内容在C++中可以如下表示 ：</p>
+<pre class="wp-block-code"><code>class CGoods{
+	private :
+  		char Name[21] ;
+  		int Amount ;
+  		float Price ;
+  		float Total_value ;
+};</code></pre>
+<p>其中class是<em>数据类型说明符</em>，表示以下声明的是一个类；<br>"class CGoods"是类头；<br>花括号内的被称为类体，类体内定义了类成员表<br>CGoods是这个类的<em>类型名</em>；<br>public关键字是一种<em>访问限定符</em>。</p>
+<p><em>访问限定符</em>一共有三种：public、 private、protected。第一种说明的成员可以在类体外访问，后两种则不能。限定符的作用域从该符开始一直到下一个限定符前或类体结束前。<br>如果没有设置限定符，那么系统默认为private。private和protected都体现了类具有的<em>封装性</em>。</p>
+<h4>类的操作</h4>
+<p>类中除了属性，更重要的部分是对类成员的<em>操作</em>，它们用<em>函数</em>来完成。</p>
+<pre class="wp-block-code"><code>class CGoods{
+	private :
+  		char Name[21] ;
+  		int Amount ;
+  		float Price ;
+  		float Total_value ;
+	public :
+  		void RegisterGoods(char[],int,float); //输入数据
+  		void CountTotal(void) ; //计算商品总价值
+  		void GetName(char[]) ; //读取商品名
+  		int GetAmount(void) ; //读取商品数量
+  		float GetPrice(void) ; //读取商品单价
+  		float GetTotal_value(void) ; //读取商品总价值 
+};</code></pre>
+<p>像这样就在类中引用了<em>成员函数</em>(或函数成员)。函数也成为了类中的一员，而类把<em>数据</em>(属性)与<em>函数</em>(操作)<em>封装</em>为一个整体。</p>
+<p>四个数据成员被说明为私有的，而六个函数成员被说明为公有的。这就说明对四个数据成员进行操作只能通过六个函数成员来完成，这形成了对数据的良好保护。所有的函数成员定义了类的<em>接口</em>。<br>成员函数可以直接使用类中定义的任意成员，既可以使用数据成员，也可以调用函数成员。</p>
+<p>值得一提的是，类是一种数据类型，定义时系统不会为它分配存储空间，所以不能对类的数据成员初始化或是用任意关键字限定它们的存储类型。</p>
+<h4>成员函数的定义</h4>
+<p>前面只对成员函数作了声明，没有对它进行定义，它的格式如下：</p>
+<pre class="wp-block-code"><code>void CGoods::RegisterGoods(char name[], int amount, float price)
+{
+	strcpy(Name, name);
+	Amount = amount;
+	Price = price;
+}</code></pre>
+<p>其中"::"叫作用域解析运算符，它指出了该函数是哪个类的成员函数。</p>
+<h4>对象的创建与使用</h4>
+<p>对象是类的<em>实例</em>，类只是一个样板。如上文所说，声明一个类的时候只是告诉了编译器这个类的构造，并没有分配存储空间。使用这个样板可以在内存中开辟一个同样构造的实例：对象。</p>
+<p>创建类的对象通常有两种方法：直接定义与动态创建。<br>"CGoods Car"就直接定义并创建了CGoods类的一个对象Car，同时为它分配了属于自己的存储<em>块</em>，用以存放它的数据成员与函数成员。直接定义在编译时运行前完成建立。<br>第二种方法在程序运行时创建对象，此处暂不提。</p>
+<p><strong>[图片缺失]</strong> 原图：<a href="https://www.edisoncgh.com/wp-content/uploads/2020/03/2020033002532555.png">https://www.edisoncgh.com/wp-content/uploads/2020/03/2020033002532555.png</a></p><figcaption>系统为每一个对象独立地分配了全套内存</figcaption></figure>
+<p>如果在类体外定义函数，那么情况如下</p>
+<p><strong>[图片缺失]</strong> 原图：<a href="https://www.edisoncgh.com/wp-content/uploads/2020/03/2020033002530160.png">https://www.edisoncgh.com/wp-content/uploads/2020/03/2020033002530160.png</a></p><figcaption>代码区公用，数据区每个对象单独分配</figcaption></figure>
+<p>对象的操作符是<em>点操作符</em>，即在对象名称后面加点号再加上数据成员或函数成员名就行了。但是，如果在类体外的话，被访问的成员必须是公有成员，<em>只有公有成员才能在类体外访问</em>。</p>
+<pre class="wp-block-code"><code>//类定义见上文
+int main()
+{
+	CGoods	car;
+	char  s[21];
+	int	number;
+	float  pr;
+}</code></pre>
+<p>上述例子中car的四个数据成员全是私有的，所以如果写成：<br>car. Name;<br>car. Amount;<br>car.Price;<br>car.Total_value;<br>那就是非法的。私有成员只能用car的公有函数来访问。</p>
+<h4>函数内联</h4>
+<p>先给出内联的相关解释：</p>
+<blockquote class="wp-block-quote"><p>在 c/c++ 中，为了解决一些频繁调用的小函数大量消耗栈空间（栈内存）的问题，特别的引入了<strong><em> inline </em></strong>修饰符，表示为内联函数。 </p><cite>——<a href="https://www.runoob.com/w3cnote/cpp-inline-usage.html" target="_blank" rel="noreferrer noopener" aria-label="菜鸟教程（在新窗口打开）">菜鸟教程</a></cite></blockquote>
+<p>在类中，所有在类体中定义的函数都是<em>默认内联的</em>。如果在类体外定义，那么需要额外声明。</p>
+<pre class="wp-block-code"><code>class A
+{
+    public:
+    void Foo(int x, int y);
+}
+inline void A::Foo(int x, int y)
+{
+	... 
+}</code></pre>
+<p>上述等价于</p>
+<pre class="wp-block-code"><code>class A
+{
+    public:
+    void Foo(int x, int y)
+    {
+    	...
+    }
+}</code></pre>
+<p>值得一提的是，inline必须与函数定义放在一起，仅仅在声明时使用inline是没有用的。<br>而内联也只是一种“建议”。前文说道内联是用于解决“小函数高调用”问题而设置的，同样地，如果编译器认为你的函数挺复杂，无法在调用点展开，它也不会内联。换言之，是否内联取决于编译器，而不是你。</p>
+<pre class="wp-block-code"><code>class A
+{
+    public:
+    //无用 
+    inline void Foo(int x, int y);
+}
+//正确 
+inline void A::Foo(int x, int y)
+{
+	... 
+}</code></pre>
+<h3>构造函数与析构函数</h3>
+<p>上文提到，数据成员大多是私有的，对它们进行初始化就必须使用公有函数。这个函数仅在定义对象的时候执行一次，称它为<em>构造函数</em></p>
+<h4>构造函数的定义与使用</h4>
+<p><strong>构造函数是一种特殊的公有函数成员</strong>。具有以下特点：</p>
+<ol><li>函数名与类名相同</li><li>构造函数<strong><em>没有</em></strong>函数返回类型声明。这里的没有指的是什么也不写，而不是void。事实上构造函数的返回值就是构造函数创建的对象。</li><li>当新的对象被建立，该类的构造函数自动被调用，也仅调用这一次。</li><li>构造函数可以被<em>重载</em>。严格地，说明中可以有多个构造函数，他们由不同的参数表来区分。系统在执行时按函数重载的规则来选择执行。</li><li>构造函数在类体内外定义均可。</li><li>如果类说明中没有给出构造函数，那么C++编译器会自动给出一个缺省的构造函数。</li></ol>
+<p>以CGoods类的构造函数为例</p>
+<pre class="wp-block-code"><code>class CGoods
+{
+	private :
+  		char Name[21] ;
+  		int Amount ;
+  		float Price ;
+  		float Total_value ;
+	public :
+		CGoods(); 
+  		void RegisterGoods(char[],int,float); //输入数据
+  		void CountTotal(void) ; //计算商品总价值
+  		void GetName(char[]) ; //读取商品名
+  		int GetAmount(void) ; //读取商品数量
+  		float GetPrice(void) ; //读取商品单价
+  		float GetTotal_value(void) ; //读取商品总价值 
+};
+
+CGoods(char name[], int amount, float price)
+{
+	strcmp(Name, name);
+	Amount = amount;
+	Price = price;
+	Total_value = Amount * Price;
+}
+
+CGoods(char name[], float Price)
+{
+	strcmp(Name, name);
+	Price = price;
+	Amount = 0;
+	Total_value = 0.0;
+}
+
+CGoods()
+{
+	Name[0]='\0'; 
+	Amount = 0; 
+	Price = 0.0;
+	Total_value = 0.0;
+}</code></pre>
+<p>可以看见三个参数、两个参数与没有参数的构造函数可以被同时定义(即重载)。它们的使用如下↓</p>
+<pre class="wp-block-code"><code>//使用三个参数构造 
+	CGoods car1("夏利2000", 30, 98000.0);
+	//它等价于↓ 
+	CGoods car1 = CGoods("夏利2000", 30, 98000.0);
+	//使用两个参数构造
+	CGoods car2("桑塔那2000", 164000.0);
+	//不用任何参数构造;
+	CGoods car3; </code></pre>
+<h4>析构函数的定义</h4>
+<p>与构造函数相对应地，如果一个对象结束使用，编译器也会自动调用一个函数来注销该对象并完成善后，这个特殊的函数成员就被称为析构函数。</p>
+<ol><li>析构函数名依旧与类名相同，但需要在前面加上"~"。</li><li>与构造函数相同，它没有返回类型。不同的是，析构函数没有参数。</li><li> 与构造函数不同，一个类有且仅有一个析构函数。但是它可以缺省。</li></ol>
+<p>以下给出一个定义矩形类的例子。</p>
+<pre class="wp-block-code"><code>#include &lt;cstdio>
+#include &lt;iostream>
+
+using namespace std;
+
+class Rectangle 
+{
+	int left, top, right, bottom;
+	public:
+		//缺省构造函数必须在此指定缺省实参
+		Rectangle(int = 0, int = 0, int = 0, int = 0); 
+		~Rectangle(){}; //析构函数，在此函数体为空
+		void Assign(int , int , int , int );
+		void SetLeft(int t){ left = t;}
+ 		void SetRight( int t ){ right = t;}
+		void SetTop( int t ){ top = t;}
+		void SetBottom( int t ){ bottom = t;}
+		void Show();
+};
+
+Rectangle::Rectangle(int l , int t, int r, int b) 
+{
+	left = l; 
+  	top = t;
+  	right = r; 
+  	bottom = b; 
+}
+void Rectangle::Assign(int l, int t, int r, int b)
+{
+  	left = l; 
+  	top = t;
+  	right = r; 
+  	bottom = b; 
+}
+void Rectangle::Show()
+{
+	cout &lt;&lt; "left-top point is (" &lt;&lt; left &lt;&lt; "," &lt;&lt; top &lt;&lt; ")" &lt;&lt; endl;
+	cout &lt;&lt; "right-bottom point is (" &lt;&lt; right &lt;&lt; "," &lt;&lt; bottom &lt;&lt; ")" &lt;&lt; endl; 
+}
+
+int main()
+{
+	Rectangle rect; 
+	rect.Show();
+	rect.Assign(100,200,300,400);
+	rect.Show();
+	Rectangle rect1(0,0,200,200);
+	rect1.Show();
+	Rectangle rect2(rect1);
+	rect2.Show();
+	return 0;
+}</code></pre>
+<h3>引用与拷贝构造函数</h3>
+<h4>引用</h4>
+<p></p>
+        </div>
+        
+        <footer class="post-footer" style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--color-border); color: var(--color-text-secondary); font-size: 0.875rem;">
+            <p>本文作者：博主</p>
+            <p>原文链接：<a href="../../posts/2020/c-lei-yu-dui-xiang.html">../../posts/2020/c-lei-yu-dui-xiang.html</a></p>
+        </footer>
+    </article>
+    
+    <nav class="post-nav">
+    
+    <a href="../../posts/2020/c-lian-biao.html" class="post-nav-item prev">
+        <span class="post-nav-label">← 上一篇</span>
+        <span class="post-nav-title">C++链表</span>
+    </a>
+    
+
+    
+    <a href="../../posts/2020/niu-ke-lian-xi-sai-60.html" class="post-nav-item next">
+        <span class="post-nav-label">下一篇 →</span>
+        <span class="post-nav-title">牛客练习赛60</span>
+    </a>
+    
+</nav>
+
+</main>
+
+    
+    <!-- site_templates/components/footer.html -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-links">
+      
+      
+    </div>
+    <p>© 我的博客. Powered by Django & GitHub Pages.</p>
+  </div>
+</footer>
+    
+    <script src="../../static/js/main.js"></script>
+    
+<script src="../../static/vendor/katex/katex.min.js"></script>
+<script src="../../static/vendor/mermaid/mermaid.min.js"></script>
+<script>
+    // 初始化 Mermaid
+    if (typeof mermaid !== 'undefined') {
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    }
+    
+    // 渲染 KaTeX 公式
+    document.querySelectorAll('.katex-display').forEach(function(el) {
+        if (typeof katex !== 'undefined') {
+            katex.render(el.textContent, el, { displayMode: true, throwOnError: false });
+        }
+    });
+</script>
+
+</body>
+</html>

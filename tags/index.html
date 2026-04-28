@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <!-- Meta headers for SEO -->
+<meta name="author" content="">
+<meta name="generator" content="EDGP - Django Static Blog Generator">
+    <title>标签 - 我的博客</title>
+    <link rel="stylesheet" href="../static/css/main.css">
+    
+</head>
+<body>
+    <!-- site_templates/components/navbar.html -->
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="../index.html" class="navbar-brand">我的博客</a>
+    <div class="navbar-actions">
+      <button class="theme-toggle" onclick="toggleTheme()" title="切换主题">
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+      <button class="navbar-toggle" onclick="toggleMenu()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12h18M3 6h18M3 18h18"></path>
+        </svg>
+      </button>
+    </div>
+    <ul class="navbar-menu" id="navMenu">
+      <li><a href="../index.html">首页</a></li>
+      <li><a href="../posts.html">博文</a></li>
+      <li><a href="../archive.html">归档</a></li>
+      <li><a href="../tags/index.html">标签</a></li>
+      <li><a href="../moments.html">说说</a></li>
+      <li><a href="../friends.html">友链</a></li>
+      <li><a href="../about.html">关于</a></li>
+    </ul>
+  </div>
+</nav>
+    
+    
+<!-- 页面头部 -->
+<header class="page-header">
+    <h1 class="page-title">🏷️ 标签</h1>
+    <p class="page-description">共 63 个标签</p>
+</header>
+
+<!-- 主内容区 -->
+<main class="container" style="padding-bottom: 3rem;">
+    <div class="tags-cloud">
+        
+        <a href="../tags/avlshu.html" class="tag">
+            AVL树
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(1)</span>
+            
+        </a>
+        
+        <a href="../tags/bfs.html" class="tag">
+            BFS
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(2)</span>
+            
+        </a>
+        
+        <a href="../tags/c.html" class="tag">
+            C++
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(1)</span>
+            
+        </a>
+        
+        <a href="../tags/c-c.html" class="tag">
+            C/C++
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(4)</span>
+            
+        </a>
+        
+        <a href="../tags/dfs.html" class="tag">
+            DFS
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(3)</span>
+            
+        </a>
+        
+        <a href="../tags/java.html" class="tag">
+            Java
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(5)</span>
+            
+        </a>
+        
+        <a href="../tags/java-ssm.html" class="tag">
+            Java SSM
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(3)</span>
+            
+        </a>
+        
+        <a href="../tags/latex.html" class="tag">
+            LaTeX
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(1)</span>
+            
+        </a>
+        
+        <a href="../tags/mermaid.html" class="tag">
+            Mermaid
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(1)</span>
+            
+        </a>
+        
+        <a href="../tags/mysql.html" class="tag">
+            MySQL
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(2)</span>
+            
+        </a>
+        
+        <a href="../tags/wordpress.html" class="tag">
+            WordPress
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(2)</span>
+            
+        </a>
+        
+        <a href="../tags/codeforce.html" class="tag">
+            codeforce
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(3)</span>
+            
+        </a>
+        
+        <a href="../tags/git.html" class="tag">
+            git
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(1)</span>
+            
+        </a>
+        
+        <a href="../tags/hash.html" class="tag">
+            hash
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(6)</span>
+            
+        </a>
+        
+        <a href="../tags/nlp.html" class="tag">
+            nlp
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(1)</span>
+            
+        </a>
+        
+        <a href="../tags/php.html" class="tag">
+            php
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(1)</span>
+            
+        </a>
+        
+        <a href="../tags/python.html" class="tag">
+            python
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(3)</span>
+            
+        </a>
+        
+        <a href="../tags/zhuan-ti-xun-lian.html" class="tag">
+            专题训练
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(5)</span>
+            
+        </a>
+        
+        <a href="../tags/er-fen-cha-zhao.html" class="tag">
+            二分查找
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(4)</span>
+            
+        </a>
+        
+        <a href="../tags/er-cha-shu.html" class="tag">
+            二叉树
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(2)</span>
+            
+        </a>
+        
+        <a href="../tags/dai-ma-gao-liang.html" class="tag">
+            代码高亮
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(1)</span>
+            
+        </a>
+        
+        <a href="../tags/wei-yun-suan.html" class="tag">
+            位运算
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(2)</span>
+            
+        </a>
+        
+        <a href="../tags/shua-ti.html" class="tag">
+            刷题
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(25)</span>
+            
+        </a>
+        
+        <a href="../tags/qian-zhui-he.html" class="tag">
+            前缀和
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(2)</span>
+            
+        </a>
+        
+        <a href="../tags/dong-tai-gui-hua.html" class="tag">
+            动态规划
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(10)</span>
+            
+        </a>
+        
+        <a href="../tags/dan-diao-zhan.html" class="tag">
+            单调栈
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(4)</span>
+            
+        </a>
+        
+        <a href="../tags/shuang-zhou-sai.html" class="tag">
+            双周赛
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(5)</span>
+            
+        </a>
+        
+        <a href="../tags/zhou-sai.html" class="tag">
+            周赛
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(12)</span>
+            
+        </a>
+        
+        <a href="../tags/hui-su.html" class="tag">
+            回溯
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(1)</span>
+            
+        </a>
+        
+        <a href="../tags/tu.html" class="tag">
+            图
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(6)</span>
+            
+        </a>
+        
+        <a href="../tags/dui.html" class="tag">
+            堆
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(3)</span>
+            
+        </a>
+        
+        <a href="../tags/zi-dian.html" class="tag">
+            字典
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(1)</span>
+            
+        </a>
+        
+        <a href="../tags/zi-dian-shu.html" class="tag">
+            字典树
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(1)</span>
+            
+        </a>
+        
+        <a href="../tags/zi-fu-chuan.html" class="tag">
+            字符串
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(12)</span>
+            
+        </a>
+        
+        <a href="../tags/bing-cha-ji.html" class="tag">
+            并查集
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(5)</span>
+            
+        </a>
+        
+        <a href="../tags/zhao-gui-lu.html" class="tag">
+            找规律
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(2)</span>
+            
+        </a>
+        
+        <a href="../tags/shu-xue.html" class="tag">
+            数学
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(6)</span>
+            
+        </a>
+        
+        <a href="../tags/shu-ju-jie-gou.html" class="tag">
+            数据结构
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(8)</span>
+            
+        </a>
+        
+        <a href="../tags/shu-zu.html" class="tag">
+            数组
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(1)</span>
+            
+        </a>
+        
+        <a href="../tags/shu-lun.html" class="tag">
+            数论
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(7)</span>
+            
+        </a>
+        
+        <a href="../tags/zui-xiao-sheng-cheng-shu.html" class="tag">
+            最小生成树
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(1)</span>
+            
+        </a>
+        
+        <a href="../tags/mei-ju.html" class="tag">
+            枚举
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(3)</span>
+            
+        </a>
+        
+        <a href="../tags/zhan.html" class="tag">
+            栈
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(6)</span>
+            
+        </a>
+        
+        <a href="../tags/shu.html" class="tag">
+            树
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(1)</span>
+            
+        </a>
+        
+        <a href="../tags/shu-zhuang-shu-zu.html" class="tag">
+            树状数组
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(1)</span>
+            
+        </a>
+        
+        <a href="../tags/mo-ni.html" class="tag">
+            模拟
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(6)</span>
+            
+        </a>
+        
+        <a href="../tags/mei-ri-yi-ti.html" class="tag">
+            每日一题
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(29)</span>
+            
+        </a>
+        
+        <a href="../tags/test.html" class="tag">
+            测试
+            
+        </a>
+        
+        <a href="../tags/xi-gcong-zha-shu-han.html" class="tag">
+            浠ｇ爜楂樹寒
+            
+        </a>
+        
+        <a href="../tags/hua-dong-chuang-kou.html" class="tag">
+            滑动窗口
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(2)</span>
+            
+        </a>
+        
+        <a href="../tags/ju-zhen.html" class="tag">
+            矩阵
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(1)</span>
+            
+        </a>
+        
+        <a href="../tags/suan-fa-xue-xi.html" class="tag">
+            算法学习
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(4)</span>
+            
+        </a>
+        
+        <a href="../tags/bian-yi-yuan-li.html" class="tag">
+            编译原理
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(1)</span>
+            
+        </a>
+        
+        <a href="../tags/wang-sai.html" class="tag">
+            网赛
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(31)</span>
+            
+        </a>
+        
+        <a href="../tags/lan-qiao-bei.html" class="tag">
+            蓝桥杯
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(4)</span>
+            
+        </a>
+        
+        <a href="../tags/bu-ti.html" class="tag">
+            补题
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(14)</span>
+            
+        </a>
+        
+        <a href="../tags/ji-suan-ji-he.html" class="tag">
+            计算几何
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(1)</span>
+            
+        </a>
+        
+        <a href="../tags/yu-yan-xue-xi.html" class="tag">
+            语言学习
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(1)</span>
+            
+        </a>
+        
+        <a href="../tags/tan-xin.html" class="tag">
+            贪心
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(11)</span>
+            
+        </a>
+        
+        <a href="../tags/ni-yuan.html" class="tag">
+            逆元
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(1)</span>
+            
+        </a>
+        
+        <a href="../tags/di-tui.html" class="tag">
+            递推
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(1)</span>
+            
+        </a>
+        
+        <a href="../tags/ji-he.html" class="tag">
+            集合
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(1)</span>
+            
+        </a>
+        
+        <a href="../tags/gao-jing-du.html" class="tag">
+            高精度
+            
+            <span style="font-size: 0.75em; opacity: 0.7;">(1)</span>
+            
+        </a>
+        
+    </div>
+</main>
+
+    
+    <!-- site_templates/components/footer.html -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-links">
+      
+      
+    </div>
+    <p>© 我的博客. Powered by Django & GitHub Pages.</p>
+  </div>
+</footer>
+    
+    <script src="../static/js/main.js"></script>
+    
+</body>
+</html>

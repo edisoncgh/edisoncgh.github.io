@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <!-- Meta headers for SEO -->
+<meta name="author" content="">
+<meta name="generator" content="EDGP - Django Static Blog Generator">
+    <title>LT主题开发日志 - 我的博客</title>
+    <link rel="stylesheet" href="../../static/css/main.css">
+    
+<link rel="stylesheet" href="../../static/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../static/css/highlight.css">
+
+</head>
+<body>
+    <!-- site_templates/components/navbar.html -->
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="../../index.html" class="navbar-brand">我的博客</a>
+    <div class="navbar-actions">
+      <button class="theme-toggle" onclick="toggleTheme()" title="切换主题">
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+      <button class="navbar-toggle" onclick="toggleMenu()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12h18M3 6h18M3 18h18"></path>
+        </svg>
+      </button>
+    </div>
+    <ul class="navbar-menu" id="navMenu">
+      <li><a href="../../index.html">首页</a></li>
+      <li><a href="../../posts.html">博文</a></li>
+      <li><a href="../../archive.html">归档</a></li>
+      <li><a href="../../tags/index.html">标签</a></li>
+      <li><a href="../../moments.html">说说</a></li>
+      <li><a href="../../friends.html">友链</a></li>
+      <li><a href="../../about.html">关于</a></li>
+    </ul>
+  </div>
+</nav>
+    
+    
+<main class="container" style="padding-top: 3rem; padding-bottom: 3rem;">
+    <article class="post-detail">
+        <header class="post-header">
+            <h1 class="post-title">LT主题开发日志</h1>
+            
+            <div class="post-meta">
+                <span class="post-meta-item">
+                    <svg class="post-meta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    2020 年 03 月 05 日
+                </span>
+                
+                <a href="../../categories/wa-keng.html" class="post-meta-item category">
+                    <svg class="post-meta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    挖坑
+                </a>
+                
+                
+                
+                <a href="../../tags/wordpress.html" class="post-meta-item tag">WordPress</a>
+                
+                <a href="../../tags/php.html" class="post-meta-item tag">php</a>
+                
+                
+            </div>
+            
+            
+        </header>
+        
+        <div class="post-content">
+            <p>WordPress是目前应用最为广泛的建站框架。身为一个喜欢搞事的开(ben)发(ke)者(sheng)，用别人的主题总是没有自己开发一款主题来的爽。虽然我算是一个web开发纯种小白，但是还是想尝试一下，在学习中进步。</p>
+<p>以下会根据开发进程以日为单位记录。</p>
+<p>项目托管于腾讯云，使用宝塔面板对后台主题文件进行编辑。</p>
+<p>主题开发网址：<a rel="noreferrer noopener" aria-label="实验室（在新窗口打开）" href="http://www.swmun2020.cn" target="_blank">Theme-LT</a>。</p>
+<p>2020-4-13更新：LT主题已正式发布开源，本文封贴。详见：<a href="../../posts/2020/wordpressxiang-ying-shi-zhu-ti-lt.html" target="_blank" rel="noreferrer noopener" aria-label="WordPress响应式主题：LT（在新窗口打开）">WordPress响应式主题：LT</a></p>
+<hr class="wp-block-separator"/>
+<h4>2020-3-5</h4>
+<p>对多款主题进行开源学习，了解了一款wp主题的基本框架与结构，尝试模仿了多种php功能代码，阅读了不少文献来提升自己对相关知识的了解与掌握。</p>
+<h4>2020-3-6</h4>
+<p>正式开始对LT主题的开发。完成了页面的分块与基础功能的制作，暂未添加functions。这个阶段遇到的问题是CSS相关语法并不熟练，以往只是知其然，而不知其所以然，在正式实战的时候就遇见了很难解决的语法问题。</p>
+<h4>2020-3-7</h4>
+<p>尝试进一步完善主题框架，完成了对设置面板的集成。在调试面板传参中遇到了很多该死的问题，正在寻找解决办法。这个阶段问题主要在css样式往往无法正确加载，使网页处于一个及其丑陋的状态。</p>
+<p><strong>[图片缺失]</strong> 原图：<a href="https://www.edisoncgh.com/wp-content/uploads/2020/03/2020030712290113-1024x485.png">https://www.edisoncgh.com/wp-content/uploads/2020/03/2020030712290113-1024x485.png</a></p><figcaption>这个阶段完成了大致框架的搭建</figcaption></figure>
+<h4>2020-3-8</h4>
+<p>基本解决了css无法加载的问题，事实上大多数时候css样式不显示都是样式表引用上出了问题，要不就是浏览器缓存了css文件，导致它没有实时更新，这时候可以用ctrl+f5强制刷新。我初步采用知名的option framework作为主题的后台管理面板。这个阶段的主要问题是OF收集到的数据无法正常的输出来，可能是它太年迈的原因，现在也正在寻找一款更符合当下的集成面板。</p>
+<p><strong>[图片缺失]</strong> 原图：<a href="https://www.edisoncgh.com/wp-content/uploads/2020/03/2020030814380855-1024x537.png">https://www.edisoncgh.com/wp-content/uploads/2020/03/2020030814380855-1024x537.png</a></p><figcaption>完成了页面每个模块的分区，可以进入到css样式的设计了</figcaption></figure>
+<p>下一步可能会先在ps上绘出lt主题的概念图，方便后续设计css样式。也会再去研究一些js的东西，现在的侧边栏真是太丑太呆板了。</p>
+<h4>2020-3-11</h4>
+<p>删掉了大多数样式，准备从头开始仔细设计。因为始终无法正确调取用户数据，所以放弃了option framework，改用option tree作为后台管理面板，但在集成它的过程中又出现了一些问题，真是太折寿了。蓝桥杯的日子一步步逼近，后续可能会放缓开发进度。</p>
+<p>感觉自己还是太浮躁了。对着ps画了俩小时也没画出草图来，只能走一步看一步了，权当消遣吧。</p>
+<p><strong>[图片缺失]</strong> 原图：<a href="https://www.edisoncgh.com/wp-content/uploads/2020/03/2020031107253466-1024x539.png">https://www.edisoncgh.com/wp-content/uploads/2020/03/2020031107253466-1024x539.png</a></p>
+<h4>2020-3-13</h4>
+<p>完成了侧边栏的代码，并调整了主页面分布。尽管它现在依然非常的丑，但已经能看到大体框架了。</p>
+<p><strong>[图片缺失]</strong> 原图：<a href="https://www.edisoncgh.com/wp-content/uploads/2020/03/2020031218042415-1024x543.png">https://www.edisoncgh.com/wp-content/uploads/2020/03/2020031218042415-1024x543.png</a></p>
+<h4>2020-3-16</h4>
+<p>重新编写了侧边栏，它现在看起来棒极了。尝试设计友链界面，但是在引入头像的时候出现了困难，希望学习其他dalao的写法可以帮助我解决这个问题。接下来的目标是整理源码彻底地清晰地划分各个区块并开始设计整个主题的美术风格，然后在优化一些细节。</p>
+<p><strong>[图片缺失]</strong> 原图：<a href="https://www.edisoncgh.com/wp-content/uploads/2020/03/2020031517141990-1024x538.png">https://www.edisoncgh.com/wp-content/uploads/2020/03/2020031517141990-1024x538.png</a></p><figcaption>侧边栏展开状态</figcaption></figure>
+<p><strong>[图片缺失]</strong> 原图：<a href="https://www.edisoncgh.com/wp-content/uploads/2020/03/2020031517150043-1024x537.png">https://www.edisoncgh.com/wp-content/uploads/2020/03/2020031517150043-1024x537.png</a></p><figcaption>侧边栏隐藏状态，做了hover属性美化</figcaption></figure>
+<h4>2020-3-23</h4>
+<p>这段时间真是该死地忙啊。意识到万丈高楼平地起的困难性，我重装了LT主题的云服务器，打算推翻重来，后续会基于前人搭建好的主题框架进行开(xiu)发(gai)，同时我已经想好了LT主题的全称：Low-key Theme，听上去有些蠢，应该会再改吧。</p>
+<h4>2020-3-24</h4>
+<p>终于完成了重制，总算是解决了集成面板的问题，去嫖了一个大佬的后台代码。新版的LT主题基于<a href="http://www.zhutihome.net/6542.html" target="_blank" rel="noreferrer noopener" aria-label="原主题之家king主题（在新窗口打开）">原主题之家king主题</a>的已有框架，因为原作者的博客现在变成了二手苹果交易网站，所以这里给出他两年前在主题之家上传的主题页面，感谢king主题给我带来的启发。</p>
+<p><strong>[图片缺失]</strong> 原图：<a href="https://www.edisoncgh.com/wp-content/uploads/2020/03/2020032412132384-1024x542.png">https://www.edisoncgh.com/wp-content/uploads/2020/03/2020032412132384-1024x542.png</a></p>
+<p>还是打算分块设计样式，模块化嘛。得益于king的框架，顺便也完成了主题的响应化。</p>
+<h4>2020-3-26</h4>
+<p>重新设计了css样式，它现在看上去真是棒极了。以现在的完成度其实可以开始迭代版本号了，但是友链归档什么的都还没写所以不着急。</p>
+<p><strong>[图片缺失]</strong> 原图：<a href="https://www.edisoncgh.com/wp-content/uploads/2020/03/2020032603460127-1024x541.png">https://www.edisoncgh.com/wp-content/uploads/2020/03/2020032603460127-1024x541.png</a></p>
+<h4>2020-3-27</h4>
+<p>仔细的学习了其他大佬的主题，发现这个完成度还差得远...给置顶文章加了提示，集成了代码高亮。接下来回去学习一些canvas的动画美化并研究一下wp的函数，打算给置顶文章做单独的样式。</p>
+<p><strong>[图片缺失]</strong> 原图：<a href="https://www.edisoncgh.com/wp-content/uploads/2020/03/2020032704593041.png">https://www.edisoncgh.com/wp-content/uploads/2020/03/2020032704593041.png</a></p><figcaption>置顶提示</figcaption></figure>
+<p><strong>[图片缺失]</strong> 原图：<a href="https://www.edisoncgh.com/wp-content/uploads/2020/03/2020032704594857.png">https://www.edisoncgh.com/wp-content/uploads/2020/03/2020032704594857.png</a></p><figcaption>粗糙的代码高亮</figcaption></figure>
+<h4>2020-3-30</h4>
+<p>给主题装了个烂大街的canvas动画背景，后面应该会改，等我研究研究。用矢量图标替换了原来主页上的emoji，它现在看起来高级了不少。</p>
+<p><strong>[图片缺失]</strong> 原图：<a href="https://www.edisoncgh.com/wp-content/uploads/2020/03/2020033013160939.png">https://www.edisoncgh.com/wp-content/uploads/2020/03/2020033013160939.png</a></p><figcaption>动画与图标一览</figcaption></figure>
+<h4>2020-4-1</h4>
+<p>再次更改了页面布局，加上了顶部菜单栏，但还没有在主题设置面板做相应的表单设计，后面会完善。友链页面与评论区样式重设好后可能就考虑发布了。</p>
+<p><strong>[图片缺失]</strong> 原图：<a href="https://www.edisoncgh.com/wp-content/uploads/2020/03/2020033112203957.png">https://www.edisoncgh.com/wp-content/uploads/2020/03/2020033112203957.png</a></p>
+<h4>2020-4-3</h4>
+<p>给页面加上了GitHub Corner，毕竟gayhub是码农的好伙计。美化了滚动条样式，让它更符合我LT主题的极(xing)简(leng)风(dan)。</p>
+<p><strong>[图片缺失]</strong> 原图：<a href="https://www.edisoncgh.com/wp-content/uploads/2020/04/2020040313343127.png">https://www.edisoncgh.com/wp-content/uploads/2020/04/2020040313343127.png</a></p><figcaption>那一坨黑的就是滚动条</figcaption></figure>
+<p>优化了后台控制面板，完善了它的功能，使主题的自由度更高也让主题看上去更正规。友链页面完成了拉取操作，只差样式的设计就可以实用了。</p>
+<p><strong>[图片缺失]</strong> 原图：<a href="https://www.edisoncgh.com/wp-content/uploads/2020/04/2020040313313359.png">https://www.edisoncgh.com/wp-content/uploads/2020/04/2020040313313359.png</a></p>
+<p>在完善友链模板后应该就会发布并开源，真是感慨啊，没想到疫情会带来如此高的生产力。</p>
+<h4>2020-4-6</h4>
+<p>今天是LT主题启动一月整诶，它的进度比我想象中快很多。但是半个月内可能都无法发布，因为最恼火的评论区还没有完成设计与重制，友链界面也没完成样式设计，但能有这个进度我已经很满足了。</p>
+<h4>2020-4-7</h4>
+<p>重置了评论区模块，画风上与主题保持了一致。我还为博主做了特别标记以防止高仿，集成表情或者更换默认头像可能会在正式发布后以后续版本迭代的形式进行添加。</p>
+<p><strong>[图片缺失]</strong> 原图：<a href="https://www.edisoncgh.com/wp-content/uploads/2020/04/2020040618121346.png">https://www.edisoncgh.com/wp-content/uploads/2020/04/2020040618121346.png</a></p><figcaption>包含hover样式美化的魔改评论区</figcaption></figure>
+<h4>2020-4-12</h4>
+<p>完成了友链界面，到此为止LT的完成度已经及格了，可能会考虑开源发布。</p>
+<p><strong>[图片缺失]</strong> 原图：<a href="https://www.edisoncgh.com/wp-content/uploads/2020/04/2020041210211944-1024x537.png">https://www.edisoncgh.com/wp-content/uploads/2020/04/2020041210211944-1024x537.png</a></p><figcaption>还为头像做了hover美化，悬停会旋转</figcaption></figure>
+<h4>2020-4-13</h4>
+<p>今天正式完成发布，历时39天。真是感慨良多啊。往后可能会陆陆续续更新一些小功能，但不会去动整个的结构了，可能精修了Vue.js后会做代码重构，但不是最近的工作了。版本更新的信息会放在<a href="../../posts/2020/wordpressxiang-ying-shi-zhu-ti-lt.html" target="_blank" rel="noreferrer noopener" aria-label="LT主题独立的文章（在新窗口打开）">LT主题独立的文章</a>中 ，本文到此也就封贴了。</p>
+<p>以下给出主题发布地点：</p>
+<ul><li><a href="https://github.com/edisoncgh/LT_theme" target="_blank" rel="noreferrer noopener" aria-label="GitHub（在新窗口打开）">GitHub</a></li></ul>
+        </div>
+        
+        <footer class="post-footer" style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--color-border); color: var(--color-text-secondary); font-size: 0.875rem;">
+            <p>本文作者：博主</p>
+            <p>原文链接：<a href="../../posts/2020/ltzhu-ti-kai-fa-ri-zhi.html">../../posts/2020/ltzhu-ti-kai-fa-ri-zhi.html</a></p>
+        </footer>
+    </article>
+    
+    <nav class="post-nav">
+    
+    <a href="../../posts/2020/shu-lun-zhi-su-shu-shai.html" class="post-nav-item prev">
+        <span class="post-nav-label">← 上一篇</span>
+        <span class="post-nav-title">数论之素数筛</span>
+    </a>
+    
+
+    
+    <div class="post-nav-item next"></div>
+    
+</nav>
+
+</main>
+
+    
+    <!-- site_templates/components/footer.html -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-links">
+      
+      
+    </div>
+    <p>© 我的博客. Powered by Django & GitHub Pages.</p>
+  </div>
+</footer>
+    
+    <script src="../../static/js/main.js"></script>
+    
+<script src="../../static/vendor/katex/katex.min.js"></script>
+<script src="../../static/vendor/mermaid/mermaid.min.js"></script>
+<script>
+    // 初始化 Mermaid
+    if (typeof mermaid !== 'undefined') {
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    }
+    
+    // 渲染 KaTeX 公式
+    document.querySelectorAll('.katex-display').forEach(function(el) {
+        if (typeof katex !== 'undefined') {
+            katex.render(el.textContent, el, { displayMode: true, throwOnError: false });
+        }
+    });
+</script>
+
+</body>
+</html>

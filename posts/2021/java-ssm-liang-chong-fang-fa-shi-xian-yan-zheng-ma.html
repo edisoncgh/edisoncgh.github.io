@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <!-- Meta headers for SEO -->
+<meta name="author" content="">
+<meta name="generator" content="EDGP - Django Static Blog Generator">
+    <title>Java SSM 两种方法实现验证码 - 我的博客</title>
+    <link rel="stylesheet" href="../../static/css/main.css">
+    
+<link rel="stylesheet" href="../../static/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../static/css/highlight.css">
+
+</head>
+<body>
+    <!-- site_templates/components/navbar.html -->
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="../../index.html" class="navbar-brand">我的博客</a>
+    <div class="navbar-actions">
+      <button class="theme-toggle" onclick="toggleTheme()" title="切换主题">
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+      <button class="navbar-toggle" onclick="toggleMenu()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12h18M3 6h18M3 18h18"></path>
+        </svg>
+      </button>
+    </div>
+    <ul class="navbar-menu" id="navMenu">
+      <li><a href="../../index.html">首页</a></li>
+      <li><a href="../../posts.html">博文</a></li>
+      <li><a href="../../archive.html">归档</a></li>
+      <li><a href="../../tags/index.html">标签</a></li>
+      <li><a href="../../moments.html">说说</a></li>
+      <li><a href="../../friends.html">友链</a></li>
+      <li><a href="../../about.html">关于</a></li>
+    </ul>
+  </div>
+</nav>
+    
+    
+<main class="container" style="padding-top: 3rem; padding-bottom: 3rem;">
+    <article class="post-detail">
+        <header class="post-header">
+            <h1 class="post-title">Java SSM 两种方法实现验证码</h1>
+            
+            <div class="post-meta">
+                <span class="post-meta-item">
+                    <svg class="post-meta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    2021 年 06 月 17 日
+                </span>
+                
+                <a href="../../categories/kai-fa.html" class="post-meta-item category">
+                    <svg class="post-meta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    开发
+                </a>
+                
+                
+                
+                <a href="../../tags/java.html" class="post-meta-item tag">Java</a>
+                
+                <a href="../../tags/java-ssm.html" class="post-meta-item tag">Java SSM</a>
+                
+                
+            </div>
+            
+            
+        </header>
+        
+        <div class="post-content">
+            <h3>方法1：<code>kaptcha</code>开源组件。</h3>
+<ol>
+<li>导入maven依赖</li>
+</ol>
+<pre data-language=XML><code class="language-markup ">&lt;!--  引入kaptcha依赖  --&gt;
+&lt;!-- https://mvnrepository.com/artifact/com.github.penggle/kaptcha --&gt;
+&lt;dependency&gt;
+   &lt;groupId&gt;com.github.penggle&lt;/groupId&gt;
+   &lt;artifactId&gt;kaptcha&lt;/artifactId&gt;
+   &lt;version&gt;2.3.2&lt;/version&gt;
+&lt;/dependency&gt;
+</code></pre>
+<ol start="2">
+<li><code>index.jsp</code>页面</li>
+</ol>
+<pre data-language=HTML><code class="language-markup ">&lt;form action="check.jsp"&gt;
+
+   &lt;div&gt;
+      &lt;label&gt;验证码&lt;/label&gt;
+      &lt;input 
+         required name="VerificationCode" 
+         type="text" 
+         placeholder="请输入验证码" 
+         autocomplete="off" 
+      /&gt;
+   &lt;/div&gt;
+
+   &lt;div&gt;
+      &lt;img alt="验证码" id="imageCode" src="randomCode.jpg" /&gt;
+      &lt;button onclick="reload()"&gt;看不清?&lt;/a&gt;
+   &lt;/div&gt;
+
+   &lt;div&gt;
+      &lt;button type="submit"&gt;进行验证&lt;/button&gt;
+   &lt;/div&gt;
+
+&lt;/form&gt;
+
+&lt;script type="text/javascript"&gt;
+   function reload() {
+      document.getElementById("imageCode").src = "randomCode.jpg";
+   }
+&lt;/script&gt;
+</code></pre>
+<ol start="3">
+<li><code>check.jsp</code>页面</li>
+</ol>
+<pre data-language=HTML><code class="language-markup ">&lt;body&gt;
+   &lt;%
+      // 验证码校验
+      String k = (String)session.getAttribute(Constants.KAPTCHA_SESSION_KEY);
+      String str = request.getParameter("VerificationCode");
+      String msg;
+      if(k.equalsIgnoreCase(str)) {
+         msg = "验证成功";
+      } else {
+         msg = "验证失败";
+      }
+   %&gt;
+   &lt;p&gt;&lt;%=msg%&gt;&lt;/p&gt;
+&lt;/body&gt;
+</code></pre>
+<h3>方法2：<code>servlet</code>手动实现。</h3>
+<ol>
+<li>验证码生成</li>
+</ol>
+<pre><code class="language-java ">public class ImageServlet extends HttpServlet {
+   public void createCode(HttpServletRequest request, HttpServletResponse response) throws IOException {
+      BufferedImage img = new BufferedImage(68, 22, BufferedImage.TYPE_INT_RGB);
+      // 创建画布
+      Graphics canvas = img.getGraphics();
+      // 初始化颜色
+      Color color = new Color(200,150,255);
+      canvas.setColor(color);
+      canvas.fillRect(0,0,68,22);
+
+      // 验证码中可能出现的字符
+      char[] ch = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".toCharArray();
+      // 初始化随机
+      Random random = new Random();
+      int len = ch.length;
+      // 将生成出来的验证码缓存成字符串，方便传到session中进行验证
+      StringBuffer stringBuffer = new StringBuffer();
+      for(int i = 0; i &lt; 4; i++) {
+            int index = random.nextInt(len);
+            // 颜色随机
+            canvas.setColor(new Color(random.nextInt(88), random.nextInt(188), random.nextInt(255)));
+            canvas.drawString(ch[index] + "", (i * 15) + 3, 18);
+            // 缓存验证码文字
+            stringBuffer.append(ch[index]);
+      }
+      // 将验证码传入session
+      request.getSession().setAttribute("picCode", stringBuffer.toString());
+      // 展示验证码
+      ImageIO.write(img, "JPG", response.getOutputStream());
+   }
+}
+</code></pre>
+<ol start="2">
+<li>验证码校验</li>
+</ol>
+<pre><code class="language-java ">public class CheckServlet extends HttpServlet {
+   public void check(HttpServletRequest request, HttpServletResponse response) throws IOException {
+      // 从session获取生成出来的验证码
+      String picCode = (String)request.getSession().getAttribute("picCode");
+      // 通过http协议从前端获取用户输入的验证码
+      String VerificationCode = request.getParameter("VerificationCode");
+      // 设置输出的编码格式
+      response.setContentType("text/html;charset=UTF-8");
+      // 初始化输出流
+      PrintWriter out = response.getWriter();
+
+      // 验证码校验，无视大小写
+      if(VerificationCode.equalsIgnoreCase(picCode)) {
+            out.println("验证成功");
+      } else {
+            out.println("验证失败");
+      }
+
+      // 释放
+      out.flush();
+      out.close();
+   }
+}
+</code></pre>
+        </div>
+        
+        <footer class="post-footer" style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--color-border); color: var(--color-text-secondary); font-size: 0.875rem;">
+            <p>本文作者：博主</p>
+            <p>原文链接：<a href="../../posts/2021/java-ssm-liang-chong-fang-fa-shi-xian-yan-zheng-ma.html">../../posts/2021/java-ssm-liang-chong-fang-fa-shi-xian-yan-zheng-ma.html</a></p>
+        </footer>
+    </article>
+    
+    <nav class="post-nav">
+    
+    <a href="../../posts/2021/java-shi-xian-you-jian-tui-song.html" class="post-nav-item prev">
+        <span class="post-nav-label">← 上一篇</span>
+        <span class="post-nav-title">Java 实现邮件推送</span>
+    </a>
+    
+
+    
+    <a href="../../posts/2021/java-ssm-vo-dto-do-po-de-han-yi.html" class="post-nav-item next">
+        <span class="post-nav-label">下一篇 →</span>
+        <span class="post-nav-title">Java SSM VO、DTO、DO、PO 的含义</span>
+    </a>
+    
+</nav>
+
+</main>
+
+    
+    <!-- site_templates/components/footer.html -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-links">
+      
+      
+    </div>
+    <p>© 我的博客. Powered by Django & GitHub Pages.</p>
+  </div>
+</footer>
+    
+    <script src="../../static/js/main.js"></script>
+    
+<script src="../../static/vendor/katex/katex.min.js"></script>
+<script src="../../static/vendor/mermaid/mermaid.min.js"></script>
+<script>
+    // 初始化 Mermaid
+    if (typeof mermaid !== 'undefined') {
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    }
+    
+    // 渲染 KaTeX 公式
+    document.querySelectorAll('.katex-display').forEach(function(el) {
+        if (typeof katex !== 'undefined') {
+            katex.render(el.textContent, el, { displayMode: true, throwOnError: false });
+        }
+    });
+</script>
+
+</body>
+</html>

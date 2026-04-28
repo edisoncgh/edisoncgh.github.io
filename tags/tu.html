@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <!-- Meta headers for SEO -->
+<meta name="author" content="">
+<meta name="generator" content="EDGP - Django Static Blog Generator">
+    <title>#图 - 我的博客</title>
+    <link rel="stylesheet" href="../static/css/main.css">
+    
+</head>
+<body>
+    <!-- site_templates/components/navbar.html -->
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="../index.html" class="navbar-brand">我的博客</a>
+    <div class="navbar-actions">
+      <button class="theme-toggle" onclick="toggleTheme()" title="切换主题">
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+      <button class="navbar-toggle" onclick="toggleMenu()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12h18M3 6h18M3 18h18"></path>
+        </svg>
+      </button>
+    </div>
+    <ul class="navbar-menu" id="navMenu">
+      <li><a href="../index.html">首页</a></li>
+      <li><a href="../posts.html">博文</a></li>
+      <li><a href="../archive.html">归档</a></li>
+      <li><a href="../tags/index.html">标签</a></li>
+      <li><a href="../moments.html">说说</a></li>
+      <li><a href="../friends.html">友链</a></li>
+      <li><a href="../about.html">关于</a></li>
+    </ul>
+  </div>
+</nav>
+    
+    
+<!-- 页面头部 -->
+<header class="page-header">
+    <h1 class="page-title">#图</h1>
+    <p class="page-description">共 6 篇文章</p>
+</header>
+
+<!-- 主内容区 -->
+<main class="container" style="padding-bottom: 3rem;">
+    <div class="post-list">
+        
+        <article class="post-card">
+            <h2 class="post-card-title">
+                <a href="../posts/2021/leetcodemei-ri-yi-ti-bao-zheng-tu-ke-wan-quan-bian-li.html">LeetCode每日一题：保证图可完全遍历</a>
+            </h2>
+            <div class="post-card-meta">
+                <span class="post-card-meta-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    2021-01-27
+                </span>
+                
+                <a href="../categories/zuo-ti.html" class="category">做题</a>
+                
+            </div>
+            <p class="post-card-excerpt">传送门 思路 这是一道hard题，但感觉并不是很hard。 题目要求一个无向图在保证其连通性下能删除的最大边数。那么用并查集的思想，可以理解为“给一个n个节点的图添加数量最少的无向边使其连通。” 为Alice和Bob两人各单独维护一个并查集，挨个加入每条边。如果当前边的两个顶点已经连通了，那么这个边就是一个多余边，直接计数器++。 值得注意的是，添加边的时候应该优先考虑type3的边，即公共边。因为公共边是共用的，考虑一种极端情况：对于同一个图，图中仅有type1、2边与仅有type3边。 因为对于每一个人，都要确保图的连通性，所以前者情况下，边数需要2*n=2n条，因为私有边不能公用；而后者情况下仅需要n条边，因为type3的边可以共用。以这个极端例子可以讨论在添加边的时候公有边优先级更高。 考虑非法状态，如果题目所给图对于二人中至少一人是非连通的，那么显然应该返回-1。 代码 ```cpp class Disjoint { private: unordered_map father; unordered_map rank; public: int cnt; void init(int n) { cnt = n; for (int i = 0; i &lt; n; i++) { rank[i] = 1; father[i] = …</p>
+            <div class="post-card-footer">
+                <div class="tags">
+                    
+                    <a href="../tags/tu.html" class="tag">图</a>
+                    
+                    <a href="../tags/bing-cha-ji.html" class="tag">并查集</a>
+                    
+                    <a href="../tags/mei-ri-yi-ti.html" class="tag">每日一题</a>
+                    
+                </div>
+                <a href="../posts/2021/leetcodemei-ri-yi-ti-bao-zheng-tu-ke-wan-quan-bian-li.html" class="btn btn-secondary">阅读全文 →</a>
+            </div>
+        </article>
+        
+        <article class="post-card">
+            <h2 class="post-card-title">
+                <a href="../posts/2021/leetcodemei-ri-yi-ti-lian-tong-wang-luo-de-cao-zuo-ci-shu.html">LeetCode每日一题：连通网络的操作次数</a>
+            </h2>
+            <div class="post-card-meta">
+                <span class="post-card-meta-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    2021-01-23
+                </span>
+                
+                <a href="../categories/zuo-ti.html" class="category">做题</a>
+                
+            </div>
+            <p class="post-card-excerpt">传送门 思路 力扣这个月的daily哟，已经变成了并查集的形状了。 题意很裸，本质上就是求联通分量的个数，和LeetCode每日一题：移除最多的同行或同列石头很像。两个连通分量相接通需要1条边，n个就需要n-1条边，求这个n并返回n-1作为答案就行了。 根据题设，显然有connections.size() &amp;lt; n-1时，返回-1. 代码 ```cpp class Solution { private: unordered_map father; unordered_map rank; public: int cnt; void init(int n) { cnt = n; for (int i = 0; i &lt; n; i++) { rank[i] …</p>
+            <div class="post-card-footer">
+                <div class="tags">
+                    
+                    <a href="../tags/tu.html" class="tag">图</a>
+                    
+                    <a href="../tags/bing-cha-ji.html" class="tag">并查集</a>
+                    
+                    <a href="../tags/mei-ri-yi-ti.html" class="tag">每日一题</a>
+                    
+                </div>
+                <a href="../posts/2021/leetcodemei-ri-yi-ti-lian-tong-wang-luo-de-cao-zuo-ci-shu.html" class="btn btn-secondary">阅读全文 →</a>
+            </div>
+        </article>
+        
+        <article class="post-card">
+            <h2 class="post-card-title">
+                <a href="../posts/2021/leetcodemei-ri-yi-ti-lian-jie-suo-you-dian-de-zui-xiao-fei-yong.html">LeetCode每日一题：连接所有点的最小费用</a>
+            </h2>
+            <div class="post-card-meta">
+                <span class="post-card-meta-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    2021-01-20
+                </span>
+                
+                <a href="../categories/zuo-ti.html" class="category">做题</a>
+                
+            </div>
+            <p class="post-card-excerpt">传送门 思路 题意挺简单的，就是在一个直角坐标系内给出若干点，求一个最小生成树，可以用prim直接写，也可以建图用 并查集维护边集再Kruskal。二者的介绍详见博客：最小生成树--Prim算法&amp;amp;Kruskal算法。 代码 prim ```cpp class Solution { public: int minCostConnectPoints(vector&gt;&amp; points) { const int n = points.size(); int ans = 0, mp[1005][1005], dis[1005]; bool flag[1005]={0}; memset(dis, 0x3f, sizeof(dis)); for (int i = 0; i &lt; n; i++){ for (int j = …</p>
+            <div class="post-card-footer">
+                <div class="tags">
+                    
+                    <a href="../tags/tu.html" class="tag">图</a>
+                    
+                    <a href="../tags/bing-cha-ji.html" class="tag">并查集</a>
+                    
+                    <a href="../tags/zui-xiao-sheng-cheng-shu.html" class="tag">最小生成树</a>
+                    
+                </div>
+                <a href="../posts/2021/leetcodemei-ri-yi-ti-lian-jie-suo-you-dian-de-zui-xiao-fei-yong.html" class="btn btn-secondary">阅读全文 →</a>
+            </div>
+        </article>
+        
+        <article class="post-card">
+            <h2 class="post-card-title">
+                <a href="../posts/2020/poj2524-ubiquitous-religions.html">poj2524：Ubiquitous Religions</a>
+            </h2>
+            <div class="post-card-meta">
+                <span class="post-card-meta-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    2020-10-08
+                </span>
+                
+                <a href="../categories/zuo-ti.html" class="category">做题</a>
+                
+            </div>
+            <p class="post-card-excerpt">传送门 题目大意 一个学校有n(n&amp;lt;=50000)个学生，他们都可能信仰不同的宗教，你不能一个一个去问他们的信仰，但你可以通过询问得知两个学生的信仰是否一致，询问有m(m&amp;lt;=n*(n-1)/2)次。通过询问你可以知道校内学生的信仰总数上限，找到这个上限作为答案。 思路 其实就是一个并查集，题目翻译过来就是说给你一个图与它的一些边，找到所有的联通分量。 代码 ```cpp #include  #include  #include  #include  #include  using namespace std; const int N = 55000; int cnt; int n, m; int dad[N]; void init(int top) { for(int i = 1; i &lt;= top; i++) { …</p>
+            <div class="post-card-footer">
+                <div class="tags">
+                    
+                    <a href="../tags/shua-ti.html" class="tag">刷题</a>
+                    
+                    <a href="../tags/tu.html" class="tag">图</a>
+                    
+                    <a href="../tags/bing-cha-ji.html" class="tag">并查集</a>
+                    
+                </div>
+                <a href="../posts/2020/poj2524-ubiquitous-religions.html" class="btn btn-secondary">阅读全文 →</a>
+            </div>
+        </article>
+        
+        <article class="post-card">
+            <h2 class="post-card-title">
+                <a href="../posts/2020/leetcodeshuang-zhou-sai-33.html">LeetCode双周赛#33</a>
+            </h2>
+            <div class="post-card-meta">
+                <span class="post-card-meta-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    2020-08-24
+                </span>
+                
+                <a href="../categories/zuo-ti.html" class="category">做题</a>
+                
+            </div>
+            <p class="post-card-excerpt">传送门 t1 千位分隔数 给定一个整型数，给它每三位加上一个分隔符。 做法有很多，憨一点可以用取出每一位数字来做，但看这个范围估计是要炸的，所以我这里选择转成string来做。 转成string，计数，每三位加上一个&quot;.&quot;最后翻转一下就行了，记得处理一下前缀“.”。 ```cpp class Solution { public: string thousandSeparator(int n) { string str = to_string(n); if(n &lt; 1000) return str; int m = str.size(); string ans = &quot;&quot;; int cnt = 0; for(int i = m-1; i &gt;= 0; i--) { …</p>
+            <div class="post-card-footer">
+                <div class="tags">
+                    
+                    <a href="../tags/shuang-zhou-sai.html" class="tag">双周赛</a>
+                    
+                    <a href="../tags/tu.html" class="tag">图</a>
+                    
+                    <a href="../tags/zi-fu-chuan.html" class="tag">字符串</a>
+                    
+                </div>
+                <a href="../posts/2020/leetcodeshuang-zhou-sai-33.html" class="btn btn-secondary">阅读全文 →</a>
+            </div>
+        </article>
+        
+        <article class="post-card">
+            <h2 class="post-card-title">
+                <a href="../posts/2020/tu-de-zhi-shi-dian-hui-zong.html">图的知识点汇总</a>
+            </h2>
+            <div class="post-card-meta">
+                <span class="post-card-meta-item">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                    2020-06-01
+                </span>
+                
+                <a href="../categories/zuo-ti.html" class="category">做题</a>
+                
+            </div>
+            <p class="post-card-excerpt">[图片缺失] 原图：https://www.edisoncgh.com/wp-content/uploads/2020/06/图-xmind-589x1024.png 图 逻辑结构 遍历 dfs 栈/递归 ①从图中某个顶点V0出发②找出刚访问的顶点的第一个邻接点，访问它并将他置位当前节点③重复步骤2直至当前节点不再有邻接点④返回上一个仍有邻接点并未被访问过的节点，重复步骤 bfs 队列 依次访问当前节点的每一个邻接点 存储结构 邻接矩阵 定义 设矩阵A，对于任意的Vi与Vj，若∈VR，则Aij＝1，反之为0 实现 有权图的邻接矩阵初值赋为∞，无权图初值为0. 再通过循环存入每一条弧。 复杂度 时间复杂度 存弧的时间复杂度为O(e)，赋初值的时间复杂度为O(n²) 空间复杂度 空间复杂度为O(n²) 特性 便于运算 因为使用矩阵存储，所以可以便捷地访问每一条弧。显然，判断弧存在、求顶点的度都可以在短时间内较优地完成 …</p>
+            <div class="post-card-footer">
+                <div class="tags">
+                    
+                    <a href="../tags/tu.html" class="tag">图</a>
+                    
+                    <a href="../tags/shu-ju-jie-gou.html" class="tag">数据结构</a>
+                    
+                </div>
+                <a href="../posts/2020/tu-de-zhi-shi-dian-hui-zong.html" class="btn btn-secondary">阅读全文 →</a>
+            </div>
+        </article>
+        
+    </div>
+</main>
+
+    
+    <!-- site_templates/components/footer.html -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-links">
+      
+      
+    </div>
+    <p>© 我的博客. Powered by Django & GitHub Pages.</p>
+  </div>
+</footer>
+    
+    <script src="../static/js/main.js"></script>
+    
+</body>
+</html>

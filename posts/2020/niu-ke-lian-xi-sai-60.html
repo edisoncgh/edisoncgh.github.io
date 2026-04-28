@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <!-- Meta headers for SEO -->
+<meta name="author" content="">
+<meta name="generator" content="EDGP - Django Static Blog Generator">
+    <title>牛客练习赛60 - 我的博客</title>
+    <link rel="stylesheet" href="../../static/css/main.css">
+    
+<link rel="stylesheet" href="../../static/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../static/css/highlight.css">
+
+</head>
+<body>
+    <!-- site_templates/components/navbar.html -->
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="../../index.html" class="navbar-brand">我的博客</a>
+    <div class="navbar-actions">
+      <button class="theme-toggle" onclick="toggleTheme()" title="切换主题">
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+      <button class="navbar-toggle" onclick="toggleMenu()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12h18M3 6h18M3 18h18"></path>
+        </svg>
+      </button>
+    </div>
+    <ul class="navbar-menu" id="navMenu">
+      <li><a href="../../index.html">首页</a></li>
+      <li><a href="../../posts.html">博文</a></li>
+      <li><a href="../../archive.html">归档</a></li>
+      <li><a href="../../tags/index.html">标签</a></li>
+      <li><a href="../../moments.html">说说</a></li>
+      <li><a href="../../friends.html">友链</a></li>
+      <li><a href="../../about.html">关于</a></li>
+    </ul>
+  </div>
+</nav>
+    
+    
+<main class="container" style="padding-top: 3rem; padding-bottom: 3rem;">
+    <article class="post-detail">
+        <header class="post-header">
+            <h1 class="post-title">牛客练习赛60</h1>
+            
+            <div class="post-meta">
+                <span class="post-meta-item">
+                    <svg class="post-meta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    2020 年 03 月 27 日
+                </span>
+                
+                <a href="../../categories/zuo-ti.html" class="post-meta-item category">
+                    <svg class="post-meta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    做题
+                </a>
+                
+                
+                
+                <a href="../../tags/wang-sai.html" class="post-meta-item tag">网赛</a>
+                
+                
+            </div>
+            
+            
+        </header>
+        
+        <div class="post-content">
+            <p>日常爆零，平生夙愿是不要再爆了。<a href="https://ac.nowcoder.com/acm/contest/4853" target="_blank" rel="noreferrer noopener" aria-label="比赛传送门→（在新窗口打开）">比赛传送门→</a></p>
+<h3>A大吉大利</h3>
+<p><strong>题目</strong><br>给定n(&lt;1e5)个整数a1,a2,...,an，计算</p>
+<p><strong>[图片缺失]</strong> 原图：<a href="https://www.edisoncgh.com/wp-content/uploads/2020/03/2020032714292561.png">https://www.edisoncgh.com/wp-content/uploads/2020/03/2020032714292561.png</a></p><figcaption>“&amp;”为位与运算符</figcaption></figure>
+<p><strong>输入</strong><br>第一行一个整数n.<br>第二行n个整数ai​.</p>
+<p><strong>输出</strong><br>一个整数表示上述求和式的答案.</p>
+<p><strong>样例</strong></p>
+<pre class="wp-block-preformatted">样例输入
+5
+1 2 3 4 5</pre>
+<pre class="wp-block-preformatted">样例输出
+33</pre>
+<p>赛时写了一个很老实的循环，果不其然T了。这时候基础不牢就地动山摇啊，硬是没想出来巧解，还是赛后去研究的，哎。</p>
+<p>考虑到位与运算的特性，将样例化为二进制来分析：</p>
+<p>0 0 1<br>0 1 0<br>0 1 1<br>1 0 0<br>1 0 1</p>
+<p>根据题意计算，以右起第一列为例，第一个1与所有的1位与得到3，第二个1与所有的1位与也得到3....就这样得到了3个3也就是9。显然，对于数据中所有整数的第i位，运算结果就是1的个数的平方。</p>
+<p>即，设有t[i]个数在二进制下的第i位为1，那么答案就会累加t<sup>2</sup>[i]个二进制下的1。所以就转化为了求：</p>
+<p><strong>[图片缺失]</strong> 原图：<a href="https://www.edisoncgh.com/wp-content/uploads/2020/03/2020032715275392.png">https://www.edisoncgh.com/wp-content/uploads/2020/03/2020032715275392.png</a></p>
+<p>因为答案以十进制输出，所以最后还要按位权乘2的i次幂转回10进制。</p>
+<pre class="wp-block-code"><code>#include &lt;cmath>
+#include &lt;cstdio>
+#include &lt;cstring>
+#include &lt;iostream>
+#include &lt;algorithm>
+
+#define get(x) scanf("%d", &amp;x)
+#define lget(x) scanf("%lld", &amp;x)
+#define set(a,b) memset(a, b, sizeof(a))
+#define rep(a, b, c) for (int a = b; a &lt;= c; a++)
+
+using namespace std;
+
+typedef long long ll;
+
+const int INF = 0X7F7F7F7F;
+const int LIM = 32;
+
+int n;
+ll ans;
+int a[LIM];
+
+int main()
+{
+	get(n);
+	rep(i, 1, n)
+	{
+		int num;
+		get(num);
+		int cnt = 0;
+		while(num)//取出每一个数二进制下的每一位 
+		{
+			a[cnt++] += num % 2;//第cnt位累加 
+			num /= 2;
+		}
+	}
+	for (int i = 0; i &lt; LIM; i++)
+		ans += 1ll * a[i] * a[i] * (1 &lt;&lt; i);//从0开始按位权转换 
+	cout &lt;&lt; ans;
+	return 0;
+}</code></pre>
+<h3>B三角形周长和</h3>
+<p><strong>题目</strong><br>给定平面上n个点的坐标,并且我们定义两个点的距离为曼哈顿距离.曼哈顿距离是指对两个点(x1,y1),,他们之间的距离为∣x2−x1∣+∣y2−y1∣。<br>众所周知三个点可以构成一个三角形,那么n个点可以构成C(n,3)​个三角形,现在你需要求出所有三角形的周长和。输出在模998244353意义下的答案.数据保证不存在三点共线. </p>
+<p><strong>输入</strong><br>第一行一个整数表示n.<br>接下来n行每行两个整数x,y表示一个点.</p>
+<p><strong>输出</strong><br>一个整数表示周长和</p>
+<p><strong>样例</strong></p>
+<pre class="wp-block-preformatted">样例输入
+3
+0 0
+1 0
+1 1</pre>
+<pre class="wp-block-preformatted">样例输出
+4</pre>
+<p>这题其实就是一道纯思维题。 真的差一点点就A了，死在草稿纸太乱，哎，还是人菜了。</p>
+<p>假设有5个点，编号为1,2,3,4,5。根据组合数原理，一共有以下几种组合：<br>1-2-3, 1-2-4, 1-2-5, 1-3-4, 1-3-5, 1-4-5;<br>2-3-4, 2-3-5, 2-4-5;<br>3-4-5.</p>
+<p>两点连成一条边，那么1-2就是第一条边，可以很清晰的看见一共计算了3次1-2边。事实上，每一条边都算了三次，这很容易数出来。</p>
+<p>那么不难总结出：对任意的n个点，他们两两连成的边在这道题里会被计算n-2次。这就是答案。</p>
+<pre class="wp-block-code"><code>#include &lt;cmath>
+#include &lt;cstdio>
+#include &lt;cstring>
+#include &lt;iostream>
+#include &lt;algorithm>
+
+#define get(x) scanf("%d", &amp;x)
+#define lget(x) scanf("%lld", &amp;x)
+#define set(a,b) memset(a, b, sizeof(a))
+#define rep(a, b, c) for (int a = b; a &lt;= c; a++)
+
+using namespace std;
+
+typedef long long ll;
+
+const int INF = 0X7F7F7F7F;
+const int LIM = 3333+5;
+const ll MOD = 998244353;
+
+int n;
+ll ans;
+ll x[LIM], y[LIM];
+
+int main()
+{
+	get(n);
+	rep(i, 1, n) 
+	{ 
+		lget(x[i]); 
+		lget(y[i]); 
+	}
+	rep(i, 1, n) rep(j, i, n)
+	{
+		ans += (abs(x[i] - x[j]) + abs(y[i] - y[j])) * (n-2) % MOD;
+		ans %= MOD;
+	} 
+	cout &lt;&lt; ans;
+	return 0;
+}</code></pre>
+<p>值得一提的是，这题的点要用LL来存，不然只能过60%。题目里明明白白给出来的1e9怎么就不作数了呢，真是奇怪。</p>
+<h3>C操作集锦</h3>
+<p><strong>题目</strong><br>有一款自走棋有26种操作,每种操作我们都用a,b,c,d,...,x,y,z的符号来代替.<br>现在牛牛有一个长度为n的操作序列,他现在可以从里面拿出某些操作来组合成一个操作视频, 比如说操作序列是abcd,那么操作视频就有a,b,c,d,ab,ac,ad等(也就是操作序列的子序列).他现在想知道长度为k且本质不同的操作视频有多少种.<br>比如对于abab，长度为2且本质不同的结果有ab,aa,ba,bb。<br>考虑到答案可能非常大,你只需要输出在模1e9+7意义下的答案就可以了. </p>
+<p><strong>输入</strong><br>第一行两个整数n,k.(1&lt;=n&lt;=1e3, 0&lt;=k&lt;=n)<br>第二行一个长度为n的字符串,保证只存在小写字母.</p>
+<p><strong>输出</strong><br>一行一个整数表示长度为k且本质不同的操作视频的个数. </p>
+<p><strong>样例</strong></p>
+<pre class="wp-block-preformatted">样例输入
+3 1
+abc</pre>
+<pre class="wp-block-preformatted">样例输出
+3</pre>
+<p>题目就是求长度为k的所有本质不同子序列，很容易可以想到dp。</p>
+<p>很有趣的是，这题存在一个k为0的点，可以特判一手。</p>
+        </div>
+        
+        <footer class="post-footer" style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--color-border); color: var(--color-text-secondary); font-size: 0.875rem;">
+            <p>本文作者：博主</p>
+            <p>原文链接：<a href="../../posts/2020/niu-ke-lian-xi-sai-60.html">../../posts/2020/niu-ke-lian-xi-sai-60.html</a></p>
+        </footer>
+    </article>
+    
+    <nav class="post-nav">
+    
+    <a href="../../posts/2020/c-lei-yu-dui-xiang.html" class="post-nav-item prev">
+        <span class="post-nav-label">← 上一篇</span>
+        <span class="post-nav-title">C++类与对象</span>
+    </a>
+    
+
+    
+    <a href="../../posts/2020/di-yi-ci-xiao-nei-sai-jiu-cuo.html" class="post-nav-item next">
+        <span class="post-nav-label">下一篇 →</span>
+        <span class="post-nav-title">第一次校内赛纠错</span>
+    </a>
+    
+</nav>
+
+</main>
+
+    
+    <!-- site_templates/components/footer.html -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-links">
+      
+      
+    </div>
+    <p>© 我的博客. Powered by Django & GitHub Pages.</p>
+  </div>
+</footer>
+    
+    <script src="../../static/js/main.js"></script>
+    
+<script src="../../static/vendor/katex/katex.min.js"></script>
+<script src="../../static/vendor/mermaid/mermaid.min.js"></script>
+<script>
+    // 初始化 Mermaid
+    if (typeof mermaid !== 'undefined') {
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    }
+    
+    // 渲染 KaTeX 公式
+    document.querySelectorAll('.katex-display').forEach(function(el) {
+        if (typeof katex !== 'undefined') {
+            katex.render(el.textContent, el, { displayMode: true, throwOnError: false });
+        }
+    });
+</script>
+
+</body>
+</html>

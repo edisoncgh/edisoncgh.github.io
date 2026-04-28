@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <!-- Meta headers for SEO -->
+<meta name="author" content="">
+<meta name="generator" content="EDGP - Django Static Blog Generator">
+    <title>Java SSM 图书管理系统 - 我的博客</title>
+    <link rel="stylesheet" href="../../static/css/main.css">
+    
+<link rel="stylesheet" href="../../static/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../static/css/highlight.css">
+
+</head>
+<body>
+    <!-- site_templates/components/navbar.html -->
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="../../index.html" class="navbar-brand">我的博客</a>
+    <div class="navbar-actions">
+      <button class="theme-toggle" onclick="toggleTheme()" title="切换主题">
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+      <button class="navbar-toggle" onclick="toggleMenu()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12h18M3 6h18M3 18h18"></path>
+        </svg>
+      </button>
+    </div>
+    <ul class="navbar-menu" id="navMenu">
+      <li><a href="../../index.html">首页</a></li>
+      <li><a href="../../posts.html">博文</a></li>
+      <li><a href="../../archive.html">归档</a></li>
+      <li><a href="../../tags/index.html">标签</a></li>
+      <li><a href="../../moments.html">说说</a></li>
+      <li><a href="../../friends.html">友链</a></li>
+      <li><a href="../../about.html">关于</a></li>
+    </ul>
+  </div>
+</nav>
+    
+    
+<main class="container" style="padding-top: 3rem; padding-bottom: 3rem;">
+    <article class="post-detail">
+        <header class="post-header">
+            <h1 class="post-title">Java SSM 图书管理系统</h1>
+            
+            <div class="post-meta">
+                <span class="post-meta-item">
+                    <svg class="post-meta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    2021 年 06 月 12 日
+                </span>
+                
+                <a href="../../categories/kai-fa.html" class="post-meta-item category">
+                    <svg class="post-meta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    开发
+                </a>
+                
+                
+                
+                <a href="../../tags/java.html" class="post-meta-item tag">Java</a>
+                
+                <a href="../../tags/java-ssm.html" class="post-meta-item tag">Java SSM</a>
+                
+                <a href="../../tags/git.html" class="post-meta-item tag">git</a>
+                
+                
+            </div>
+            
+            
+        </header>
+        
+        <div class="post-content">
+            <p>开篇文章记录一下开(hua)发(shui)周期仨个半星期的Java开发期末设计。</p>
+<h3>项目一览</h3>
+<h4>欢迎页面</h4>
+<img src="https://files.catbox.moe/rhgai8.png" alt="欢迎页面" />
+<h4>登录页面</h4>
+<img src="https://files.catbox.moe/jnyuhm.png" alt="登录页面" />
+<h4>系统主页</h4>
+<img src="https://www.hualigs.cn/image/60cc7630f0438.jpg" alt="系统主页" />
+<h4>表单页面</h4>
+<img src="https://files.catbox.moe/wg89x1.png" alt="表单页面" />
+<h4>技术结构</h4>
+<img src="https://www.hualigs.cn/image/60cc75032c5d6.jpg" alt="技术结构" />
+<h3>需求分析</h3>
+<p>我们选的题目是图书管理系统，没别的原因，就图它简单。因为别的事情很多，并没有过多的精力单独放在这一门课。先研究研究老师给的需求：</p>
+<pre data-language=XML><code class="language-markup ">大致功能需求：
+图书信息有书名、ISBN、分类号、作者、在管本数。借书人姓名、性别、学号、班级、专业。
+1）系统用户管理：系统管理员的增删改查；
+2）图书管理：新进图书信息录入、修改、删除、查询，按模板导入，导出；
+3）为借书人办理注册即添加借书人，借书人的增删改查；
+4）办理借书手续；
+5）借书信息的查询、统计，统计信息可按班级、书类别条件筛选导出Excel表；
+</code></pre>
+<p>从这些描述里，我们可以概括出以下<strong>核心</strong>功能：</p>
+<ol>
+<li>管理员、图书、借书人、借阅记录的常规增删改查；</li>
+<li>借阅记录的统计、筛选、查询；</li>
+<li>Excel导出表格内容。
+在动手开发之前，一定要明确项目的核心功能，这样写起来脑子才不会乱，至少不会乱得很离谱。
+贴一下项目最终的结构(为保证观感，已省略末级目录)。</li>
+</ol>
+<pre data-language=XML><code class="language-markup ">BMS
+├── LICENSE # 开源许可证
+├── .gitignore # Git ignore配置文件
+├── README.en.md # readme
+├── README.md # readme
+├── pom.xml # maven配置文件
+└── src
+    └── main
+        ├── java
+        │      └── com
+        │              └── edisoncgh
+        │                      ├── controller # 控制层
+        │                      ├── dao # 数据库访问层
+        │                      ├── pojo # 实体层
+        │                      └── service # 服务层
+        ├── resources # 配置文件目录
+        │       └── mapper # Mybatis 相关mapper xml文件
+        └── webapp
+            ├── WEB-INF
+            │      └── jsp # 页面目录
+            ├── index # 主页面
+            └── static # 前端资源目录
+</code></pre>
+<h3>Git相关</h3>
+<p>Git仓库：<a href="https://gitee.com/edisoncgh/java-ssm-final-works">传送门→</a>
+协同开发首选肯定是Git，考虑到GitHub的延迟问题，我们这次作业选择了gitee作为在线仓库平台。在往线上仓库push之前，记得先做gitignore配置，下面贴一下我们的gitignore。主要针对的还是idea和target目录，它们在每个人各自的环境下都可能不一样，所以没有共享的价值。</p>
+<pre data-language=XML><code class="language-markup "># Windows thumbnail cache files
+Thumbs.db
+ehthumbs.db
+ehthumbs_vista.db
+
+# Dump file
+*.stackdump
+
+# Folder config file
+[Dd]esktop.ini
+
+# Recycle Bin used on file shares
+$RECYCLE.BIN/
+
+# Windows Installer files
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+
+# Windows shortcuts
+*.lnk
+
+#ignore target folder
+target/
+target/java_ssm_final_work.war
+
+# ignore .idea folder
+.idea/
+</code></pre>
+<h3>环境配置</h3>
+<p>在明确了用户需求之后，就可以开始着手开发了。现行的开发流程大多是配置式开发，真正要我们码农上手写的内容其实不多，所以我们先从配置环境开始。</p>
+<h4>Maven</h4>
+<p>项目使用maven进行包管理，有了maven就不用进行繁琐地导包操作了，所以maven是肯定要第一个搞得。
+Maven依赖：</p>
+<pre data-language=XML><code class="language-markup ">&lt;dependencies&gt;
+
+    &lt;!-- test --&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;junit&lt;/groupId&gt;
+      &lt;artifactId&gt;junit&lt;/artifactId&gt;
+      &lt;version&gt;4.11&lt;/version&gt;
+      &lt;scope&gt;test&lt;/scope&gt;
+    &lt;/dependency&gt;
+    &lt;!-- test --&gt;
+
+    &lt;!--数据库驱动--&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;mysql&lt;/groupId&gt;
+      &lt;artifactId&gt;mysql-connector-java&lt;/artifactId&gt;
+      &lt;version&gt;5.1.47&lt;/version&gt;
+    &lt;/dependency&gt;
+    &lt;!--数据库驱动--&gt;
+
+    &lt;!-- 数据库连接池 --&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;com.mchange&lt;/groupId&gt;
+      &lt;artifactId&gt;c3p0&lt;/artifactId&gt;
+      &lt;version&gt;0.9.5.2&lt;/version&gt;
+    &lt;/dependency&gt;
+    &lt;!-- 数据库连接池 --&gt;
+
+    &lt;!--Servlet &amp; JSP --&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;javax.servlet&lt;/groupId&gt;
+      &lt;artifactId&gt;servlet-api&lt;/artifactId&gt;
+      &lt;version&gt;2.5&lt;/version&gt;
+    &lt;/dependency&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;javax.servlet.jsp&lt;/groupId&gt;
+      &lt;artifactId&gt;jsp-api&lt;/artifactId&gt;
+      &lt;version&gt;2.2&lt;/version&gt;
+    &lt;/dependency&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;javax.servlet&lt;/groupId&gt;
+      &lt;artifactId&gt;jstl&lt;/artifactId&gt;
+      &lt;version&gt;1.2&lt;/version&gt;
+    &lt;/dependency&gt;
+    &lt;!--Servlet &amp; JSP --&gt;
+
+    &lt;!--Mybatis--&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;org.mybatis&lt;/groupId&gt;
+      &lt;artifactId&gt;mybatis&lt;/artifactId&gt;
+      &lt;version&gt;3.5.2&lt;/version&gt;
+    &lt;/dependency&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;org.mybatis&lt;/groupId&gt;
+      &lt;artifactId&gt;mybatis-spring&lt;/artifactId&gt;
+      &lt;version&gt;2.0.2&lt;/version&gt;
+    &lt;/dependency&gt;
+    &lt;!--Mybatis--&gt;
+
+    &lt;!--Spring--&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;org.springframework&lt;/groupId&gt;
+      &lt;artifactId&gt;spring-webmvc&lt;/artifactId&gt;
+      &lt;version&gt;5.1.9.RELEASE&lt;/version&gt;
+    &lt;/dependency&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;org.springframework&lt;/groupId&gt;
+      &lt;artifactId&gt;spring-jdbc&lt;/artifactId&gt;
+      &lt;version&gt;5.1.9.RELEASE&lt;/version&gt;
+    &lt;/dependency&gt;
+    &lt;!--Spring--&gt;
+
+    &lt;!-- lombok --&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;org.projectlombok&lt;/groupId&gt;
+      &lt;artifactId&gt;lombok&lt;/artifactId&gt;
+      &lt;version&gt;1.18.12&lt;/version&gt;
+    &lt;/dependency&gt;
+    &lt;!-- lombok --&gt;
+
+  &lt;/dependencies&gt;
+</code></pre>
+<p>Maven过滤设置</p>
+<pre data-language=XML><code class="language-markup "> &lt;!-- Maven 过滤设置 --&gt;
+    &lt;resources&gt;
+      &lt;resource&gt;
+        &lt;directory&gt;src/main/java&lt;/directory&gt;
+        &lt;includes&gt;
+          &lt;include&gt;**/*.properties&lt;/include&gt;
+          &lt;include&gt;**/*.xml&lt;/include&gt;
+        &lt;/includes&gt;
+        &lt;filtering&gt;false&lt;/filtering&gt;
+      &lt;/resource&gt;
+      &lt;resource&gt;
+        &lt;directory&gt;src/main/resources&lt;/directory&gt;
+        &lt;includes&gt;
+          &lt;include&gt;**/*.properties&lt;/include&gt;
+          &lt;include&gt;**/*.xml&lt;/include&gt;
+        &lt;/includes&gt;
+        &lt;filtering&gt;false&lt;/filtering&gt;
+      &lt;/resource&gt;
+    &lt;/resources&gt;
+</code></pre>
+<h4>数据库</h4>
+<p>完成了maven的配置之后，就可以开始考虑做数据库了。在做配置之前，首先建库建表。</p>
+<pre><code class="language-sql ">create database javafinal;
+
+create table books (
+    bookName varchar(100) not null comment '书名',
+    ISBN char(13) not null  comment 'ISBN',
+    classNo tinyint not null  comment '分类号',
+    bookAmount int(10) not null comment '在管本数',
+    author varchar(50) not null comment '作者',
+    primary key (ISBN)
+) ENGINE=INNODB DEFAULT CHARSET=utf8
+
+insert into books (bookName, ISBN, classNo, bookAmount, author) values
+('数字电子技术', '7-111-01342-5', 1, 5, '刘全盛'),
+('CAD/CAM原理与应用', '7-111-06372-4', 1, 7, '蔡颖'),
+('微观经济学', '7-301-04868-8', 2, 10, '朱善利');
+
+create table managers (
+    managerName varchar(100) not null comment '管理员姓名',
+    managerId int(10) comment '唯一id',
+    managerPwd varchar(20) not null comment '登录密码',
+    primary key(managerId)
+) ENGINE=INNODB DEFAULT CHARSET=utf8
+
+insert into managers (managerName, managerId, managerPwd) values
+('李四', 2019100001,'123456'),
+('张三', 2019100002, '123456');
+
+create table users (
+    loanNo int(10) not null comment '借书人学号',
+    loanName varchar(100) comment '借书人姓名',
+    sex varchar(10) not null comment '借书人性别',
+    classNo int(8) not null comment '借书人班级',
+    major varchar(100) not null comment '借书人专业',
+    primary key (loanNo)
+) ENGINE=INNODB DEFAULT CHARSET=utf8
+
+create table loan (
+    loanNo int(10) not null comment '借书人学号',
+    ISBN char(13) comment 'ISBN',
+    borrowDate datetime not null,
+    primary key (loanNo, ISBN),
+    foreign key (loanNo) references users(loanNo),
+    foreign key (ISBN) references books(ISBN)
+) ENGINE=INNODB DEFAULT CHARSET=utf8
+
+create view myView(loanNo, loanName, classNo, major, ISBN, bookName, bookClassNo, borrowDate)
+as select a.loanNo, a.loanName, a.classNo, a.major, b.ISBN, b.bookName, b.classNo, c.borrowDate
+from users a, books b, loan c
+where a.loanNo = c.loanNo and b.ISBN = c.ISBN;
+</code></pre>
+<p>库和表建完之后，就要配置mybatis了。我们没有采用传统的jdbc来做dao，这两者的优劣关系可以自行查阅相关知识，这里碍于篇幅不做展开。
+Mybatis-config配置文件：</p>
+<pre data-language=XML><code class="language-markup ">&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE configuration
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-config.dtd"&gt;
+&lt;configuration&gt;
+    &lt;!-- 配置数据源 --&gt;
+    &lt;typeAliases&gt;
+        &lt;package name="com.edisoncgh.pojo"/&gt;
+    &lt;/typeAliases&gt;
+    &lt;!-- 配置数据源 --&gt;
+
+    &lt;!-- 绑定 --&gt;
+    &lt;mappers&gt;
+        &lt;mapper class="com.edisoncgh.dao.BookMapper"/&gt;
+        &lt;mapper class="com.edisoncgh.dao.ManagerMapper"/&gt;
+        &lt;mapper class="com.edisoncgh.dao.UserMapper"/&gt;
+        &lt;mapper class="com.edisoncgh.dao.LoanMapper"/&gt;
+        &lt;mapper class="com.edisoncgh.dao.ViewMapper"/&gt;
+    &lt;/mappers&gt;
+    &lt;!-- 绑定 --&gt;
+
+&lt;/configuration&gt;
+</code></pre>
+<p>database.properties数据库配置文件</p>
+<pre data-language=XML><code class="language-markup ">jdbc.driver=com.mysql.jdbc.Driver
+&lt;!-- 这里的url一定要做编码规范，不然项目跑起来后显示不了中文 --&gt;
+&lt;!-- 一般来说url问号后面跟的都是可选参数，我们这里只做了编码规范 --&gt;
+jdbc.url=jdbc:mysql://localhost:3306/javafinal?useUnicode=true&amp;characterEncoding=utf8
+jdbc.username=&lt;!-- 你的数据库用户名 --&gt;
+jdbc.password=&lt;!-- 你的数据库密码 --&gt;
+</code></pre>
+<p>使用Mybatis做dao要配置相关的mapper文件并创建与之配套的mapper类，这里用最早期版本的图书实体对象做一个展示。
+BookMapper.java：</p>
+<pre><code class="language-java ">package com.edisoncgh.dao;
+
+// 别忘了引用图书对象
+import com.edisoncgh.pojo.Book;
+
+import java.util.List;
+
+public interface BookMapper {
+    //增加一本书
+    int addBook(Books book);
+    //删除一本书
+    int deleteBookById(@Param("bookId") int id);
+    //更新一本书
+    int updateBook(Books book);
+    //查询一本书
+    Books findBookById(@Param("bookId")int id);
+    //查询所有的书
+    List&lt;Books&gt; findAllBook();
+}
+</code></pre>
+<p>BookMapper.xml配置文件</p>
+<pre data-language=XML><code class="language-markup ">&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
+&lt;!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd"&gt;
+&lt;mapper namespace="com.edisoncgh.dao.BookMapper"&gt;
+
+    &lt;insert id="addBook" parameterType="Book"&gt;
+        insert into javafinal.books (bookName, bookCounts, detail)
+        values (#{bookName},#{bookCounts},#{detail});
+    &lt;/insert&gt;
+    &lt;delete id="deleteBookById" parameterType="int"&gt;
+        delete from javafinal.books where bookID = #{bookId}
+    &lt;/delete&gt;
+    &lt;update id="updateBook" parameterType="Book"&gt;
+        update javafinal.books
+        set bookName = #{bookName},
+        bookCounts = #{bookCounts},
+        detail = #{detail}
+        where bookID = #{bookID};
+    &lt;/update&gt;
+    &lt;select id="findBookById" resultType="Book"&gt;
+        select * from javafinal.books where bookID = #{bookId};
+    &lt;/select&gt;
+    &lt;select id="findAllBook" resultType="Book"&gt;
+        select * from javafinal.books;
+    &lt;/select&gt;
+
+&lt;/mapper&gt;
+</code></pre>
+<p>xml文件里的方法名要和java类里对应上，还要在config文件里做绑定：</p>
+<pre data-language=XML><code class="language-markup ">&lt;!-- 就像这样 --&gt;
+&lt;mapper class="com.edisoncgh.dao.BookMapper"/&gt;
+</code></pre>
+<p>以上是纯手工做mybatis的dao配置，事实上Mapper文件和类都可以通过Mybatis generator生成工具来自动生成，只不过要使用它需要先在maven里做一下引入。</p>
+<pre data-language=XML><code class="language-markup ">      &lt;!-- generator --&gt;
+      &lt;plugin&gt;
+        &lt;groupId&gt;org.mybatis.generator&lt;/groupId&gt;
+        &lt;artifactId&gt;mybatis-generator-maven-plugin&lt;/artifactId&gt;
+        &lt;version&gt;1.3.5&lt;/version&gt;
+        &lt;configuration&gt;
+          &lt;configurationFile&gt;src/main/resources/generatorConfig.xml
+          &lt;/configurationFile&gt;
+          &lt;overwrite&gt;true&lt;/overwrite&gt;
+          &lt;verbose&gt;true&lt;/verbose&gt;
+        &lt;/configuration&gt;
+      &lt;/plugin&gt;
+      &lt;!-- generator --&gt;
+</code></pre>
+<p>generator插件在pom.xml里的位置是build-&gt;plugins-&gt;plugin。</p>
+<h4>Spring</h4>
+<p>由于我们这次是借助SSM体系进行开发，所以Spring的配置也必不可少。
+spring整合service(spring-service.xml)：</p>
+<pre data-language=XML><code class="language-markup ">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd http://www.springframework.org/schema/context https://www.springframework.org/schema/context/spring-context.xsd"&gt;
+
+    &lt;!-- spring整合service --&gt;
+
+    &lt;!-- 扫描service下的包 --&gt;
+    &lt;context:component-scan base-package="com.edisoncgh.service"/&gt;
+    &lt;!-- 扫描service下的包 --&gt;
+
+    &lt;!-- 将BookServiceImpl注入到IOC容器中 --&gt;
+    &lt;!-- 通过配置实现 --&gt;
+    &lt;bean id="BookServiceImpl" class="com.edisoncgh.service.impl.BookServiceImpl"&gt;
+        &lt;property name="bookMapper" ref="bookMapper"/&gt;
+    &lt;/bean&gt;
+
+    &lt;!-- 将ManagerServiceImpl注入到IOC容器中 --&gt;
+    &lt;bean id="ManagerServiceImpl" class="com.edisoncgh.service.impl.ManagerServiceImpl"&gt;
+        &lt;property name="managerMapper" ref="managerMapper"/&gt;
+    &lt;/bean&gt;
+
+    &lt;!-- 将UserServiceImpl注入到IOC容器中 --&gt;
+    &lt;bean id="UserServiceImpl" class="com.edisoncgh.service.impl.UserServiceImpl"&gt;
+        &lt;property name="userMapper" ref="userMapper"/&gt;
+    &lt;/bean&gt;
+
+    &lt;!-- 将LoanServiceImpl注入到IOC容器中 --&gt;
+    &lt;bean id="LoanServiceImpl" class="com.edisoncgh.service.impl.LoanServiceImpl"&gt;
+        &lt;property name="loanMapper" ref="loanMapper"/&gt;
+    &lt;/bean&gt;
+
+    &lt;!-- 将ViewServiceImpl注入到IOC容器中 --&gt;
+    &lt;bean id="ViewServiceImpl" class="com.edisoncgh.service.impl.ViewServiceImpl"&gt;
+        &lt;property name="viewMapper" ref="viewMapper"/&gt;
+    &lt;/bean&gt;
+
+    &lt;!-- 配置事务管理器 --&gt;
+    &lt;bean id="transactionManager" class="org.springframework.jdbc.datasource.DataSourceTransactionManager"&gt;
+        &lt;!-- 注入数据源 --&gt;
+        &lt;property name="dataSource" ref="dataSource"/&gt;
+    &lt;/bean&gt;
+    &lt;!-- 配置事务管理器 --&gt;
+
+&lt;/beans&gt;
+</code></pre>
+<p>spring整合MVC(spring-mvc.xml)：</p>
+<pre data-language=XML><code class="language-markup ">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:mvc="http://www.springframework.org/schema/mvc"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd http://www.springframework.org/schema/mvc https://www.springframework.org/schema/mvc/spring-mvc.xsd http://www.springframework.org/schema/context https://www.springframework.org/schema/context/spring-context.xsd"&gt;
+
+    &lt;!-- 配置SpringMVC --&gt;
+
+    &lt;!-- SpringMVC注解驱动 --&gt;
+    &lt;mvc:annotation-driven/&gt;
+    &lt;!-- SpringMVC注解驱动 --&gt;
+
+    &lt;!-- 配置静态资源默认servlet--&gt;
+    &lt;mvc:default-servlet-handler/&gt;
+    &lt;!-- 配置静态资源默认servlet--&gt;
+
+    &lt;!-- 配置jsp，显示ViewResolver视图解析器 --&gt;
+    &lt;bean class="org.springframework.web.servlet.view.InternalResourceViewResolver"&gt;
+        &lt;property name="viewClass" value="org.springframework.web.servlet.view.JstlView"/&gt;
+        &lt;property name="prefix" value="/WEB-INF/jsp/"/&gt;
+        &lt;property name="suffix" value=".jsp"/&gt;
+    &lt;/bean&gt;
+    &lt;!-- 配置jsp，显示ViewResolver视图解析器 --&gt;
+
+    &lt;!-- 扫描web相关的bean --&gt;
+    &lt;context:component-scan base-package="com.edisoncgh.controller"/&gt;
+    &lt;!-- 扫描web相关的bean --&gt;
+
+&lt;/beans&gt;
+</code></pre>
+<p>spring整合mybatis(spring-dao.xml)，使用c3p0连接池：</p>
+<pre data-language=XML><code class="language-markup ">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd http://www.springframework.org/schema/context https://www.springframework.org/schema/context/spring-context.xsd"&gt;
+
+    &lt;!--
+        Spring配置整合mybatis
+        使用c3p0连接池
+    --&gt;
+
+    &lt;!-- 关联数据库配置文件 --&gt;
+    &lt;context:property-placeholder location="classpath:database.properties"/&gt;
+    &lt;!-- 关联数据库配置文件 --&gt;
+
+    &lt;!-- c3p0可以自动的加载配置文件并设置到对象里 --&gt;
+    &lt;!-- 可参考：https://blog.csdn.net/qq_41934990/article/details/80690987 --&gt;
+    &lt;bean id="dataSource" class="com.mchange.v2.c3p0.ComboPooledDataSource"&gt;
+
+        &lt;!-- 配置连接池属性 --&gt;
+        &lt;!-- 这里的"￥"应该换成英文输入状态下的美元符号 --&gt;
+        &lt;!-- WordPress基于php，如果我这里打出来这个符号的话文章会被非正常解析 --&gt;
+        &lt;!-- 从而导致乱码 --&gt;
+        &lt;property name="driverClass" value="￥{jdbc.driver}"/&gt;
+        &lt;property name="jdbcUrl" value="￥{jdbc.url}"/&gt;
+        &lt;property name="user" value="￥{jdbc.username}"/&gt;
+        &lt;property name="password" value="￥{jdbc.password}"/&gt;
+
+        &lt;!-- c3p0连接池的私有属性 --&gt;
+        &lt;property name="maxPoolSize" value="30"/&gt;
+        &lt;property name="minPoolSize" value="10"/&gt;
+        &lt;!-- 关闭连接后不自动commit --&gt;
+        &lt;property name="autoCommitOnClose" value="false"/&gt;
+        &lt;!-- 连接超时时间 --&gt;
+        &lt;property name="checkoutTimeout" value="10000"/&gt;
+        &lt;!-- 连接失败重试次数 --&gt;
+        &lt;property name="acquireRetryAttempts" value="2"/&gt;
+
+    &lt;/bean&gt;
+
+    &lt;!-- 配置SqlSessionFactory对象 --&gt;
+    &lt;bean id="sqlSessionFactory" class="org.mybatis.spring.SqlSessionFactoryBean"&gt;
+        &lt;property name="dataSource" ref="dataSource"/&gt;
+        &lt;property name="configLocation" value="classpath:mybatis-config.xml"/&gt;
+    &lt;/bean&gt;
+    &lt;!-- 配置SqlSessionFactory对象 --&gt;
+
+    &lt;!-- 动态实现Dao接口注入spring容器 --&gt;
+    &lt;bean class="org.mybatis.spring.mapper.MapperScannerConfigurer"&gt;
+        &lt;!-- 注入sqlSessionFactory --&gt;
+        &lt;property name="sqlSessionFactoryBeanName" value="sqlSessionFactory"/&gt;
+        &lt;!-- 配置目标Dao接口(包) --&gt;
+        &lt;property name="basePackage" value="com.edisoncgh.dao"/&gt;
+    &lt;/bean&gt;
+    &lt;!-- 动态实现Dao接口注入spring容器 --&gt;
+
+&lt;/beans&gt;
+</code></pre>
+<p>整合spring所有的配置文件(applicationContext.xml)：</p>
+<pre data-language=XML><code class="language-markup ">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd"&gt;
+
+    &lt;!-- spring整合配置文件 --&gt;
+    &lt;import resource="spring-dao.xml"/&gt;
+    &lt;import resource="spring-service.xml"/&gt;
+    &lt;import resource="spring-mvc.xml"/&gt;
+    &lt;!-- spring整合配置文件 --&gt;
+
+&lt;/beans&gt;
+</code></pre>
+<p>到这里我们的配置文件基本就都完成了，接下来会带过一点点controller层和Service层的内容。</p>
+<h3>内容开发</h3>
+<p>考虑到篇幅问题，这里就以最基础的图书增删查改模块做演示。
+要实现图书的增删查改，我们肯定会需要一个页面来展示所有的图书。然后需要三个交互按钮，分别提供增、删、改功能，最好还要有一个文本框，满足查找功能的交互。
+明确了需求，就从最基本的图书实体开始写吧。</p>
+<h4>实体类</h4>
+<p>图书的实体类很简单，有基础属性和get/set方法就行。</p>
+<pre><code class="language-java ">package com.edisoncgh.pojo;
+
+public class Book {
+    private String ISBN;
+
+    private String bookName;
+
+    private Byte classNo;
+
+    private Integer bookAmount;
+
+    private String author;
+
+    public String getISBN() {
+        return ISBN;
+    }
+
+    public void setISBN(String ISBN) {
+        this.ISBN = ISBN == null ? null : ISBN.trim();
+    }
+
+    public String getBookName() {
+        return bookName;
+    }
+
+    public void setBookName(String bookName) {
+        this.bookName = bookName == null ? null : bookName.trim();
+    }
+
+    public Byte getClassNo() {
+        return classNo;
+    }
+
+    public void setClassNo(Byte classNo) {
+        this.classNo = classNo;
+    }
+
+    public Integer getBookAmount() {
+        return bookAmount;
+    }
+
+    public void setBookAmount(Integer bookAmount) {
+        this.bookAmount = bookAmount;
+    }
+
+    public String getAuthor() {
+        return author;
+    }
+
+    public void setAuthor(String author) {
+        this.author = author == null ? null : author.trim();
+    }
+}
+</code></pre>
+<p>实体类是所有功能实现的基础。</p>
+<h4>Service层</h4>
+<p>首先搞一个BookService接口，他在service包里。Service层的作用是实现数据交互的逻辑。
+我们虽然在DAO层里实现了所有可能需要用到的数据访问手段，但dao层在ssm结构里只用于封装方法，提供接口，但并不进行操作。Service层的任务正是根据实际业务需求，去具体地调用dao层的方法，然后把拿到的切合需求的数据传给下一层。</p>
+<p>BookService接口</p>
+<pre><code class="language-java ">package com.edisoncgh.service;
+
+import com.edisoncgh.pojo.Book;
+import org.apache.ibatis.annotations.Param;
+
+import java.util.List;
+
+public interface BookService {
+    /**
+     * 增加一本书
+     * @param book 书的实体对象
+     * @return 成功与否
+     */
+    boolean addBook(Book book);
+
+    /**
+     * 删除一本书
+     * @param ISBN 书的ISBN
+     * @return 成功与否
+     */
+    boolean deleteBookById(@Param("ISBN") String ISBN);
+
+    /**
+     * 更新目标书籍的信息
+     * @param book 书的实体对象
+     * @return 成功与否
+     */
+    boolean updateBook(Book book);
+
+    /**
+     * 按id查询一本书
+     * @param ISBN 目标ISBN
+     * @return 查询到的书的实体对象
+     */
+    Book findBookById(@Param("ISBN") String ISBN);
+
+    /**
+     * 返回库中所有书
+     * @return 库中所有书的对象列表
+     */
+    List&lt;Book&gt; findAllBook();
+}
+</code></pre>
+<p>BookServiceImpl实现类：</p>
+<pre><code class="language-java ">package com.edisoncgh.service.impl;
+
+import com.edisoncgh.dao.BookMapper;
+import com.edisoncgh.pojo.Book;
+import com.edisoncgh.pojo.BookExample;
+import com.edisoncgh.service.BookService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+/**
+ * BookServiceImpl注入到IOC容器中
+ * 通过@Service和@Autowired注解实现
+ * 可参考：https://blog.csdn.net/yangguosb/article/details/84594129
+ */
+@Service
+public class BookServiceImpl implements BookService {
+    // 设置一个set接口来调用dao层的操作
+    private BookMapper bookMapper;
+    // @Autowired注解如果加在变量上会提示"Field injection is not recommended"
+    // 所以我选择加载构造方法上
+    // 可参考：https://blog.csdn.net/zhangjingao/article/details/81094529
+
+    @Autowired
+    public void setBookMapper(BookMapper bookMapper) {
+        this.bookMapper = bookMapper;
+    }
+
+    @Override
+    public boolean addBook(Book book) {
+        return bookMapper.insert(book)&gt;0;
+    }
+
+    @Override
+    public boolean deleteBookById(String ISBN) {
+        return bookMapper.deleteByPrimaryKey(ISBN)&gt;0;
+    }
+
+    @Override
+    public boolean updateBook(Book book) {
+        return bookMapper.updateByPrimaryKey(book)&gt;0;
+    }
+
+    @Override
+    public Book findBookById(String ISBN) {
+        return bookMapper.selectByPrimaryKey(ISBN);
+    }
+
+    @Override
+    public List&lt;Book&gt; findAllBook() {
+        BookExample bookExample = new BookExample();
+        return bookMapper.selectByExample(bookExample);
+    }
+}
+</code></pre>
+<h4>controller层</h4>
+<p>controller层在ssm三层结构中只负责接受和处理请求。请求一般从前端页面post，然后我们会在controller层里具体地去处理它们。每一个处理请求的方法会被分配一个url用以定位。
+事实上，即使大多数方法都有与自己同名的jsp页面，这也并不代表着URL指向的是这个页面。就像我们前文提到的一样，url只用于定位方法，也就是说我们可以只用一个前端页面来实现所有功能，并不需要给每一个业务需求都配一个jsp页面(表单页面除外)，这在原理上是可行的。</p>
+<p>BookContrller类：</p>
+<pre><code class="language-java ">package com.edisoncgh.controller;
+
+import com.edisoncgh.pojo.Book;
+import com.edisoncgh.service.BookService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+import java.util.List;
+
+@Controller
+@RequestMapping("/book")
+public class BookController {
+    // controller调service层
+    @Autowired
+    @Qualifier("BookServiceImpl")
+    private BookService bookService;
+
+    // 查询全部书籍，返回一个书籍展示页面
+    @RequestMapping("/allBook")
+    public String list(Model model) {
+        List&lt;Book&gt; list = bookService.findAllBook();
+        model.addAttribute("list", list);
+        return "allBook";
+    }
+
+    // 跳转到新增书籍页面
+    @RequestMapping("/toAddBook")
+    public String toAddPaper() {
+        return "addBook";
+    }
+
+    // 新增书籍的请求
+    @RequestMapping("/addBook")
+    public String addPaper(Book book) {
+        bookService.addBook(book);
+        return "redirect:/book/allBook";
+    }
+
+    // 跳转到修改页面
+    @RequestMapping("/toUpdate")
+    public  String toUpdatePage(String ISBN,Model model) {
+        Book book = bookService.findBookById(ISBN);
+        model.addAttribute("QBook", book);
+        return "updateBook";
+    }
+
+    // 修改书籍
+    @RequestMapping("/updateBook")
+    public String updateBook(Book book) {
+        boolean feedback = bookService.updateBook(book);
+        if (feedback) {
+            System.out.println("添加成功:"+book);
+        }
+        return "redirect:/book/allBook";
+    }
+
+    // 删除书籍
+    @RequestMapping("/deleteBook")
+    public String deleteBook(String ISBN) {
+        bookService.deleteBookById(ISBN);
+        return "redirect:/book/allBook";
+    }
+}
+</code></pre>
+<p>这样就实现了我们预计的所有功能。</p>
+<h4>视图层</h4>
+<p>为了开发的方便，我们采用了bootstrap框架来做页面的响应化和美化。这里展示的是最早版本图书页面，因为它用于内测调试，结构简单清晰。</p>
+<p>allbook.jsp</p>
+<pre><code class="language-java ">&lt;%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %&gt;
+&lt;%@ page contentType="text/html;charset=UTF-8" language="java" %&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;书籍展示&lt;/title&gt;
+    &lt;!-- 引入 Bootstrap --&gt;
+    &lt;link href="https://cdn.bootcss.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="container"&gt;
+        &lt;div class="row clearfix"&gt;
+            &lt;div class="col-md-12 column"&gt;
+                &lt;div class="page-header"&gt;
+                    &lt;h1&gt;书籍列表————显示所有书籍&lt;/h1&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class="row"&gt;
+            &lt;div class="col-md-4 column"&gt;
+                &lt;a class="btn btn-primary" href="${pageContext.request.contextPath}/book/toAddBook"&gt;新增书籍&lt;/a&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class="row clearfix"&gt;
+            &lt;div class="col-md-12 column"&gt;
+                &lt;table class="table table-hover table-striped"&gt;
+                    &lt;thead&gt;
+                        &lt;tr&gt;
+                            &lt;th&gt;ISBN&lt;/th&gt;
+                            &lt;th&gt;书籍名称&lt;/th&gt;
+                            &lt;th&gt;书籍数量&lt;/th&gt;
+                            &lt;th&gt;书籍作者&lt;/th&gt;
+                            &lt;th&gt;书籍分类&lt;/th&gt;
+                            &lt;th&gt;操作&lt;/th&gt;
+                        &lt;/tr&gt;
+                    &lt;/thead&gt;
+                    &lt;tbody&gt;
+                    &lt;c:forEach var="book" items="${list}"&gt;
+                        &lt;tr&gt;
+                            &lt;td&gt;${book.ISBN}&lt;/td&gt;
+                            &lt;td&gt;${book.bookName}&lt;/td&gt;
+                            &lt;td&gt;${book.bookAmount}&lt;/td&gt;
+                            &lt;td&gt;${book.author}&lt;/td&gt;
+                            &lt;td&gt;${book.classNo}&lt;/td&gt;
+                            &lt;td&gt;
+                                &lt;a href="${pageContext.request.contextPath}/book/toUpdate?id=${book.ISBN}"&gt;修改&lt;/a&gt;
+                                  |  
+                                &lt;a href="${pageContext.request.contextPath}/book/deleteBook?id=${book.ISBN}"&gt;删除&lt;/a&gt;
+                            &lt;/td&gt;
+                        &lt;/tr&gt;
+                    &lt;/c:forEach&gt;
+                    &lt;/tbody&gt;
+                &lt;/table&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<h3>结语</h3>
+<p>到这里，SSM框架的开发流程基本就结束了，更多的功能开发在流程上只是对上述内容的简单重复而已，也就不再赘述。</p>
+
+        </div>
+        
+        <footer class="post-footer" style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--color-border); color: var(--color-text-secondary); font-size: 0.875rem;">
+            <p>本文作者：博主</p>
+            <p>原文链接：<a href="../../posts/2021/java-ssm-tu-shu-guan-li-xi-tong.html">../../posts/2021/java-ssm-tu-shu-guan-li-xi-tong.html</a></p>
+        </footer>
+    </article>
+    
+    <nav class="post-nav">
+    
+    <a href="../../posts/2021/java-ssm-vo-dto-do-po-de-han-yi.html" class="post-nav-item prev">
+        <span class="post-nav-label">← 上一篇</span>
+        <span class="post-nav-title">Java SSM VO、DTO、DO、PO 的含义</span>
+    </a>
+    
+
+    
+    <a href="../../posts/2021/leetcodemei-ri-yi-ti-jie-ma-yi-huo-hou-de-pai-lie.html" class="post-nav-item next">
+        <span class="post-nav-label">下一篇 →</span>
+        <span class="post-nav-title">LeetCode每日一题：解码异或后的排列</span>
+    </a>
+    
+</nav>
+
+</main>
+
+    
+    <!-- site_templates/components/footer.html -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-links">
+      
+      
+    </div>
+    <p>© 我的博客. Powered by Django & GitHub Pages.</p>
+  </div>
+</footer>
+    
+    <script src="../../static/js/main.js"></script>
+    
+<script src="../../static/vendor/katex/katex.min.js"></script>
+<script src="../../static/vendor/mermaid/mermaid.min.js"></script>
+<script>
+    // 初始化 Mermaid
+    if (typeof mermaid !== 'undefined') {
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    }
+    
+    // 渲染 KaTeX 公式
+    document.querySelectorAll('.katex-display').forEach(function(el) {
+        if (typeof katex !== 'undefined') {
+            katex.render(el.textContent, el, { displayMode: true, throwOnError: false });
+        }
+    });
+</script>
+
+</body>
+</html>

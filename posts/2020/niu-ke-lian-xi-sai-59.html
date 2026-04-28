@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <!-- Meta headers for SEO -->
+<meta name="author" content="">
+<meta name="generator" content="EDGP - Django Static Blog Generator">
+    <title>牛客练习赛59 - 我的博客</title>
+    <link rel="stylesheet" href="../../static/css/main.css">
+    
+<link rel="stylesheet" href="../../static/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../static/css/highlight.css">
+
+</head>
+<body>
+    <!-- site_templates/components/navbar.html -->
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="../../index.html" class="navbar-brand">我的博客</a>
+    <div class="navbar-actions">
+      <button class="theme-toggle" onclick="toggleTheme()" title="切换主题">
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+      <button class="navbar-toggle" onclick="toggleMenu()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12h18M3 6h18M3 18h18"></path>
+        </svg>
+      </button>
+    </div>
+    <ul class="navbar-menu" id="navMenu">
+      <li><a href="../../index.html">首页</a></li>
+      <li><a href="../../posts.html">博文</a></li>
+      <li><a href="../../archive.html">归档</a></li>
+      <li><a href="../../tags/index.html">标签</a></li>
+      <li><a href="../../moments.html">说说</a></li>
+      <li><a href="../../friends.html">友链</a></li>
+      <li><a href="../../about.html">关于</a></li>
+    </ul>
+  </div>
+</nav>
+    
+    
+<main class="container" style="padding-top: 3rem; padding-bottom: 3rem;">
+    <article class="post-detail">
+        <header class="post-header">
+            <h1 class="post-title">牛客练习赛59</h1>
+            
+            <div class="post-meta">
+                <span class="post-meta-item">
+                    <svg class="post-meta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    2020 年 03 月 14 日
+                </span>
+                
+                <a href="../../categories/zuo-ti.html" class="post-meta-item category">
+                    <svg class="post-meta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    做题
+                </a>
+                
+                
+                
+                <a href="../../tags/wang-sai.html" class="post-meta-item tag">网赛</a>
+                
+                
+            </div>
+            
+            
+        </header>
+        
+        <div class="post-content">
+            <h4><a href="https://ac.nowcoder.com/acm/contest/4743/A" target="_blank" rel="noreferrer noopener" aria-label="A-小乔与小灰灰（在新窗口打开）">A-小乔与小灰灰</a></h4>
+<p><strong>题面：</strong><br>小乔和小灰灰是好朋友，现在如果一个字符串中同时出现子序列“XiaoQiao”和“XiaoHuiHui”，那么小乔和小灰灰都会感到开心。 </p>
+<p><strong>输入：</strong><br>输入包含一行一个字符串S<br>字符串中仅包含大写字母和小写字母</p>
+<p><strong>输出：</strong><br>如果这个串会让小乔和小灰灰都感到开心，那么输出“Happy”，否则输出“emm”。 </p>
+<p><strong>样例数据</strong></p>
+<pre class="wp-block-preformatted">样例输入1：
+XiaoQiaoheHuiHui</pre>
+<pre class="wp-block-preformatted">样例输出1：
+Happy</pre>
+<pre class="wp-block-preformatted">样例输入2：
+Xiaohuihuihexiaoqiao</pre>
+<pre class="wp-block-preformatted">样例输出2：
+emm</pre>
+<p>签到题，按下标匹配。</p>
+<pre class="wp-block-code"><code>#include &lt;cmath>
+#include &lt;cstdio>
+#include &lt;cstring>
+#include &lt;iostream>
+#include &lt;algorithm>
+
+#define get(x) scanf("%d", &amp;x)
+#define set(a,b) memset(a, b, sizeof(a))
+#define rep(a, b, c) for (int a = b; a &lt; c; a++)
+
+using namespace std;
+
+const int LIM = 1001;
+char x[10] = {'X','i','a','o','Q','i','a','o'};
+char h[20] = {'X','i','a','o','H','u','i','H','u','i'};
+
+char s[LIM];
+
+int main()
+{
+	int k1 = 0;
+	int k2 = 0;
+	scanf("%s", &amp;s);
+	int len = strlen(s);
+	rep(i, 0, len)
+	{
+		if(s[i] == x[k1]) k1++;
+		if(s[i] == h[k2]) k2++; 
+	}
+	if (k1 == 8 &amp;&amp; k2 == 10) cout &lt;&lt; "Happy";
+	else cout &lt;&lt; "emm";
+    return 0;
+}</code></pre>
+<h4><a href="https://ac.nowcoder.com/acm/contest/4743/B" target="_blank" rel="noreferrer noopener" aria-label="B-牛能和小镇（在新窗口打开）">B-牛能和小镇</a></h4>
+<p><strong>题面：</strong><br>在牛国有n个小镇编号1,2,3...n−1,n。用二维平面来表示每个小镇的位置，第i个小镇的位置为(xi,yi)。牛能做为牛国的国王，决定给小镇之间建设一些道路，以便于任意小镇之间都能相互到达，在第i个小镇和第j个小镇之间建设一条道路的花费如下，请让总花费尽量小。(1&lt;=n,x,y&lt;=1e5)</p>
+<p><strong>[图片缺失]</strong> 原图：<a href="https://www.edisoncgh.com/wp-content/uploads/2020/03/2020031405525965.png">https://www.edisoncgh.com/wp-content/uploads/2020/03/2020031405525965.png</a></p>
+<p><strong>输入：</strong><br>第一行输入一个整数n<br>接下来n行每行两个整数xi,yi​表示第i个小镇的坐标。 </p>
+<p><strong>输出：</strong><br>输出一个整数表示最小花费。</p>
+<p><strong>样例数据</strong></p>
+<pre class="wp-block-preformatted">样例输入
+3
+1 4
+2 8
+3 6</pre>
+<pre class="wp-block-preformatted">样例输出
+252 </pre>
+<p>读体面感觉就很像最小生成树。要计算一颗最小生成树就要得到各边权，将原题公式转化一下可以得到如下形式：</p>
+<p><strong>[图片缺失]</strong> 原图：<a href="https://www.edisoncgh.com/wp-content/uploads/2020/03/2020031406030350.png">https://www.edisoncgh.com/wp-content/uploads/2020/03/2020031406030350.png</a></p>
+<p>如果设</p>
+<p><strong>[图片缺失]</strong> 原图：<a href="https://www.edisoncgh.com/wp-content/uploads/2020/03/2020031406054826.png">https://www.edisoncgh.com/wp-content/uploads/2020/03/2020031406054826.png</a></p>
+<p>那么i,j两点间的距离就可以抽象为|Vi-Vj|。算出每个点的V值然后贪心连边就行了。</p>
+<pre class="wp-block-code"><code>#include &lt;cmath>
+#include &lt;cstdio>
+#include &lt;cstring>
+#include &lt;iostream>
+#include &lt;algorithm>
+
+#define get(x) scanf("%d", &amp;x)
+#define lget(x) scanf("%lld", &amp;x)
+#define set(a,b) memset(a, b, sizeof(a))
+#define rep(a, b, c) for (int a = b; a &lt;= c; a++)
+
+using namespace std;
+
+typedef long long ll;
+
+const int LIM = 100001;
+
+int n;
+ll x, y, ans;
+ll v[LIM];
+
+int main()
+{
+	get(n);
+	rep(i, 1, n) 
+	{
+		lget(x); lget(y);
+		v[i] = x*x*y + y*y*(y - 2*x);
+	}
+	sort(v+1, v+n+1);
+	rep(i, 1, n-1)
+		ans += v[i+1] - v[i];
+	cout &lt;&lt; ans;
+	return 0;
+} </code></pre>
+<p>赛时这题还是很艰辛的，一眼看出了它是最小生成树，然后就开始硬套板子，死活套不出来。赛后发现可以根据题目特性来贪心，时空都相当优，这个故事告诉我们做题不能囿于模板，题是死的但人应该是活的。</p>
+<h4><a href="https://ac.nowcoder.com/acm/contest/4743/C" target="_blank" rel="noreferrer noopener" aria-label="C-装备合成（在新窗口打开）">C-装备合成</a></h4>
+<p><strong>题面：</strong><br>牛牛有x件材料a和y件材料b，用2件材料a和3件材料b可以合成一件装备，用4件材料a和1件材料b也可以合成一件装备。牛牛想要最大化合成的装备的数量，于是牛牛找来了你帮忙。 </p>
+<p><strong>输入：</strong><br>输入包含t组数据<br>第一行一个整数t(1&lt;=t&lt;=10000)<br>接下来t行每行两个整数x,y(1&lt;=x,y&lt;=1e9)</p>
+<p><strong>输出：</strong><br>每组数据输出一个整数作为答案</p>
+<p><strong>样例数据</strong></p>
+<pre class="wp-block-preformatted">样例输入
+5
+4 8
+7 6
+8 10
+100 4555
+45465 24124</pre>
+<pre class="wp-block-preformatted">样例输出
+2
+2
+3
+50
+13917</pre>
+<p>考虑最简单的情况：假设装备1做了i件，那么装备2最多做min[(x-2i)/4, y-3i]件。此时所求的就是max(i+ min[(x-2i)/4, y-3i])。</p>
+<pre class="wp-block-code"><code>#include &lt;cmath>
+#include &lt;cstdio>
+#include &lt;cstring>
+#include &lt;iostream>
+#include &lt;algorithm>
+
+#define get(x) scanf("%d", &amp;x)
+#define lget(x) scanf("%lld", &amp;x)
+#define set(a,b) memset(a, b, sizeof(a))
+#define rep(a, b, c) for (int a = b; a &lt;= c; a++)
+
+using namespace std;
+
+typedef long long ll;
+
+int t;
+ll x, y;
+
+int main()
+{
+	get(t);
+	while(t--)
+	{
+		ll res = 0;
+		lget(x);lget(y);
+		rep(i, 1, x)
+			if (res &lt; i + min((x-2*i)/4, y-3*i)) 
+				res = i + min((x-2*i)/4, y-3*i);
+		printf("%lld\n", res);
+	}
+	return 0;
+}</code></pre>
+<p>但是问题来了，这题直接枚举会超时，考虑优化算法。</p>
+<p><strong>[图片缺失]</strong> 原图：<a href="https://www.edisoncgh.com/wp-content/uploads/2020/03/2020031411492515.png">https://www.edisoncgh.com/wp-content/uploads/2020/03/2020031411492515.png</a></p>
+<p>令x=45465, y=24124打表发现答案存在单峰极值，于是可以用<strong>三分算法</strong>。</p>
+<p>三分算法是一种针对凸性函数极值问题的算法。在区间[l, r]中令m1=l+(r-l)/3，<br>m2=r-(r-l)/3，即取⅓与⅔位置的值。如果f(m1)&gt;f(m2)，区间变为[l, m2]，反之变为[m1, r]，即保留较大值所在的区间。重复上述操作直到区间足够小。</p>
+<p><strong>[图片缺失]</strong> 原图：<a href="https://www.edisoncgh.com/wp-content/uploads/2020/03/2020031412363061.png">https://www.edisoncgh.com/wp-content/uploads/2020/03/2020031412363061.png</a></p><figcaption><a href="https://blog.csdn.net/deletewo/article/details/104102359" target="_blank" rel="noreferrer noopener" aria-label="图源（在新窗口打开）">图源</a></figcaption></figure>
+<p>那么思路就很明确了，此处的凸性函数就是f(i) = i+ min[(x-2i)/4, y-3i] 。</p>
+<pre class="wp-block-code"><code>#include &lt;cmath>
+#include &lt;cstdio>
+#include &lt;cstring>
+#include &lt;iostream>
+#include &lt;algorithm>
+
+#define get(x) scanf("%d", &amp;x)
+#define lget(x) scanf("%lld", &amp;x)
+#define set(a,b) memset(a, b, sizeof(a))
+#define rep(a, b, c) for (int a = b; a &lt;= c; a++)
+
+using namespace std;
+
+typedef long long ll;
+
+int t;
+ll x, y;
+
+int main()
+{
+	get(t);
+	while(t--)
+	{
+		lget(x);lget(y);
+		ll l = 0, r = min(x/2, y/3);
+		while(r-l > 15)//此处取一个枚举不超时的区间大小就行
+		{
+			ll m1 = l+(r-l)/3;
+			ll m2 = r-(r-l)/3;
+			if (m1 + min((x-2*m1)/4,y-3*m1) > m2 + min((x-2*m2)/4,y-3*m2)) r = m2;
+			else l = m1;
+		}
+		ll res = 0;
+		rep(i, l, r) res = max(res, i+min((x-2*i)/4,y-3*i));
+		printf("%lld\n", res);
+	}
+	return 0;
+}</code></pre>
+<h4><a href="https://ac.nowcoder.com/acm/contest/4743/D" target="_blank" rel="noreferrer noopener" aria-label="D-取石子游戏（在新窗口打开）">D-取石子游戏</a></h4>
+<p><strong>题面：</strong><br>小灰灰和小乔在玩取石子游戏，一堆里有n个石子，小灰灰和小乔轮流操作，小灰灰先手，每次操作的人可以进行以下操作：     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <br>假设当前石子数量为k，如果k&gt;=2，那么将石子分为f(k)和k−f(k)两堆，然后选择其中任意一堆石子取走。否则当前操作的人输。其中f(k)=x，x为满足满足x∗2&lt;=k的最大整数。<br>小灰灰和小乔都非常聪明，所以都会采用最优的策略，你知道最后小灰灰和小乔谁能赢得游戏吗？  </p>
+<p><strong>输入描述:</strong><br>输入共包含t组数据<br>第一行一个整数t(1&lt;= t &lt;= 100000)，表示测试用例的组数<br>接下来t行每行一个整数n(1&lt;=n&lt;=1e18)。</p>
+<p><strong>输出描述:</strong><br>对于每组案例，如果小灰灰赢，输出“XiaoHuiHui”，否则输出“XiaoQiao”</p>
+<p><strong>样例数据</strong></p>
+<pre class="wp-block-preformatted">样例输入
+10
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10</pre>
+<pre class="wp-block-preformatted">样例输出
+XiaoQiao
+XiaoHuiHui
+XiaoHuiHui
+XiaoQiao
+XiaoQiao
+XiaoQiao
+XiaoHuiHui
+XiaoHuiHui
+XiaoHuiHui
+XiaoHuiHui</pre>
+<p>这题挺有意思的。样例已经把规律告诉你了，真正的难点在1e18的数据范围上。</p>
+<p>当n=1时是必败态；而2×1与2×1+1可以通过一次操作转化到n=1，把锅甩给对面，属于必胜态，而 2×2、2×2+1、2 × 3通过1次操作转换n=2或3，属于必败态....</p>
+<p>以此类推，胜与败的是作为不断增长的区间来出现的，增长与2的幂次有关。为了在合理时间内快速查询到n的状态，可以先初始化每个胜/败区间的头下标与尾下标，然后对于每个n去二分查找它属于哪一个区间并判胜负。</p>
+<div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cmath&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstdio&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstring&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;algorithm&gt;</span>
+
+<span class="cp">#define get(x) scanf(&quot;%d&quot;, &amp;x)</span>
+<span class="cp">#define lget(x) scanf(&quot;%lld&quot;, &amp;x)</span>
+<span class="cp">#define set(a,b) memset(a, b, sizeof(a))</span>
+<span class="cp">#define rep(a, b, c) for (int a = b; a &lt;= c; a++)</span>
+
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+
+<span class="k">typedef</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">ll</span><span class="p">;</span>
+
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">LIM</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1000</span><span class="p">;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">cnt</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">;</span>
+<span class="n">ll</span><span class="w"> </span><span class="n">f</span><span class="p">[</span><span class="n">LIM</span><span class="p">],</span><span class="w"> </span><span class="n">l</span><span class="p">[</span><span class="n">LIM</span><span class="p">];</span><span class="c1">//f为首l为尾</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">f</span><span class="p">[</span><span class="o">++</span><span class="n">cnt</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">l</span><span class="p">[</span><span class="n">cnt</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="c1">//初始化败</span>
+<span class="w">    </span><span class="n">f</span><span class="p">[</span><span class="o">++</span><span class="n">cnt</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="n">l</span><span class="p">[</span><span class="n">cnt</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="c1">//初始化胜</span>
+<span class="w">    </span><span class="k">while</span><span class="p">(</span><span class="n">l</span><span class="p">[</span><span class="n">cnt</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">1e18</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">cnt</span><span class="o">++</span><span class="p">;</span>
+<span class="w">        </span><span class="n">f</span><span class="p">[</span><span class="n">cnt</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">l</span><span class="p">[</span><span class="n">cnt</span><span class="mi">-1</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">cnt</span><span class="o">%</span><span class="mi">2</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="c1">//败区间</span>
+<span class="w">            </span><span class="n">l</span><span class="p">[</span><span class="n">cnt</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">l</span><span class="p">[</span><span class="n">cnt</span><span class="mi">-1</span><span class="p">]</span><span class="o">*</span><span class="mi">2</span><span class="p">;</span>
+<span class="w">        </span><span class="k">else</span><span class="c1">//胜区间</span>
+<span class="w">            </span><span class="n">l</span><span class="p">[</span><span class="n">cnt</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">l</span><span class="p">[</span><span class="n">cnt</span><span class="mi">-1</span><span class="p">]</span><span class="o">*</span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">get</span><span class="p">(</span><span class="n">t</span><span class="p">);</span>
+<span class="w">    </span><span class="k">while</span><span class="p">(</span><span class="n">t</span><span class="o">--</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">ll</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+<span class="w">		</span><span class="n">lget</span><span class="p">(</span><span class="n">n</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">upper_bound</span><span class="p">(</span><span class="n">f</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="o">+</span><span class="mi">1</span><span class="o">+</span><span class="n">cnt</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="o">-</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="c1">//二分答案</span>
+<span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">p</span><span class="o">%</span><span class="mi">2</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;XiaoQiao</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;XiaoHuiHui</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+<p>在扒榜的时候还看见一个大佬的代码，时空都很优，可惜我没读明白，这里还是贴一下。</p>
+<pre class="wp-block-code"><code>//作者牛客id:zzuacmer
+#include &lt;cmath>
+#include &lt;cstdio>
+#include &lt;cstring>
+#include &lt;iostream>
+#include &lt;algorithm>
+ 
+#define get(x) scanf("%d", &amp;x)
+#define lget(x) scanf("%lld", &amp;x)
+#define set(a,b) memset(a, b, sizeof(a))
+#define rep(a, b, c) for (int a = b; a &lt;= c; a++)
+ 
+using namespace std;
+ 
+typedef long long ll;
+  
+int t;
+ll n;
+  
+int main()
+{
+    cin >> t;
+    while(t--)
+    {
+        lget(n);
+        ll x = 3;
+        while(n > x) x = x*4 + 1;
+        if (n > x/2) puts("XiaoHuiHui");
+        else puts("XiaoQiao");
+    }
+    return 0;
+}</code></pre>
+<p>感觉原理上跟我的方法一样，就是不太看得懂</p>
+        </div>
+        
+        <footer class="post-footer" style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--color-border); color: var(--color-text-secondary); font-size: 0.875rem;">
+            <p>本文作者：博主</p>
+            <p>原文链接：<a href="../../posts/2020/niu-ke-lian-xi-sai-59.html">../../posts/2020/niu-ke-lian-xi-sai-59.html</a></p>
+        </footer>
+    </article>
+    
+    <nav class="post-nav">
+    
+    <a href="../../posts/2020/lan-qiao-bei-adv298-he-xie-su-she-2.html" class="post-nav-item prev">
+        <span class="post-nav-label">← 上一篇</span>
+        <span class="post-nav-title">蓝桥杯ADV298:和谐宿舍2</span>
+    </a>
+    
+
+    
+    <a href="../../posts/2020/shu-lun-zhi-su-shu-shai.html" class="post-nav-item next">
+        <span class="post-nav-label">下一篇 →</span>
+        <span class="post-nav-title">数论之素数筛</span>
+    </a>
+    
+</nav>
+
+</main>
+
+    
+    <!-- site_templates/components/footer.html -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-links">
+      
+      
+    </div>
+    <p>© 我的博客. Powered by Django & GitHub Pages.</p>
+  </div>
+</footer>
+    
+    <script src="../../static/js/main.js"></script>
+    
+<script src="../../static/vendor/katex/katex.min.js"></script>
+<script src="../../static/vendor/mermaid/mermaid.min.js"></script>
+<script>
+    // 初始化 Mermaid
+    if (typeof mermaid !== 'undefined') {
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    }
+    
+    // 渲染 KaTeX 公式
+    document.querySelectorAll('.katex-display').forEach(function(el) {
+        if (typeof katex !== 'undefined') {
+            katex.render(el.textContent, el, { displayMode: true, throwOnError: false });
+        }
+    });
+</script>
+
+</body>
+</html>

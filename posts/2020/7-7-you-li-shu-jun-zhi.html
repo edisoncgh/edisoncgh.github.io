@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <!-- Meta headers for SEO -->
+<meta name="author" content="">
+<meta name="generator" content="EDGP - Django Static Blog Generator">
+    <title>7-7 有理数均值 - 我的博客</title>
+    <link rel="stylesheet" href="../../static/css/main.css">
+    
+<link rel="stylesheet" href="../../static/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../static/css/highlight.css">
+
+</head>
+<body>
+    <!-- site_templates/components/navbar.html -->
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="../../index.html" class="navbar-brand">我的博客</a>
+    <div class="navbar-actions">
+      <button class="theme-toggle" onclick="toggleTheme()" title="切换主题">
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+      <button class="navbar-toggle" onclick="toggleMenu()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12h18M3 6h18M3 18h18"></path>
+        </svg>
+      </button>
+    </div>
+    <ul class="navbar-menu" id="navMenu">
+      <li><a href="../../index.html">首页</a></li>
+      <li><a href="../../posts.html">博文</a></li>
+      <li><a href="../../archive.html">归档</a></li>
+      <li><a href="../../tags/index.html">标签</a></li>
+      <li><a href="../../moments.html">说说</a></li>
+      <li><a href="../../friends.html">友链</a></li>
+      <li><a href="../../about.html">关于</a></li>
+    </ul>
+  </div>
+</nav>
+    
+    
+<main class="container" style="padding-top: 3rem; padding-bottom: 3rem;">
+    <article class="post-detail">
+        <header class="post-header">
+            <h1 class="post-title">7-7 有理数均值</h1>
+            
+            <div class="post-meta">
+                <span class="post-meta-item">
+                    <svg class="post-meta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    2020 年 03 月 23 日
+                </span>
+                
+                <a href="../../categories/yu-yan-xue-xi.html" class="post-meta-item category">
+                    <svg class="post-meta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    语言学习
+                </a>
+                
+                
+                
+                <a href="../../tags/c-c.html" class="post-meta-item tag">C/C++</a>
+                
+                <a href="../../tags/shu-ju-jie-gou.html" class="post-meta-item tag">数据结构</a>
+                
+                
+            </div>
+            
+            
+        </header>
+        
+        <div class="post-content">
+            <p>在pta上完成数据结构的课程作业时发现一道很有意思的题，记录一下。<a rel="noreferrer noopener" aria-label="传送门（在新窗口打开）" href="https://pintia.cn/problem-sets/1241534745696149504/problems/1241536377955688448" target="_blank">传送门</a></p>
+<h4>题面</h4>
+<p> 本题要求编写程序，计算N个有理数的平均值。 </p>
+<h4>输入</h4>
+<p>输入第一行给出正整数N(≤100)；第二行中按a1/b1,a2/b2...的格式给出N个分数形式的有理数，其中分子和分母全是整形范围内的整数；如果是负数，则负号一定出现在最前面。 </p>
+<h4>输出</h4>
+<p>在一行中按a/b的格式输出N个有理数的平均值。注意必须是该有理数的最简分数形式，若分母为1，则只输出分子。 </p>
+<h4>样例</h4>
+<pre class="wp-block-preformatted">样例输入1
+4
+1/2 1/6 3/6 -5/10</pre>
+<pre class="wp-block-preformatted">样例输出1
+1/6</pre>
+<pre class="wp-block-preformatted">样例输入2
+2 
+4/3 2/3 </pre>
+<pre class="wp-block-preformatted">样例输出2
+1</pre>
+<p>这题成功的让我拓宽了关于c语法的知识面，所以我在此记录下来，虽然它不算经典意义上的难题与要题。</p>
+<p>首先，因为题目中指明是有理数，所以可以求最小公约数来约分计算，难度降低了不少。使用C++的<a rel="noreferrer noopener" aria-label="pair类（在新窗口打开）" href="https://blog.csdn.net/sevenjoin/article/details/81937695" target="_blank">pair类</a>来存储分子与分母，然后分别读入它们再累加求平均数即可。</p>
+<pre class="wp-block-code"><code>#include &lt;cmath>
+#include &lt;cstdio>
+#include &lt;utility>
+#include &lt;cstring>
+#include &lt;iostream>
+#include &lt;algorithm>
+
+#define get(x) scanf("%d", &amp;x)
+#define lget(x) scanf("%lld", &amp;x)
+#define set(a,b) memset(a, b, sizeof(a))
+#define rep(a, b, c) for (int a = b; a &lt;= c; a++)
+
+using namespace std;
+
+const int INF = 0X7F7F7F7F;
+
+int n;
+
+int gcd(int a, int b)
+{
+    return !b ? a : gcd(b, a%b);
+}
+
+int main()
+{
+    cin >> n;
+    pair&lt;int, int> p;
+    pair&lt;int, int> ans;
+    scanf("%d/%d",&amp;p.first, &amp;p.second);
+    for (int i = 1; i &lt; n; i++)
+    {
+        scanf("%d/%d", &amp;ans.first, &amp;ans.second);
+        p.first =  p.first*ans.second + p.second*ans.first;
+        p.second = p.second*ans.second;
+
+    }//如果分子不能整除n就让分母乘以n
+    if (p.first%n == 0) p.first /= n;
+    else p.second *= n;
+    if (p.first == 0)
+    {//如果分子是0那就直接输出并结束程序
+        cout &lt;&lt; 0;
+        return 0;
+    } //计算最大公约数
+    int mgcd = gcd(p.first, p.second);
+    //约分
+    p.first /= mgcd;
+    p.second /= mgcd;
+    if(p.second == 1)//分母为1
+        cout &lt;&lt; p.first;
+    else//分母不为1
+        cout &lt;&lt; p.first &lt;&lt; "/" &lt;&lt; p.second;
+    return 0;
+}</code></pre>
+<p>学习到了通过语句</p>
+<pre class="wp-block-code"><code>scanf("%d/%d",&amp;p.first, &amp;p.second);</code></pre>
+<p>来分别读入整数的方式，感觉很新奇有趣，原来除了printf外scanf也可以分开处理。</p>
+        </div>
+        
+        <footer class="post-footer" style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--color-border); color: var(--color-text-secondary); font-size: 0.875rem;">
+            <p>本文作者：博主</p>
+            <p>原文链接：<a href="../../posts/2020/7-7-you-li-shu-jun-zhi.html">../../posts/2020/7-7-you-li-shu-jun-zhi.html</a></p>
+        </footer>
+    </article>
+    
+    <nav class="post-nav">
+    
+    <a href="../../posts/2020/di-yi-ci-xiao-nei-sai-jiu-cuo.html" class="post-nav-item prev">
+        <span class="post-nav-label">← 上一篇</span>
+        <span class="post-nav-title">第一次校内赛纠错</span>
+    </a>
+    
+
+    
+    <a href="../../posts/2020/lan-qiao-bei-adv298-he-xie-su-she-2.html" class="post-nav-item next">
+        <span class="post-nav-label">下一篇 →</span>
+        <span class="post-nav-title">蓝桥杯ADV298:和谐宿舍2</span>
+    </a>
+    
+</nav>
+
+</main>
+
+    
+    <!-- site_templates/components/footer.html -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-links">
+      
+      
+    </div>
+    <p>© 我的博客. Powered by Django & GitHub Pages.</p>
+  </div>
+</footer>
+    
+    <script src="../../static/js/main.js"></script>
+    
+<script src="../../static/vendor/katex/katex.min.js"></script>
+<script src="../../static/vendor/mermaid/mermaid.min.js"></script>
+<script>
+    // 初始化 Mermaid
+    if (typeof mermaid !== 'undefined') {
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    }
+    
+    // 渲染 KaTeX 公式
+    document.querySelectorAll('.katex-display').forEach(function(el) {
+        if (typeof katex !== 'undefined') {
+            katex.render(el.textContent, el, { displayMode: true, throwOnError: false });
+        }
+    });
+</script>
+
+</body>
+</html>

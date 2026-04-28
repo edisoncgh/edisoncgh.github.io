@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <!-- Meta headers for SEO -->
+<meta name="author" content="">
+<meta name="generator" content="EDGP - Django Static Blog Generator">
+    <title>edisoncgh的MySQL练习记录 - 我的博客</title>
+    <link rel="stylesheet" href="../../static/css/main.css">
+    
+<link rel="stylesheet" href="../../static/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../static/css/highlight.css">
+
+</head>
+<body>
+    <!-- site_templates/components/navbar.html -->
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="../../index.html" class="navbar-brand">我的博客</a>
+    <div class="navbar-actions">
+      <button class="theme-toggle" onclick="toggleTheme()" title="切换主题">
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+      <button class="navbar-toggle" onclick="toggleMenu()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12h18M3 6h18M3 18h18"></path>
+        </svg>
+      </button>
+    </div>
+    <ul class="navbar-menu" id="navMenu">
+      <li><a href="../../index.html">首页</a></li>
+      <li><a href="../../posts.html">博文</a></li>
+      <li><a href="../../archive.html">归档</a></li>
+      <li><a href="../../tags/index.html">标签</a></li>
+      <li><a href="../../moments.html">说说</a></li>
+      <li><a href="../../friends.html">友链</a></li>
+      <li><a href="../../about.html">关于</a></li>
+    </ul>
+  </div>
+</nav>
+    
+    
+<main class="container" style="padding-top: 3rem; padding-bottom: 3rem;">
+    <article class="post-detail">
+        <header class="post-header">
+            <h1 class="post-title">edisoncgh的MySQL练习记录</h1>
+            
+            <div class="post-meta">
+                <span class="post-meta-item">
+                    <svg class="post-meta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    2021 年 03 月 02 日
+                </span>
+                
+                <a href="../../categories/shu-ju-ku.html" class="post-meta-item category">
+                    <svg class="post-meta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    数据库
+                </a>
+                
+                
+                
+                <a href="../../tags/mysql.html" class="post-meta-item tag">MySQL</a>
+                
+                
+            </div>
+            
+            
+        </header>
+        
+        <div class="post-content">
+            <p>开一篇文来记录我直接从题目开始硬上MySQL的历程。</p>
+<h3>LC627：变更性别</h3>
+<p><a rel="noreferrer noopener" aria-label="传送门（在新窗口打开）" href="https://leetcode-cn.com/problems/swap-salary/submissions/" target="_blank">传送门</a></p>
+<p>这题学到的知识点有：</p>
+<ul><li>SQL三目运算: if(a==b,true,false)</li><li>SQL update语句，“UPDATE &lt;表名&gt; SET 字段1=值1, 字段2=值2, ... WHERE ...;”</li></ul>
+<div class="highlight"><pre><span></span><span class="k">UPDATE</span><span class="w"> </span><span class="n">salary</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">sex</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">IF</span><span class="p">(</span><span class="n">sex</span><span class="o">=</span><span class="s1">&#39;m&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;f&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;m&#39;</span><span class="p">);</span>
+</pre></div>
+<h3>LC176：第二高的薪水 </h3>
+<p><a rel="noreferrer noopener" aria-label="传送门（在新窗口打开）" href="https://leetcode-cn.com/problems/second-highest-salary/" target="_blank">传送门</a></p>
+<p>这题学到的知识点有：</p>
+<ul><li>用as关键字为select到的值命名</li><li>用max()方法从某一列找出最大的那个数</li></ul>
+<div class="highlight"><pre><span></span><span class="o">#</span><span class="w"> </span><span class="k">Write</span><span class="w"> </span><span class="n">your</span><span class="w"> </span><span class="n">MySQL</span><span class="w"> </span><span class="n">query</span><span class="w"> </span><span class="k">statement</span><span class="w"> </span><span class="n">below</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="k">MAX</span><span class="p">(</span><span class="n">Salary</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">SecondHighestSalary</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">Employee</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">Salary</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="k">max</span><span class="p">(</span><span class="n">Salary</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Employee</span><span class="p">)</span>
+</pre></div>
+<h3>LC177：第N高的薪水  </h3>
+<p><a rel="noreferrer noopener" aria-label="传送门（在新窗口打开）" href="https://leetcode-cn.com/problems/nth-highest-salary/" target="_blank">传送门</a></p>
+<p>这题学到的知识点有：</p>
+<ul><li>SQL中的函数命名格式</li><li>用set关键字给变量赋值</li><li>用distinct关键字在有多个符合条件的值得情况下获取单个值</li><li>用order by xxx desc关键字来做数据的升序排序</li><li>用limit x offset y来表示“自y之后取x个值出来”，此语句也等价于"limit y, x".</li></ul>
+<div class="highlight"><pre><span></span><span class="k">CREATE</span><span class="w"> </span><span class="k">FUNCTION</span><span class="w"> </span><span class="n">getNthHighestSalary</span><span class="p">(</span><span class="n">N</span><span class="w"> </span><span class="nb">INT</span><span class="p">)</span><span class="w"> </span><span class="k">RETURNS</span><span class="w"> </span><span class="nb">INT</span>
+<span class="k">BEGIN</span>
+<span class="w">    </span><span class="k">SET</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="k">RETURN</span><span class="w"> </span><span class="p">(</span>
+<span class="w">        </span><span class="o">#</span><span class="w"> </span><span class="k">Write</span><span class="w"> </span><span class="n">your</span><span class="w"> </span><span class="n">MySQL</span><span class="w"> </span><span class="n">query</span><span class="w"> </span><span class="k">statement</span><span class="w"> </span><span class="n">below</span><span class="p">.</span>
+<span class="w">        </span><span class="k">SELECT</span><span class="w"> </span><span class="k">DISTINCT</span><span class="w"> </span><span class="n">salary</span><span class="w"> </span>
+<span class="w">        </span><span class="k">FROM</span><span class="w"> </span><span class="n">employee</span><span class="w"> </span>
+<span class="w">        </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">salary</span><span class="w"> </span><span class="k">DESC</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">OFFSET</span><span class="w"> </span><span class="n">N</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="k">END</span>
+</pre></div>
+<h3>LC182：查找重复的电子邮箱 </h3>
+<p><a rel="noreferrer noopener" aria-label="（在新窗口打开）" href="https://leetcode-cn.com/problems/duplicate-emails/" target="_blank">传送门</a></p>
+<h4>解法一</h4>
+<p>主要思路是检索email属性相等但id属性不相等的记录。</p>
+<p> 学到的知识点有： </p>
+<ul><li>利用join关键字来链接两个表，以获取a表中x字段在b表中对应的y字段值，在本题中的应用就是：获取表a中email在表b中对应相等且id不等的email字段值。</li></ul>
+<div class="highlight"><pre><span></span><span class="o">#</span><span class="w"> </span><span class="k">Write</span><span class="w"> </span><span class="n">your</span><span class="w"> </span><span class="n">MySQL</span><span class="w"> </span><span class="n">query</span><span class="w"> </span><span class="k">statement</span><span class="w"> </span><span class="n">below</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="k">DISTINCT</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="n">Email</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Person</span><span class="w"> </span><span class="n">a</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="n">Person</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">Email</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">Email</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">Id</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">Id</span>
+</pre></div>
+<h4>解法二</h4>
+<p>主要思路是直接找到那些email出现次数大于1的记录。</p>
+<p>学到的知识点有：</p>
+<ul><li>用group by语句来根据一个或多个属性对结果集进行分组。 </li><li>用having语句来筛选分组后的记录。它和where的区别是where语句会在聚合前先筛选记录，即where会先于group by和having生效；而having会在分组后进行筛选。假设某个筛选条件为SUM(x)&gt;100000，where语句无法正常执行，因为本质上不存在单个的x满足&gt;100000，但having可以做到。 </li><li>用count()方法来给记录计数。</li></ul>
+<div class="highlight"><pre><span></span><span class="k">SELECT</span><span class="w"> </span><span class="n">email</span><span class="w"> </span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">Person</span><span class="w"> </span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">email</span><span class="w"> </span><span class="k">HAVING</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="n">email</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span>
+</pre></div>
+<p>值得注意的是，在实际提交中，解法1远远优于解法2，这说明group by语句本身执行起来是相当浪费时间的，应该谨慎使用。</p>
+<h3>LC595：大的国家</h3>
+<p><a rel="noreferrer noopener" aria-label="传送门（在新窗口打开）" href="https://leetcode-cn.com/problems/big-countries/submissions/" target="_blank">传送门</a></p>
+<p>直接根据题意筛。</p>
+<p>学到的知识点有：</p>
+<ul><li>用``来转义SQL的保留关键字。</li></ul>
+<div class="highlight"><pre><span></span><span class="o">#</span><span class="w"> </span><span class="k">Write</span><span class="w"> </span><span class="n">your</span><span class="w"> </span><span class="n">MySQL</span><span class="w"> </span><span class="n">query</span><span class="w"> </span><span class="k">statement</span><span class="w"> </span><span class="n">below</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="o">`</span><span class="n">name</span><span class="o">`</span><span class="p">,</span><span class="w"> </span><span class="n">population</span><span class="p">,</span><span class="w"> </span><span class="o">`</span><span class="n">area</span><span class="o">`</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">World</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="o">`</span><span class="n">area</span><span class="o">`</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">3000000</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="n">population</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">25000000</span>
+</pre></div>
+<h3>LC620：有趣的电影</h3>
+<p><a rel="noreferrer noopener" aria-label="传送门（在新窗口打开）" href="https://leetcode-cn.com/problems/not-boring-movies/submissions/" target="_blank">传送门</a></p>
+<p>学到的知识点有：</p>
+<ul><li>用mod()方法来进行取模计算。(<a href="https://blog.csdn.net/zhazhagu/article/details/80452473" target="_blank" rel="noreferrer noopener" aria-label="SQL奇偶判断（在新窗口打开）">SQL奇偶判断</a>)</li></ul>
+<div class="highlight"><pre><span></span><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">movie</span><span class="p">,</span><span class="w"> </span><span class="n">description</span><span class="p">,</span><span class="w"> </span><span class="n">rating</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">cinema</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">description</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="s1">&#39;boring&#39;</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="k">MOD</span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">rating</span><span class="w"> </span><span class="k">DESC</span>
+</pre></div>
+<h3>LC181：超过经理收入的员工</h3>
+<p><a rel="noreferrer noopener" aria-label="传送门（在新窗口打开）" href="https://leetcode-cn.com/problems/employees-earning-more-than-their-managers/" target="_blank">传送门</a></p>
+<p>没有学到新知识点，用join来根据managerID检索就行了。</p>
+<div class="highlight"><pre><span></span><span class="o">#</span><span class="w"> </span><span class="k">Write</span><span class="w"> </span><span class="n">your</span><span class="w"> </span><span class="n">MySQL</span><span class="w"> </span><span class="n">query</span><span class="w"> </span><span class="k">statement</span><span class="w"> </span><span class="n">below</span>
+<span class="k">select</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="o">`</span><span class="n">Name</span><span class="o">`</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">Employee</span>
+<span class="k">from</span><span class="w"> </span><span class="n">Employee</span><span class="w"> </span><span class="n">a</span>
+<span class="k">join</span><span class="w"> </span><span class="n">Employee</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="k">where</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">ManagerId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">Id</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">Salary</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">Salary</span>
+</pre></div>
+<h3>LC183：从不订购的客户</h3>
+<p><a rel="noreferrer noopener" aria-label="传送门（在新窗口打开）" href="https://leetcode-cn.com/problems/customers-who-never-order/" target="_blank">传送门</a></p>
+<p>学到的知识点：</p>
+<ul><li>用left join语句来以左表为基准在右表中匹配，匹配不到的属性用NULL占位。</li><li>on和where关键字的区分与使用，详见<a rel="noreferrer noopener" aria-label="MYSQL on和where的区别（在新窗口打开）" href="https://blog.csdn.net/tayngh/article/details/99684035" target="_blank">MYSQL on和where的区别</a>。笼统地说，on是<strong>边操作边筛选</strong>，而where是<strong>操作完了再筛选</strong>。</li></ul>
+<div class="highlight"><pre><span></span><span class="o">#</span><span class="w"> </span><span class="k">Write</span><span class="w"> </span><span class="n">your</span><span class="w"> </span><span class="n">MySQL</span><span class="w"> </span><span class="n">query</span><span class="w"> </span><span class="k">statement</span><span class="w"> </span><span class="n">below</span>
+<span class="k">select</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="o">`</span><span class="n">Name</span><span class="o">`</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="o">`</span><span class="n">Customers</span><span class="o">`</span>
+<span class="k">from</span><span class="w"> </span><span class="n">Customers</span><span class="w"> </span><span class="n">a</span>
+<span class="k">left</span><span class="w"> </span><span class="k">join</span><span class="w"> </span><span class="n">Orders</span><span class="w"> </span><span class="n">b</span>
+<span class="k">on</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">CustomerId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">Id</span><span class="w"> </span>
+<span class="k">where</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">CustomerId</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="k">null</span>
+</pre></div>
+<h3>LC196：删除重复的电子邮箱</h3>
+<p><a rel="noreferrer noopener" aria-label="传送门（在新窗口打开）" href="https://leetcode-cn.com/problems/delete-duplicate-emails/" target="_blank">传送门</a></p>
+<p>学到的知识点：</p>
+<ul><li>delete语句作用的对象应该是若干条记录，而非单个属性。</li></ul>
+<div class="highlight"><pre><span></span><span class="o">#</span><span class="w"> </span><span class="k">Write</span><span class="w"> </span><span class="n">your</span><span class="w"> </span><span class="n">MySQL</span><span class="w"> </span><span class="n">query</span><span class="w"> </span><span class="k">statement</span><span class="w"> </span><span class="n">below</span>
+<span class="k">delete</span><span class="w"> </span><span class="n">p1</span>
+<span class="k">from</span><span class="w"> </span><span class="n">Person</span><span class="w"> </span><span class="n">p1</span><span class="p">,</span><span class="w"> </span><span class="n">Person</span><span class="w"> </span><span class="n">p2</span>
+<span class="k">where</span><span class="w"> </span><span class="n">p1</span><span class="p">.</span><span class="n">Email</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p2</span><span class="p">.</span><span class="n">Email</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">p1</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">p2</span><span class="p">.</span><span class="n">id</span>
+</pre></div>
+<h3>LC1179：重新格式化部门表 </h3>
+<p><a href="https://leetcode-cn.com/problems/reformat-department-table/">传送门</a></p>
+<p>主要思路是统计每个id下12个月份分别对应的revenue值之和，然后把它们按id进行分组。</p>
+<p>学到的知识点：</p>
+<ul><li>用<a rel="noreferrer noopener" aria-label="sum()方法（在新窗口打开）" href="https://www.runoob.com/sql/sql-func-sum.html" target="_blank">sum()方法</a>来进行求和。</li><li>使用聚合函数(MAX /MIN / SUM /AVG / COUNT)结合group by语句进行更优的分组。</li></ul>
+<div class="highlight"><pre><span></span><span class="o">#</span><span class="w"> </span><span class="k">Write</span><span class="w"> </span><span class="n">your</span><span class="w"> </span><span class="n">MySQL</span><span class="w"> </span><span class="n">query</span><span class="w"> </span><span class="k">statement</span><span class="w"> </span><span class="n">below</span>
+<span class="k">select</span><span class="w"> </span><span class="n">id</span><span class="p">,</span>
+<span class="w">    </span><span class="k">sum</span><span class="p">(</span><span class="k">if</span><span class="p">(</span><span class="o">`</span><span class="k">month</span><span class="o">`</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Jan&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">revenue</span><span class="p">,</span><span class="w"> </span><span class="k">null</span><span class="p">))</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">Jan_Revenue</span><span class="p">,</span>
+<span class="w">    </span><span class="k">sum</span><span class="p">(</span><span class="k">if</span><span class="p">(</span><span class="o">`</span><span class="k">month</span><span class="o">`</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Feb&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">revenue</span><span class="p">,</span><span class="w"> </span><span class="k">null</span><span class="p">))</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">Feb_Revenue</span><span class="p">,</span>
+<span class="w">    </span><span class="k">sum</span><span class="p">(</span><span class="k">if</span><span class="p">(</span><span class="o">`</span><span class="k">month</span><span class="o">`</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Mar&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">revenue</span><span class="p">,</span><span class="w"> </span><span class="k">null</span><span class="p">))</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">Mar_Revenue</span><span class="p">,</span>
+<span class="w">    </span><span class="k">sum</span><span class="p">(</span><span class="k">if</span><span class="p">(</span><span class="o">`</span><span class="k">month</span><span class="o">`</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Apr&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">revenue</span><span class="p">,</span><span class="w"> </span><span class="k">null</span><span class="p">))</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">Apr_Revenue</span><span class="p">,</span>
+<span class="w">    </span><span class="k">sum</span><span class="p">(</span><span class="k">if</span><span class="p">(</span><span class="o">`</span><span class="k">month</span><span class="o">`</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;May&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">revenue</span><span class="p">,</span><span class="w"> </span><span class="k">null</span><span class="p">))</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">May_Revenue</span><span class="p">,</span>
+<span class="w">    </span><span class="k">sum</span><span class="p">(</span><span class="k">if</span><span class="p">(</span><span class="o">`</span><span class="k">month</span><span class="o">`</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Jun&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">revenue</span><span class="p">,</span><span class="w"> </span><span class="k">null</span><span class="p">))</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">Jun_Revenue</span><span class="p">,</span>
+<span class="w">    </span><span class="k">sum</span><span class="p">(</span><span class="k">if</span><span class="p">(</span><span class="o">`</span><span class="k">month</span><span class="o">`</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Jul&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">revenue</span><span class="p">,</span><span class="w"> </span><span class="k">null</span><span class="p">))</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">Jul_Revenue</span><span class="p">,</span>
+<span class="w">    </span><span class="k">sum</span><span class="p">(</span><span class="k">if</span><span class="p">(</span><span class="o">`</span><span class="k">month</span><span class="o">`</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Aug&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">revenue</span><span class="p">,</span><span class="w"> </span><span class="k">null</span><span class="p">))</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">Aug_Revenue</span><span class="p">,</span>
+<span class="w">    </span><span class="k">sum</span><span class="p">(</span><span class="k">if</span><span class="p">(</span><span class="o">`</span><span class="k">month</span><span class="o">`</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Sep&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">revenue</span><span class="p">,</span><span class="w"> </span><span class="k">null</span><span class="p">))</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">Sep_Revenue</span><span class="p">,</span>
+<span class="w">    </span><span class="k">sum</span><span class="p">(</span><span class="k">if</span><span class="p">(</span><span class="o">`</span><span class="k">month</span><span class="o">`</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Oct&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">revenue</span><span class="p">,</span><span class="w"> </span><span class="k">null</span><span class="p">))</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">Oct_Revenue</span><span class="p">,</span>
+<span class="w">    </span><span class="k">sum</span><span class="p">(</span><span class="k">if</span><span class="p">(</span><span class="o">`</span><span class="k">month</span><span class="o">`</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Nov&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">revenue</span><span class="p">,</span><span class="w"> </span><span class="k">null</span><span class="p">))</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">Nov_Revenue</span><span class="p">,</span>
+<span class="w">    </span><span class="k">sum</span><span class="p">(</span><span class="k">if</span><span class="p">(</span><span class="o">`</span><span class="k">month</span><span class="o">`</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Dec&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">revenue</span><span class="p">,</span><span class="w"> </span><span class="k">null</span><span class="p">))</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">Dec_Revenue</span>
+<span class="k">from</span><span class="w"> </span><span class="n">Department</span>
+<span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">id</span>
+</pre></div>
+<h3>LC197：上升的温度</h3>
+<p><a rel="noreferrer noopener" aria-label="传送门（在新窗口打开）" href="https://leetcode-cn.com/problems/rising-temperature/" target="_blank">传送门</a></p>
+<p>学到的知识点：</p>
+<ul><li>使用datediff()方法来计算两个日期之间相差的天数，详见<a rel="noreferrer noopener" aria-label="SQL日期(Dates)（在新窗口打开）" href="https://www.runoob.com/sql/sql-dates.html" target="_blank">SQL日期(Dates)</a>.</li></ul>
+<div class="highlight"><pre><span></span><span class="o">#</span><span class="w"> </span><span class="k">Write</span><span class="w"> </span><span class="n">your</span><span class="w"> </span><span class="n">MySQL</span><span class="w"> </span><span class="n">query</span><span class="w"> </span><span class="k">statement</span><span class="w"> </span><span class="n">below</span>
+<span class="k">select</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="o">`</span><span class="n">id</span><span class="o">`</span>
+<span class="k">from</span><span class="w"> </span><span class="n">Weather</span><span class="w"> </span><span class="n">a</span>
+<span class="k">left</span><span class="w"> </span><span class="k">join</span><span class="w"> </span><span class="n">Weather</span><span class="w"> </span><span class="n">b</span>
+<span class="k">on</span><span class="w"> </span><span class="n">datediff</span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="n">recordDate</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">recordDate</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span>
+<span class="k">where</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">Temperature</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">Temperature</span>
+</pre></div>
+<h3>LC596：超过5名学生的课</h3>
+<p><a rel="noreferrer noopener" aria-label="传送门（在新窗口打开）" href="https://leetcode-cn.com/problems/classes-more-than-5-students/" target="_blank">传送门</a></p>
+<p>学到的知识点：</p>
+<ul><li>在count()方法内嵌套distinct语句可以直接做到不重复计数</li></ul>
+<div class="highlight"><pre><span></span><span class="o">#</span><span class="w"> </span><span class="k">Write</span><span class="w"> </span><span class="n">your</span><span class="w"> </span><span class="n">MySQL</span><span class="w"> </span><span class="n">query</span><span class="w"> </span><span class="k">statement</span><span class="w"> </span><span class="n">below</span>
+<span class="k">select</span><span class="w"> </span><span class="o">`</span><span class="k">class</span><span class="o">`</span>
+<span class="k">from</span><span class="w"> </span><span class="n">courses</span>
+<span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="k">class</span>
+<span class="k">having</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="k">distinct</span><span class="p">(</span><span class="n">student</span><span class="p">))</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">5</span>
+</pre></div>
+<h3>LC180：连续出现的数字</h3>
+<p><a rel="noreferrer noopener" aria-label="传送门（在新窗口打开）" href="https://leetcode-cn.com/problems/consecutive-numbers/" target="_blank">传送门</a></p>
+<div class="highlight"><pre><span></span><span class="o">#</span><span class="w"> </span><span class="k">Write</span><span class="w"> </span><span class="n">your</span><span class="w"> </span><span class="n">MySQL</span><span class="w"> </span><span class="n">query</span><span class="w"> </span><span class="k">statement</span><span class="w"> </span><span class="n">below</span>
+<span class="k">select</span><span class="w"> </span><span class="k">distinct</span><span class="p">(</span><span class="n">l1</span><span class="p">.</span><span class="n">Num</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">ConsecutiveNums</span>
+<span class="k">from</span><span class="w"> </span><span class="o">`</span><span class="n">Logs</span><span class="o">`</span><span class="w"> </span><span class="n">l1</span><span class="p">,</span><span class="w"> </span><span class="o">`</span><span class="n">Logs</span><span class="o">`</span><span class="w"> </span><span class="n">l2</span><span class="p">,</span><span class="w"> </span><span class="o">`</span><span class="n">Logs</span><span class="o">`</span><span class="w"> </span><span class="n">l3</span>
+<span class="k">where</span><span class="w"> </span><span class="n">l1</span><span class="p">.</span><span class="n">Num</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">l2</span><span class="p">.</span><span class="n">Num</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">l2</span><span class="p">.</span><span class="n">Num</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">l3</span><span class="p">.</span><span class="n">Num</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">l2</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">l1</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">l2</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">l3</span><span class="p">.</span><span class="n">id</span>
+</pre></div>
+<h3>LC178：分数排名</h3>
+<p><a rel="noreferrer noopener" aria-label="传送门（在新窗口打开）" href="https://leetcode-cn.com/problems/rank-scores/submissions/" target="_blank">传送门</a></p>
+<div class="highlight"><pre><span></span><span class="o">#</span><span class="w"> </span><span class="k">Write</span><span class="w"> </span><span class="n">your</span><span class="w"> </span><span class="n">MySQL</span><span class="w"> </span><span class="n">query</span><span class="w"> </span><span class="k">statement</span><span class="w"> </span><span class="n">below</span>
+<span class="k">select</span><span class="w"> </span><span class="n">s1</span><span class="p">.</span><span class="n">Score</span><span class="p">,</span><span class="w"> </span><span class="k">count</span><span class="p">(</span><span class="k">distinct</span><span class="p">(</span><span class="n">s2</span><span class="p">.</span><span class="n">Score</span><span class="p">))</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="o">`</span><span class="n">Rank</span><span class="o">`</span>
+<span class="k">from</span><span class="w"> </span><span class="n">Scores</span><span class="w"> </span><span class="n">s1</span><span class="p">,</span><span class="w"> </span><span class="n">Scores</span><span class="w"> </span><span class="n">s2</span>
+<span class="k">where</span><span class="w"> </span><span class="n">s1</span><span class="p">.</span><span class="n">Score</span><span class="w">  </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">s2</span><span class="p">.</span><span class="n">Score</span>
+<span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">s1</span><span class="p">.</span><span class="n">Id</span>
+<span class="k">order</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="o">`</span><span class="n">Rank</span><span class="o">`</span>
+</pre></div>
+<h3>LC184：部门工资最高的员工</h3>
+<p><a rel="noreferrer noopener" aria-label="传送门（在新窗口打开）" href="https://leetcode-cn.com/problems/department-highest-salary/" target="_blank">传送门</a></p>
+<p>用到的知识点：</p>
+<ul><li>in关键字前可以用多个元素进行匹配</li></ul>
+<div class="highlight"><pre><span></span><span class="o">#</span><span class="w"> </span><span class="k">Write</span><span class="w"> </span><span class="n">your</span><span class="w"> </span><span class="n">MySQL</span><span class="w"> </span><span class="n">query</span><span class="w"> </span><span class="k">statement</span><span class="w"> </span><span class="n">below</span>
+<span class="k">select</span><span class="w"> </span>
+<span class="w">    </span><span class="n">d</span><span class="p">.</span><span class="o">`</span><span class="n">Name</span><span class="o">`</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">Department</span><span class="p">,</span><span class="w"> </span>
+<span class="w">    </span><span class="n">e</span><span class="p">.</span><span class="o">`</span><span class="n">Name</span><span class="o">`</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">Employee</span><span class="p">,</span>
+<span class="w">    </span><span class="n">e</span><span class="p">.</span><span class="n">Salary</span>
+<span class="k">from</span><span class="w"> </span>
+<span class="w">    </span><span class="n">Employee</span><span class="w"> </span><span class="n">e</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Department</span><span class="w"> </span><span class="n">d</span>
+<span class="k">where</span>
+<span class="w">    </span><span class="n">e</span><span class="p">.</span><span class="n">DepartmentId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">Id</span><span class="w"> </span><span class="k">and</span>
+<span class="w">    </span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="n">Salary</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">DepartmentId</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="p">(</span>
+<span class="w">        </span><span class="k">select</span><span class="w"> </span><span class="k">max</span><span class="p">(</span><span class="n">Salary</span><span class="p">),</span><span class="w"> </span><span class="n">DepartmentId</span>
+<span class="w">        </span><span class="k">from</span><span class="w"> </span><span class="n">Employee</span><span class="w"> </span><span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">DepartmentId</span>
+<span class="w">    </span><span class="p">)</span>
+</pre></div>
+<h3>LC1757：可回收且低脂的产品</h3>
+<p><a href="https://leetcode-cn.com/problems/recyclable-and-low-fat-products/">传送门</a></p>
+<p>关键词：多条件查询</p>
+<div class="highlight"><pre><span></span><span class="o">#</span><span class="w"> </span><span class="k">Write</span><span class="w"> </span><span class="n">your</span><span class="w"> </span><span class="n">MySQL</span><span class="w"> </span><span class="n">query</span><span class="w"> </span><span class="k">statement</span><span class="w"> </span><span class="n">below</span>
+<span class="k">select</span><span class="w"> </span><span class="n">product_id</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">Products</span>
+<span class="k">where</span><span class="w"> </span><span class="n">low_fats</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Y&#39;</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">recyclable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;Y&#39;</span>
+</pre></div>
+<h3>LC1683：无效的推文</h3>
+<p><a href="https://leetcode-cn.com/problems/invalid-tweets/">传送门</a></p>
+<p>关键词：基于length()方法有关属性长度的查询</p>
+<div class="highlight"><pre><span></span><span class="o">#</span><span class="w"> </span><span class="k">Write</span><span class="w"> </span><span class="n">your</span><span class="w"> </span><span class="n">MySQL</span><span class="w"> </span><span class="n">query</span><span class="w"> </span><span class="k">statement</span><span class="w"> </span><span class="n">below</span>
+<span class="k">select</span><span class="w"> </span><span class="n">tweet_id</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">Tweets</span>
+<span class="k">where</span><span class="w"> </span><span class="k">length</span><span class="p">(</span><span class="n">content</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">15</span>
+</pre></div>
+<h3>LC1068：产品销售分析I</h3>
+<p><a href="https://leetcode-cn.com/problems/product-sales-analysis-i/">传送门</a></p>
+<p>关键词：内连接(inner join)的使用。</p>
+<div class="highlight"><pre><span></span><span class="o">#</span><span class="w"> </span><span class="k">Write</span><span class="w"> </span><span class="n">your</span><span class="w"> </span><span class="n">MySQL</span><span class="w"> </span><span class="n">query</span><span class="w"> </span><span class="k">statement</span><span class="w"> </span><span class="n">below</span>
+<span class="k">select</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">product_name</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="o">`</span><span class="k">year</span><span class="o">`</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">price</span>
+<span class="k">from</span><span class="w"> </span><span class="n">Product</span><span class="w"> </span><span class="n">p</span>
+<span class="k">join</span><span class="w"> </span><span class="n">Sales</span><span class="w"> </span><span class="n">s</span>
+<span class="k">on</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">product_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">product_id</span>
+</pre></div>
+<h3>LC1378：使用唯一标识码替换员工ID</h3>
+<p><a href="https://leetcode-cn.com/problems/replace-employee-id-with-the-unique-identifier/">传送门</a></p>
+<p>关键词：左外连接(left join)的使用</p>
+<div class="highlight"><pre><span></span><span class="o">#</span><span class="w"> </span><span class="k">Write</span><span class="w"> </span><span class="n">your</span><span class="w"> </span><span class="n">MySQL</span><span class="w"> </span><span class="n">query</span><span class="w"> </span><span class="k">statement</span><span class="w"> </span><span class="n">below</span>
+<span class="k">select</span><span class="w"> </span><span class="n">unique_id</span><span class="p">,</span><span class="w"> </span><span class="o">`</span><span class="n">name</span><span class="o">`</span>
+<span class="k">from</span><span class="w"> </span><span class="n">Employees</span><span class="w"> </span><span class="n">em</span>
+<span class="k">left</span><span class="w"> </span><span class="k">join</span><span class="w"> </span><span class="n">EmployeeUNI</span><span class="w"> </span><span class="n">eu</span>
+<span class="k">on</span><span class="w"> </span><span class="n">em</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">eu</span><span class="p">.</span><span class="n">id</span>
+</pre></div>
+<h3>LC1350：院系无效的学生</h3>
+<p><a href="https://leetcode-cn.com/problems/students-with-invalid-departments/">传送门</a></p>
+<p>学到的知识点：</p>
+<ul><li>使用not in语句来实现"不含/不存在xxx"类的查询</li><li>在in关键字后跟select来创建一个用于查询的临时集合</li></ul>
+<div class="highlight"><pre><span></span><span class="o">#</span><span class="w"> </span><span class="k">Write</span><span class="w"> </span><span class="n">your</span><span class="w"> </span><span class="n">MySQL</span><span class="w"> </span><span class="n">query</span><span class="w"> </span><span class="k">statement</span><span class="w"> </span><span class="n">below</span>
+<span class="k">select</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="o">`</span><span class="n">name</span><span class="o">`</span>
+<span class="k">from</span><span class="w"> </span><span class="n">Students</span><span class="w"> </span><span class="n">s</span>
+<span class="k">where</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">department_id</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="k">select</span><span class="w"> </span><span class="n">id</span><span class="w"> </span>
+<span class="w">    </span><span class="k">from</span><span class="w"> </span><span class="n">Departments</span>
+<span class="p">)</span>
+</pre></div>
+<h3>LC1587：银行账户概要II</h3>
+<p><a href="https://leetcode-cn.com/problems/bank-account-summary-ii/">传送门</a></p>
+<p>关键词：聚合函数的使用。</p>
+<div class="highlight"><pre><span></span><span class="o">#</span><span class="w"> </span><span class="k">Write</span><span class="w"> </span><span class="n">your</span><span class="w"> </span><span class="n">MySQL</span><span class="w"> </span><span class="n">query</span><span class="w"> </span><span class="k">statement</span><span class="w"> </span><span class="n">below</span>
+<span class="k">select</span><span class="w"> </span><span class="n">u</span><span class="p">.</span><span class="o">`</span><span class="n">name</span><span class="o">`</span><span class="p">,</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="n">t</span><span class="p">.</span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">balance</span>
+<span class="k">from</span><span class="w"> </span><span class="n">Users</span><span class="w"> </span><span class="n">u</span>
+<span class="k">join</span><span class="w"> </span><span class="n">Transactions</span><span class="w"> </span><span class="n">t</span>
+<span class="k">on</span><span class="w"> </span><span class="n">u</span><span class="p">.</span><span class="o">`</span><span class="n">account</span><span class="o">`</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="o">`</span><span class="n">account</span><span class="o">`</span>
+<span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">u</span><span class="p">.</span><span class="o">`</span><span class="n">account</span><span class="o">`</span>
+<span class="k">having</span><span class="w"> </span><span class="k">sum</span><span class="p">(</span><span class="n">t</span><span class="p">.</span><span class="n">amount</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">10000</span>
+</pre></div>
+<h3>LC1741：每个员工的工作时间</h3>
+<p><a href="https://leetcode-cn.com/problems/find-total-time-spent-by-each-employee/">传送门</a></p>
+<p>学到的知识点：</p>
+<ul><li>group by x, y表示"将x与y属性相同的记录归在一个组里"</li></ul>
+<div class="highlight"><pre><span></span><span class="o">#</span><span class="w"> </span><span class="k">Write</span><span class="w"> </span><span class="n">your</span><span class="w"> </span><span class="n">MySQL</span><span class="w"> </span><span class="n">query</span><span class="w"> </span><span class="k">statement</span><span class="w"> </span><span class="n">below</span>
+<span class="k">select</span><span class="w"> </span>
+<span class="w">    </span><span class="n">event_day</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="o">`</span><span class="k">day</span><span class="o">`</span><span class="p">,</span>
+<span class="w">    </span><span class="n">emp_id</span><span class="p">,</span>
+<span class="w">    </span><span class="k">sum</span><span class="p">(</span><span class="n">out_time</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">in_time</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">total_time</span>
+<span class="k">from</span><span class="w"> </span><span class="n">Employees</span>
+<span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="o">`</span><span class="k">day</span><span class="o">`</span><span class="p">,</span><span class="w"> </span><span class="n">emp_id</span>
+</pre></div>
+<h3>LC1777：每家商店的产品价格</h3>
+<p><a rel="noreferrer noopener" aria-label="（在新窗口打开）" href="https://leetcode-cn.com/problems/products-price-for-each-store/" target="_blank">传送门</a></p>
+<p>挨个统计每一个store的总和。</p>
+<div class="highlight"><pre><span></span><span class="k">select</span><span class="w"> </span>
+<span class="w">    </span><span class="n">product_id</span><span class="p">,</span>
+<span class="w">    </span><span class="k">sum</span><span class="p">(</span><span class="k">if</span><span class="p">(</span><span class="n">store</span><span class="o">=</span><span class="s1">&#39;store1&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">price</span><span class="p">,</span><span class="w"> </span><span class="k">null</span><span class="p">))</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">store1</span><span class="p">,</span>
+<span class="w">    </span><span class="k">sum</span><span class="p">(</span><span class="k">if</span><span class="p">(</span><span class="n">store</span><span class="o">=</span><span class="s1">&#39;store2&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">price</span><span class="p">,</span><span class="w"> </span><span class="k">null</span><span class="p">))</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">store2</span><span class="p">,</span>
+<span class="w">    </span><span class="k">sum</span><span class="p">(</span><span class="k">if</span><span class="p">(</span><span class="n">store</span><span class="o">=</span><span class="s1">&#39;store3&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">price</span><span class="p">,</span><span class="w"> </span><span class="k">null</span><span class="p">))</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">store3</span>
+<span class="k">from</span><span class="w"> </span><span class="n">Products</span>
+<span class="k">group</span><span class="w"> </span><span class="k">by</span><span class="w"> </span><span class="n">product_id</span><span class="p">;</span>
+</pre></div>
+
+        </div>
+        
+        <footer class="post-footer" style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--color-border); color: var(--color-text-secondary); font-size: 0.875rem;">
+            <p>本文作者：博主</p>
+            <p>原文链接：<a href="../../posts/2021/edisoncghde-mysqllian-xi-ji-lu.html">../../posts/2021/edisoncghde-mysqllian-xi-ji-lu.html</a></p>
+        </footer>
+    </article>
+    
+    <nav class="post-nav">
+    
+    <a href="../../posts/2021/leetcodemei-ri-yi-ti-xia-yi-ge-geng-da-yuan-su-ii.html" class="post-nav-item prev">
+        <span class="post-nav-label">← 上一篇</span>
+        <span class="post-nav-title">LeetCode每日一题：下一个更大元素 II</span>
+    </a>
+    
+
+    
+    <a href="../../posts/2021/c-trieshu-zi-dian-shu.html" class="post-nav-item next">
+        <span class="post-nav-label">下一篇 →</span>
+        <span class="post-nav-title">C++Trie树(字典树)</span>
+    </a>
+    
+</nav>
+
+</main>
+
+    
+    <!-- site_templates/components/footer.html -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-links">
+      
+      
+    </div>
+    <p>© 我的博客. Powered by Django & GitHub Pages.</p>
+  </div>
+</footer>
+    
+    <script src="../../static/js/main.js"></script>
+    
+<script src="../../static/vendor/katex/katex.min.js"></script>
+<script src="../../static/vendor/mermaid/mermaid.min.js"></script>
+<script>
+    // 初始化 Mermaid
+    if (typeof mermaid !== 'undefined') {
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    }
+    
+    // 渲染 KaTeX 公式
+    document.querySelectorAll('.katex-display').forEach(function(el) {
+        if (typeof katex !== 'undefined') {
+            katex.render(el.textContent, el, { displayMode: true, throwOnError: false });
+        }
+    });
+</script>
+
+</body>
+</html>

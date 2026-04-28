@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <!-- Meta headers for SEO -->
+<meta name="author" content="">
+<meta name="generator" content="EDGP - Django Static Blog Generator">
+    <title>Python语言相关正则定义及其实现 - 我的博客</title>
+    <link rel="stylesheet" href="../../static/css/main.css">
+    
+<link rel="stylesheet" href="../../static/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../static/css/highlight.css">
+
+</head>
+<body>
+    <!-- site_templates/components/navbar.html -->
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <a href="../../index.html" class="navbar-brand">我的博客</a>
+    <div class="navbar-actions">
+      <button class="theme-toggle" onclick="toggleTheme()" title="切换主题">
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+      </button>
+      <button class="navbar-toggle" onclick="toggleMenu()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12h18M3 6h18M3 18h18"></path>
+        </svg>
+      </button>
+    </div>
+    <ul class="navbar-menu" id="navMenu">
+      <li><a href="../../index.html">首页</a></li>
+      <li><a href="../../posts.html">博文</a></li>
+      <li><a href="../../archive.html">归档</a></li>
+      <li><a href="../../tags/index.html">标签</a></li>
+      <li><a href="../../moments.html">说说</a></li>
+      <li><a href="../../friends.html">友链</a></li>
+      <li><a href="../../about.html">关于</a></li>
+    </ul>
+  </div>
+</nav>
+    
+    
+<main class="container" style="padding-top: 3rem; padding-bottom: 3rem;">
+    <article class="post-detail">
+        <header class="post-header">
+            <h1 class="post-title">Python语言相关正则定义及其实现</h1>
+            
+            <div class="post-meta">
+                <span class="post-meta-item">
+                    <svg class="post-meta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    2022 年 03 月 31 日
+                </span>
+                
+                <a href="../../categories/yu-yan-xue-xi.html" class="post-meta-item category">
+                    <svg class="post-meta-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    语言学习
+                </a>
+                
+                
+                
+                <a href="../../tags/python.html" class="post-meta-item tag">python</a>
+                
+                <a href="../../tags/bian-yi-yuan-li.html" class="post-meta-item tag">编译原理</a>
+                
+                
+            </div>
+            
+            
+        </header>
+        
+        <div class="post-content">
+            <h1>Python语言标识符及运算符的正则定义</h1>
+<h2>0、题目重现：</h2>
+<p>写出Python语言标识符、运算符及标点符号的正则定义，画出状态转换图并用程序实现</p>
+<h2>一、Python标识符的常见规范</h2>
+<ol>
+<li>命名规则
+<ol>
+<li>由26个英文字母大小写、0-9或下划线组成</li>
+<li>数字不可以开头，如：<code>int 3ab = 1; // 错误</code></li>
+<li>不可以使用关键字和保留字，但能包含关鍵字和保留字.</li>
+<li>严格区分大小，长度无限制. 如 <code>int totalNum = 10; int n = 90;</code></li>
+<li>不能包含空格，如 <code>int a b = 90; // 错误</code></li>
+</ol></li>
+<li>命名规范
+<ol>
+<li>包名 : aaa.bbb.ccc <code>// 如com.ctgu.cn</code></li>
+<li>类名、接口名 ：<code>XxxYyyZzz</code></li>
+<li>变量名、方法名 : <code>xxxYyyZzz</code></li>
+<li>常量名: <code>XXX YYY ZZZ</code></li>
+</ol></li>
+</ol>
+<h2>二、Python语言标识符的正则定义</h2>
+<ol>
+<li>标识符</li>
+</ol>
+<pre><code class="language-cpp ">//包含下划线在内的26个字母大小写
+letter -&gt; A|B|C|D|E|...|a|b|c|d|e|...|_ 
+// 0-9共计十个数字
+digit -&gt; 0|1|2|...|9 
+// 由字母或下划线开头的，并由字母、数字及下划线组成的不限长度的非空串
+id -&gt; letter(letter|digit)* 
+</code></pre>
+<ol start="2">
+<li>无符号数</li>
+</ol>
+<pre><code class="language-cpp ">// 单个数位为0-9任意一个数字
+digit -&gt; 0|1|2|...|9
+// 正整数，即若干个数字组成的不限长度的非空串
+digits -&gt; digit(digit*)
+// 可能存在的小数（分数）部分是由小数点"."开头不限长度的可空串
+optionalFraction -&gt; . (digits|ε)*
+// 可能存在的指数部分是由"E"开头的，正负号居中，不限长度数字结尾的可空串
+// Ex即10^x
+optionalExponent -&gt; (E(+|-)digits)|ε
+// 一个无符号数即由以上定义串连而成
+number -&gt; digits optionalFraction optionalExponent
+</code></pre>
+<ol start="3">
+<li>运算符</li>
+</ol>
+<pre><code class="language-cpp ">// 加法运算包括自增运算符
+plus -&gt; +|(+|ε)
+// 减法运算包括自减运算符
+minus -&gt; -|(-|ε)
+// 乘法运算包括乘方运算符
+times -&gt; *(*|ε)
+// 除法运算
+divide -&gt; /
+// 关系符号
+relation -&gt; =|&gt;|&lt;
+// 逻辑运算符
+logical -&gt; &amp;|!|^||
+// 括号
+bracket -&gt; )|(|]|[|}|{
+// 取模
+mod -&gt; %
+</code></pre>
+<ol start="4">
+<li>标点符号</li>
+</ol>
+<pre><code class="language-cpp ">punctuation -&gt; :|,|?|.
+</code></pre>
+<h2>三、Python语言正则定义的状态转换图</h2>
+<img src="https://s3.bmp.ovh/imgs/2022/03/a96afb557dd459e7.png" alt="avatar" />
+<h2>四、Python语言状态转换图的代码思路（基于Python）</h2>
+<ol>
+<li>程序流程图
+<img src="https://s3.bmp.ovh/imgs/2022/04/05/ce2041eaba710dd2.png" alt="avatar" /></li>
+<li>实现代码</li>
+</ol>
+<pre><code class="language-python ">from calendar import IllegalMonthError
+import sys
+import string
+import re
+
+# 文件路径
+dir = "test.in"
+
+# 关键字
+keywords = [
+    'False', 'True',
+    'finally','class','return','def','global','yield','lambda',
+    'print','sum','int','str',
+    'isNone','and','not','with','as','or','except','in',
+    'continue','for','from','while','break',
+    'elif','if','else',
+    'pass','import','assert','except'
+]
+
+# 符号
+symbols = [
+    '+','-','*','/',
+    '&amp;','|','!','^',
+    '&gt;','&lt;','=',
+    '(',')','[',']','{','}',
+    ',','?',':','.',
+    '\'', '\"'
+]
+
+# 状态编码
+keywords_size = len(keywords)
+symbols_size = len(symbols)
+is_variable = keywords_size + symbols_size + 1
+is_constant = is_variable + 1
+illegal_word = is_constant + 1
+
+def process_irrelevant_words(sourcefile):
+    sourcefiletext = sourcefile.read()
+    sourcefiletext = sourcefiletext.replace("\n", " ")
+    wordsDict = sourcefiletext.split(" ")
+    return wordsDict
+
+def classification_words(wordsDict):
+    result = []
+    for word in wordsDict:
+        if word in keywords:
+            result.append(standardize(word, keywords.index(word)))
+        elif word in symbols:
+            result.append(standardize(word, keywords_size + symbols.index(word)))
+        else:
+            for key in keywords:
+                while key in word:
+                    result.append(standardize(key, keywords.index(key)))
+                    word = word.replace(key, "", 1)
+
+            for symbol in symbols:
+                while symbol in word:
+                    result.append(standardize(symbol, keywords_size + symbols.index(symbol)))
+                    word = word.replace(symbol, "", 1)
+
+            if re.findall(re.compile(r'[A-Za-z]',re.S),word):
+                if word[0].isdigit():
+                    result.append(standardize(word, illegal_word))
+                else:
+                    result.append(standardize(word, is_variable))
+            else:
+                if word != '':
+                    result.append(standardize(word, is_constant))
+
+    return result
+
+def standardize(letters, state):
+    if state &lt; keywords_size:
+        return "keyword:" + '(' + str(state) + ', ' + letters + ')'
+    elif state &lt; symbols_size + keywords_size:
+        return "symbol:" + '(' + str(state) + ', ' + letters + ')'
+    elif state == is_variable:
+        return "variable:" + '(' + str(state) + ', ' + letters + ')'
+    elif state == is_constant:
+        return "constant:" + '(' + str(state) + ', ' + letters + ')'
+    else:
+        return letters + " is an illegal token!" 
+
+def print_result(res):
+    for el in res:
+        print(el)
+
+def main():
+    with open(dir) as file:
+        wd = process_irrelevant_words(file)
+        res = classification_words(wd)
+        print_result(res)
+
+if __name__ == '__main__':
+    main()
+</code></pre>
+<ol start="3">
+<li>测试结果
+测试样例</li>
+</ol>
+<pre><code class="language-python ">1abcd
+import
+for i in abcde
+print(x)
+if:
+elif:
+else
+(a &gt; b) ? a = b : b = a
+</code></pre>
+<p>测试结果</p>
+<pre><code class="">1abcd is an illegal token!
+variable:(56, abcde)
+keyword:(8, print)
+symbol:(43, ()
+symbol:(44, ))
+variable:(56, x)
+keyword:(26, if)
+symbol:(51, :)
+keyword:(25, elif)
+symbol:(51, :)
+keyword:(27, else)
+symbol:(43, ()
+variable:(56, a)
+symbol:(40, &gt;)
+symbol:(44, ))
+variable:(56, b)
+symbol:(50, ?)
+variable:(56, a)
+symbol:(42, =)
+variable:(56, b)
+symbol:(51, :)
+variable:(56, b)
+symbol:(42, =)
+variable:(56, a)
+</code></pre>
+        </div>
+        
+        <footer class="post-footer" style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--color-border); color: var(--color-text-secondary); font-size: 0.875rem;">
+            <p>本文作者：博主</p>
+            <p>原文链接：<a href="../../posts/2022/pythonyu-yan-xiang-guan-zheng-ze-ding-yi-ji-qi-shi-xian.html">../../posts/2022/pythonyu-yan-xiang-guan-zheng-ze-ding-yi-ji-qi-shi-xian.html</a></p>
+        </footer>
+    </article>
+    
+    <nav class="post-nav">
+    
+    <a href="../../posts/2022/edisoncghde-cppxiao-chao.html" class="post-nav-item prev">
+        <span class="post-nav-label">← 上一篇</span>
+        <span class="post-nav-title">edisoncgh的cpp小抄</span>
+    </a>
+    
+
+    
+    <a href="../../posts/2022/leetcode2028-zhao-chu-que-shi-de-guan-ce-shu-ju.html" class="post-nav-item next">
+        <span class="post-nav-label">下一篇 →</span>
+        <span class="post-nav-title">LeetCode2028-找出缺失的观测数据</span>
+    </a>
+    
+</nav>
+
+</main>
+
+    
+    <!-- site_templates/components/footer.html -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-links">
+      
+      
+    </div>
+    <p>© 我的博客. Powered by Django & GitHub Pages.</p>
+  </div>
+</footer>
+    
+    <script src="../../static/js/main.js"></script>
+    
+<script src="../../static/vendor/katex/katex.min.js"></script>
+<script src="../../static/vendor/mermaid/mermaid.min.js"></script>
+<script>
+    // 初始化 Mermaid
+    if (typeof mermaid !== 'undefined') {
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    }
+    
+    // 渲染 KaTeX 公式
+    document.querySelectorAll('.katex-display').forEach(function(el) {
+        if (typeof katex !== 'undefined') {
+            katex.render(el.textContent, el, { displayMode: true, throwOnError: false });
+        }
+    });
+</script>
+
+</body>
+</html>
