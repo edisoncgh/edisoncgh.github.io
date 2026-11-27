@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>edisoncgh's Blog</title>
   <id>https://www.edisoncgh.com/</id>
-  <updated>2026-11-27T14:37:16.352714+00:00</updated>
+  <updated>2026-11-27T15:21:07.937787+00:00</updated>
   <link rel="self" href="https://www.edisoncgh.com/feed.xml"/>
   <link rel="alternate" href="https://www.edisoncgh.com/"/>
   <author>
@@ -13,9 +13,9 @@
     <id>https://www.edisoncgh.com/posts/2022/leetcode307-qu-yu-he-jian-suo.html</id>
     <link href="https://www.edisoncgh.com/posts/2022/leetcode307-qu-yu-he-jian-suo.html"/>
     <published>2022-04-04T12:32:38+00:00</published>
-    <updated>2026-11-27T14:33:08.135648+00:00</updated>
+    <updated>2026-11-27T15:20:02.795294+00:00</updated>
     <category term="做题"/>
-    <content type="html">&lt;p&gt;&lt;a href=&quot;&amp;quot;https://leetcode-cn.com/problems/range-sum-query-mutable/&amp;quot;&quot;&gt;传送门&lt;/a&gt;
+    <content type="html">&lt;p&gt;&lt;a href=&quot;https://leetcode-cn.com/problems/range-sum-query-mutable/&quot;&gt;传送门&lt;/a&gt;
 树状数组板子题。借这道题整理一下树状数组的模板&lt;/p&gt;
 &lt;div class=&quot;highlight&quot;&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class=&quot;k&quot;&gt;class&lt;/span&gt;&lt;span class=&quot;w&quot;&gt; &lt;/span&gt;&lt;span class=&quot;nc&quot;&gt;NumArray&lt;/span&gt;&lt;span class=&quot;w&quot;&gt; &lt;/span&gt;&lt;span class=&quot;p&quot;&gt;{&lt;/span&gt;
 &lt;span class=&quot;k&quot;&gt;private&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;:&lt;/span&gt;
