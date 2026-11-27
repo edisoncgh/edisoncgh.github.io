@@ -138,9 +138,9 @@
 <h4>对象的创建与使用</h4>
 <p>对象是类的<em>实例</em>，类只是一个样板。如上文所说，声明一个类的时候只是告诉了编译器这个类的构造，并没有分配存储空间。使用这个样板可以在内存中开辟一个同样构造的实例：对象。</p>
 <p>创建类的对象通常有两种方法：直接定义与动态创建。<br>"CGoods Car"就直接定义并创建了CGoods类的一个对象Car，同时为它分配了属于自己的存储<em>块</em>，用以存放它的数据成员与函数成员。直接定义在编译时运行前完成建立。<br>第二种方法在程序运行时创建对象，此处暂不提。</p>
-<p><strong>[图片缺失]</strong> 原图：<a href="https://www.edisoncgh.com/wp-content/uploads/2020/03/2020033002532555.png">https://www.edisoncgh.com/wp-content/uploads/2020/03/2020033002532555.png</a></p><figcaption>系统为每一个对象独立地分配了全套内存</figcaption></figure>
+<p class="img-missing">[图片缺失：系统为每一个对象独立地分配了全套内存] <a href="https://www.edisoncgh.com/wp-content/uploads/2020/03/2020033002532555.png" rel="nofollow">原图片链接（已失效）</a></p>
 <p>如果在类体外定义函数，那么情况如下</p>
-<p><strong>[图片缺失]</strong> 原图：<a href="https://www.edisoncgh.com/wp-content/uploads/2020/03/2020033002530160.png">https://www.edisoncgh.com/wp-content/uploads/2020/03/2020033002530160.png</a></p><figcaption>代码区公用，数据区每个对象单独分配</figcaption></figure>
+<p class="img-missing">[图片缺失：代码区公用，数据区每个对象单独分配] <a href="https://www.edisoncgh.com/wp-content/uploads/2020/03/2020033002530160.png" rel="nofollow">原图片链接（已失效）</a></p>
 <p>对象的操作符是<em>点操作符</em>，即在对象名称后面加点号再加上数据成员或函数成员名就行了。但是，如果在类体外的话，被访问的成员必须是公有成员，<em>只有公有成员才能在类体外访问</em>。</p>
 <pre class="wp-block-code"><code>//类定义见上文
 int main()

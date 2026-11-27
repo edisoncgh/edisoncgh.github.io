@@ -209,7 +209,7 @@
                 <a href="../categories/zuo-ti.html" class="category">做题</a>
                 
             </div>
-            <p class="post-card-excerpt">传送门 题目大意  有n个球队，每个球队都和其它所有球队比一场，即一共有 [图片缺失] 原图：https://www.nowcoder.com/equation?tex=%5Cfrac%7Bn(n-1)%7D%7B2%7D&amp;amp;preview=true 场比赛，每天只有一场比赛。每个球队会在第一场比赛开始时到，最后一场比赛后走。请安排一个日程表，使所有球队停留的天数之和最小。输出这个日程表。 思路 样例害人啊，出题人编了一个长得很像全排列的样例... 其实仔细一想会发现全排列不仅不是通解，而且大多数情况下都不是答案。当队伍多起来时，全排列会优先满足第一个队伍，这时候其他队伍只能一个一个挨着上场，浪费了大量的等待时间。 所以最优的方案可能会是一种“折中”的方案，即不去强调每一个队的最优。 ```cpp #include  using namespace std; const int INF = 0X7F7F7F7F; int t, n; int main() { cin &gt;&gt; t; while(t--) { cin &gt;&gt; n; for(int i = 2; i &lt;= n/2; i++) …</p>
+            <p class="post-card-excerpt">传送门 题目大意  有n个球队，每个球队都和其它所有球队比一场，即一共有 [图片缺失] 原图片链接（已失效） 场比赛，每天只有一场比赛。每个球队会在第一场比赛开始时到，最后一场比赛后走。请安排一个日程表，使所有球队停留的天数之和最小。输出这个日程表。 思路 样例害人啊，出题人编了一个长得很像全排列的样例... 其实仔细一想会发现全排列不仅不是通解，而且大多数情况下都不是答案。当队伍多起来时，全排列会优先满足第一个队伍，这时候其他队伍只能一个一个挨着上场，浪费了大量的等待时间。 所以最优的方案可能会是一种“折中”的方案，即不去强调每一个队的最优。 ```cpp #include  using namespace std; const int INF = 0X7F7F7F7F; int t, n; int main() { cin &gt;&gt; t; while(t--) { cin &gt;&gt; n; for(int i = 2; i &lt;= …</p>
             <div class="post-card-footer">
                 <div class="tags">
                     
@@ -335,7 +335,7 @@
                 <a href="../categories/zuo-ti.html" class="category">做题</a>
                 
             </div>
-            <p class="post-card-excerpt">传送门 题目大意 有一个n 维向量空间，从这里面拿出n个01向量，设fn为选出的这n个01向量相互线性独立的概率，求 f1^ f2^...^ fn 的值。 思路  有n个向量，它们都线性无关，所以它们的空间秩也是n。每次随机的向量都会加入之前的向量空间，那么每一个向量都一定不属于之前的空间，则一共有2n个向量。 观察规律不难得到对于每个i，都有2i个向量线性相关，那么反之则有2n-2i个向量线性无关。那么有： [图片缺失] 原图：https://www.edisoncgh.com/wp-content/uploads/2020/07/image-1.png 递推计算出每个f就行了。 ```cpp #include  using namespace std; typedef long long ll; const int N = 2e7 + 10; const ll MOD = 1e9 + 7; const ll INF = 500000004; …</p>
+            <p class="post-card-excerpt">传送门 题目大意 有一个n 维向量空间，从这里面拿出n个01向量，设fn为选出的这n个01向量相互线性独立的概率，求 f1^ f2^...^ fn 的值。 思路  有n个向量，它们都线性无关，所以它们的空间秩也是n。每次随机的向量都会加入之前的向量空间，那么每一个向量都一定不属于之前的空间，则一共有2n个向量。 观察规律不难得到对于每个i，都有2i个向量线性相关，那么反之则有2n-2i个向量线性无关。那么有： [图片缺失] 原图片链接（已失效） 递推计算出每个f就行了。 ```cpp #include  using namespace std; typedef long long ll; const int N = 2e7 + 10; const ll MOD = 1e9 + 7; const ll INF …</p>
             <div class="post-card-footer">
                 <div class="tags">
                     
@@ -399,7 +399,7 @@
                 <a href="../categories/zuo-ti.html" class="category">做题</a>
                 
             </div>
-            <p class="post-card-excerpt">传送门 题目大意 有t(t&amp;lt;1e5)次查询，每次查询给出两个数a,b(a,b&amp;lt;2e6)。输出一组满足下列要求的四个正整数cdef作为答案。若不存在满足条件的cdef，则输出&quot;-1 -1 -1 -1&quot; [图片缺失] 原图：https://uploadfiles.nowcoder.com/images/20200719/272741694_1595159660992_6C354C0B6A13C2EFCC877EBE585BFDD3 ```cpp #include  using namespace std; typedef long long ll; int a, b, g, t; ll c, d, e, f; int gcd( int a, int b ) { if ( b == 0 ) return(a); return(gcd( …</p>
+            <p class="post-card-excerpt">传送门 题目大意 有t(t&amp;lt;1e5)次查询，每次查询给出两个数a,b(a,b&amp;lt;2e6)。输出一组满足下列要求的四个正整数cdef作为答案。若不存在满足条件的cdef，则输出&quot;-1 -1 -1 -1&quot; [图片缺失] 原图片链接（已失效） ```cpp #include  using namespace std; typedef long long ll; int a, b, g, t; ll c, d, e, f; int gcd( int a, int b ) { if ( b == 0 ) …</p>
             <div class="post-card-footer">
                 <div class="tags">
                     
@@ -431,7 +431,7 @@
                 <a href="../categories/zuo-ti.html" class="category">做题</a>
                 
             </div>
-            <p class="post-card-excerpt">传送门 题目大意 按顺时针或逆时针顺序给出n个端点的平面坐标，它们组成一个形如下图的二维几何图形， [图片缺失] 原图：https://uploadfiles.nowcoder.com/images/20200709/329336_1594306194154_C59ABE339F9E82759BF07A316C74BFF6 判断这个图形是右手形还是左手形。图形可以被旋转但不能被缩放。 思路 题设中提到图形的大小不会被改变，也就是说即使所给出的点不同，但他们之间的相对大小是绝对地，可以从这个关系入手。 可以看见，图示中最长边就是底边，它的长度是9，而大拇指是一条紧挨着它且长度为6的边，小拇指则为8。 那么可以去找相邻的3个点，如果找到长度为9的边，就去验证是否存在长度为6或8的相邻边。因为方向不确定，所以使用向量积来判断，向量积大于0时验证大拇指，反之验证小拇指。 具体地，因为题中数据均为浮点数，所以计算距离时存在小数点的精度问题。而例图中的长度均是整数。这里采用忽略小数位的方法来近似判等，即用计算所得的距离值-目标距离值，如果所得差小于一个极小数e，那么则判二者相等。 ```cpp #include  using namespace std; const double E = 1e-5; const int LIM = 20; struct node { double x, y; } a[30]; int t; bool isLeft; double dis( node x, node …</p>
+            <p class="post-card-excerpt">传送门 题目大意 按顺时针或逆时针顺序给出n个端点的平面坐标，它们组成一个形如下图的二维几何图形， [图片缺失] 原图片链接（已失效） 判断这个图形是右手形还是左手形。图形可以被旋转但不能被缩放。 思路 题设中提到图形的大小不会被改变，也就是说即使所给出的点不同，但他们之间的相对大小是绝对地，可以从这个关系入手。 可以看见，图示中最长边就是底边，它的长度是9，而大拇指是一条紧挨着它且长度为6的边，小拇指则为8。 那么可以去找相邻的3个点，如果找到长度为9的边，就去验证是否存在长度为6或8的相邻边。因为方向不确定，所以使用向量积来判断，向量积大于0时验证大拇指，反之验证小拇指。 具体地，因为题中数据均为浮点数，所以计算距离时存在小数点的精度问题。而例图中的长度均是整数。这里采用忽略小数位的方法来近似判等，即用计算所得的距离值-目标距离值，如果所得差小于一个极小数e，那么则判二者相等。 ```cpp #include  using namespace std; const double E = 1e-5; const int LIM = 20; struct node { double x, y; } a[30]; int t; bool isLeft; double dis( node …</p>
             <div class="post-card-footer">
                 <div class="tags">
                     
@@ -495,7 +495,7 @@
                 <a href="../categories/zuo-ti.html" class="category">做题</a>
                 
             </div>
-            <p class="post-card-excerpt">传送门 题目大意 现有函数 [图片缺失] 原图：https://www.nowcoder.com/equation?tex=%5Cbegin%7Balign%7D%0Af_c(x)%26%3D%5Cmax_%7Bi%3D1%20%5Cdots%20x-1%7D%20c%20%5Ccdot%20f_c(%5Cgcd(i%2C%20x))%20%26%20x%20%3E%201%5C%5C%0Af_c(x)%26%3D1%20%26%20x%3D1%0A%5Cend%7Balign%7D  给定一些正整数对(ni, ci)，输出fci(ni)在模1e9+7意义下的函数值。  思路 观察公式不难看出fc(x)=ck，k与函数递归次数相关。要求到最大值，贪心的想法是尽可能多地递归，这样就能累乘到更多的c。最好的情况是每次递归都只消去一个 质因子，这样k=质因子的个数。 实现上，从x开始递归 ，找每个数除了自己外最大的因数，直到当前数是质数或1。记录这个过程中递归层数，这个层数就是k。可以先预存好值来提升效率。  ```cpp #include  using namespace std; typedef long long ll; const int LIM = 1e6 + 10; const ll MOD = 1e9 + 7; //arr[i]中存i的质因子个数 int arr[LIM], t, n, …</p>
+            <p class="post-card-excerpt">传送门 题目大意 现有函数 [图片缺失] 原图片链接（已失效）  给定一些正整数对(ni, ci)，输出fci(ni)在模1e9+7意义下的函数值。  思路 观察公式不难看出fc(x)=ck，k与函数递归次数相关。要求到最大值，贪心的想法是尽可能多地递归，这样就能累乘到更多的c。最好的情况是每次递归都只消去一个 质因子，这样k=质因子的个数。 实现上，从x开始递归 ，找每个数除了自己外最大的因数，直到当前数是质数或1。记录这个过程中递归层数，这个层数就是k。可以先预存好值来提升效率。  ```cpp #include  using namespace std; typedef long long ll; const int LIM = 1e6 + 10; const ll MOD = 1e9 + 7; //arr[i]中存i的质因子个数 int arr[LIM], …</p>
             <div class="post-card-footer">
                 <div class="tags">
                     
@@ -623,7 +623,7 @@
                 <a href="../categories/zuo-ti.html" class="category">做题</a>
                 
             </div>
-            <p class="post-card-excerpt">传送门 题目大意： 给出n个点，圆心和半径任意取的情况下，要求这n个点尽可能多的点出现在圆上。该圆一定经过坐标原点(0,0)。求满足要求的圆上至多有多少个点。  思路很清晰，三点确定一个圆，题目中又给死了一个点，那么O(n²)枚举剩下的两个点，把找到的圆心放在集合里，然后再去找出现次数最多的圆心枚举圆上点就可以了。 三点共圆圆心的寻找公式如下： [图片缺失] 原图：https://www.edisoncgh.com/wp-content/uploads/2020/07/IMG_392620200716-011621-1024x981.jpg 那么不难得到它的代码表达： ```cpp point findCenter(const point &amp;p;, const point &amp;q;, const point &amp;r;) { double a = 2 * (p.x - q.x); double b = 2 * (p.y - q.y); double c = p.x * p.x + …</p>
+            <p class="post-card-excerpt">传送门 题目大意： 给出n个点，圆心和半径任意取的情况下，要求这n个点尽可能多的点出现在圆上。该圆一定经过坐标原点(0,0)。求满足要求的圆上至多有多少个点。  思路很清晰，三点确定一个圆，题目中又给死了一个点，那么O(n²)枚举剩下的两个点，把找到的圆心放在集合里，然后再去找出现次数最多的圆心枚举圆上点就可以了。 三点共圆圆心的寻找公式如下： [图片缺失] 原图片链接（已失效） 那么不难得到它的代码表达： ```cpp point findCenter(const point &amp;p;, const point &amp;q;, const point &amp;r;) { double a = 2 * (p.x - q.x); double b = 2 * (p.y - q.y); double c = p.x * …</p>
             <div class="post-card-footer">
                 <div class="tags">
                     
@@ -653,7 +653,7 @@
                 <a href="../categories/zuo-ti.html" class="category">做题</a>
                 
             </div>
-            <p class="post-card-excerpt">传送门 题目大意： [图片缺失] 原图：https://www.edisoncgh.com/wp-content/uploads/2020/07/equation-1024x94.png 答案一定是一个有理数，以n=p·q-1的形式并模上998244353给出。 q-1 表示q的逆元，可以用扩欧或费马小定理来算。  如果p是一个质数，而整数a不是p的倍数，则有a(p-1)≡1(mod p) 费马小定理 有两个数a,b，对它们进行辗转相除法，可得它们的最大公约数——这是显然地。然后，收集辗转相除法中产生的式子，倒回去，可以得到ax+by=gcd(a,b)的整数解，它可以用来计算模反元素(也叫模逆元)。扩展欧几里得算法 [图片缺失] 原图：https://www.edisoncgh.com/wp-content/uploads/2020/07/IMG_390520200714-224509-1024x931.jpg ```cpp #include using namespace std; typedef long long ll; int const LIM = 2e6 + 5; int const MOD = 998244353; ll n; ll fac[LIM]; ll qmod(ll …</p>
+            <p class="post-card-excerpt">传送门 题目大意： [图片缺失] 原图片链接（已失效） 答案一定是一个有理数，以n=p·q-1的形式并模上998244353给出。 q-1 表示q的逆元，可以用扩欧或费马小定理来算。  如果p是一个质数，而整数a不是p的倍数，则有a(p-1)≡1(mod p) 费马小定理 有两个数a,b，对它们进行辗转相除法，可得它们的最大公约数——这是显然地。然后，收集辗转相除法中产生的式子，倒回去，可以得到ax+by=gcd(a,b)的整数解，它可以用来计算模反元素(也叫模逆元)。扩展欧几里得算法 [图片缺失] 原图片链接（已失效） ```cpp #include using namespace std; typedef long long ll; int const LIM = 2e6 + 5; int const MOD = 998244353; ll n; …</p>
             <div class="post-card-footer">
                 <div class="tags">
                     
@@ -957,7 +957,7 @@
                 <a href="../categories/zuo-ti.html" class="category">做题</a>
                 
             </div>
-            <p class="post-card-excerpt">日常爆零，平生夙愿是不要再爆了。比赛传送门→ A大吉大利 题目给定n(&amp;lt;1e5)个整数a1,a2,...,an，计算 [图片缺失] 原图：https://www.edisoncgh.com/wp-content/uploads/2020/03/2020032714292561.png“&amp;amp;”为位与运算符 输入第一行一个整数n.第二行n个整数ai​. 输出一个整数表示上述求和式的答案. 样例 样例输入 5 1 2 3 4 5 样例输出 33 赛时写了一个很老实的循环，果不其然T了。这时候基础不牢就地动山摇啊，硬是没想出来巧解，还是赛后去研究的，哎。 考虑到位与运算的特性，将样例化为二进制来分析： 0 0 10 1 00 1 11 0 01 0 1 根据题意计算，以右起第一列为例，第一个1与所有的1位与得到3，第二个1与所有的1位与也得到3....就这样得到了3个3也就是9。显然，对于数据中所有整数的第i位，运算结果就是1的个数的平方。 即，设有t[i]个数在二进制下的第i位为1，那么答案就会累加t2[i]个二进制下的1。所以就转化为了求： [图片缺失] 原图：https://www.edisoncgh.com/wp-content/uploads/2020/03/2020032715275392.png 因为答案以十进制输出，所以最后还要按位权乘2的i次幂转回10进制。 #include &amp;lt;cmath&gt; #include &amp;lt;cstdio&gt; #include …</p>
+            <p class="post-card-excerpt">日常爆零，平生夙愿是不要再爆了。比赛传送门→ A大吉大利 题目给定n(&amp;lt;1e5)个整数a1,a2,...,an，计算 [图片缺失：“&amp;amp;”为位与运算符] 原图片链接（已失效） 输入第一行一个整数n.第二行n个整数ai​. 输出一个整数表示上述求和式的答案. 样例 样例输入 5 1 2 3 4 5 样例输出 33 赛时写了一个很老实的循环，果不其然T了。这时候基础不牢就地动山摇啊，硬是没想出来巧解，还是赛后去研究的，哎。 考虑到位与运算的特性，将样例化为二进制来分析： 0 0 10 1 00 1 11 0 01 0 1 根据题意计算，以右起第一列为例，第一个1与所有的1位与得到3，第二个1与所有的1位与也得到3....就这样得到了3个3也就是9。显然，对于数据中所有整数的第i位，运算结果就是1的个数的平方。 即，设有t[i]个数在二进制下的第i位为1，那么答案就会累加t2[i]个二进制下的1。所以就转化为了求： [图片缺失] 原图片链接（已失效） 因为答案以十进制输出，所以最后还要按位权乘2的i次幂转回10进制。 #include …</p>
             <div class="post-card-footer">
                 <div class="tags">
                     

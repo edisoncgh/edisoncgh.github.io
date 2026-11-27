@@ -97,7 +97,7 @@
 <h2>思路</h2>
 <p>记录这道题主要是为了记录二位前缀和的做题思路，毕竟CSP都遇见现题了，当时还只过了8个点...</p>
 <p>其实前缀和也是一种形式的dp，这里借用<a rel="noreferrer noopener" aria-label="LeetCode303区域和检索官方题解（在新窗口打开）" href="https://leetcode-cn.com/problems/range-sum-query-2d-immutable/solution/er-wei-qu-yu-he-jian-suo-ju-zhen-bu-ke-b-2z5n/" target="_blank">LeetCode-304官方题解</a>的图片，它画得很清晰了</p>
-<p><strong>[图片缺失]</strong> 原图：<a href="https://www.edisoncgh.com/wp-content/uploads/2021/04/1614650837-SAIiWg-1-1024x576.png">https://www.edisoncgh.com/wp-content/uploads/2021/04/1614650837-SAIiWg-1-1024x576.png</a></p>
+<p class="img-missing">[图片缺失] <a href="https://www.edisoncgh.com/wp-content/uploads/2021/04/1614650837-SAIiWg-1-1024x576.png" rel="nofollow">原图片链接（已失效）</a></p>
 <p>我们设dp[i][j]表示从矩阵左上角(0,0)到当前位置(i,j)的所有值之和，则不难得出图中的转移方程。减去dp[i-1][j-1]的原因是它在计算dp[i][j-1]+dp[i-1][j]中被计算了两次，要减掉多余的那一次。</p>
 <p>这种思路在<a href="../../posts/2021/leetcodezhou-sai-225.html">LeetCode周赛#225</a>的T3中也有体现。</p>
 <p>当我们对所有的(i,j)都算出前缀和后，用四重循环去依次枚举每一对左上角与右下角就行了。虽然纸面复杂度有O(n²* m²)，但每一个右下角一定在左下角后面，所以对右下角的枚举并没有严格的平方级复杂度，所以还是能把题混过去的。</p>

@@ -99,7 +99,7 @@
 <h2>思路 </h2>
 <p>有n个向量，它们都线性无关，所以它们的空间秩也是n。每次随机的向量都会加入之前的向量空间，那么每一个向量都一定不属于之前的空间，则一共有2<sup>n</sup>个向量。</p>
 <p>观察规律不难得到对于每个i，都有2<sup>i</sup>个向量线性相关，那么反之则有2<sup>n</sup>-2<sup>i</sup>个向量线性无关。那么有：</p>
-<p><strong>[图片缺失]</strong> 原图：<a href="https://www.edisoncgh.com/wp-content/uploads/2020/07/image-1.png">https://www.edisoncgh.com/wp-content/uploads/2020/07/image-1.png</a></p>
+<p class="img-missing">[图片缺失] <a href="https://www.edisoncgh.com/wp-content/uploads/2020/07/image-1.png" rel="nofollow">原图片链接（已失效）</a></p>
 <p>递推计算出每个f就行了。</p>
 <div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;bits/stdc++.h&gt;</span>
 
@@ -132,8 +132,8 @@
 <span class="w">	</span><span class="n">cin</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">t</span><span class="p">;</span>
 <span class="w">	</span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">t</span><span class="o">--</span><span class="w"> </span><span class="p">)</span>
 <span class="w">	</span><span class="p">{</span>
-<span class="w">		</span><span class="n">scanf</span><span class="p">(</span><span class="s">&quot;%lld&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">n</span><span class="p">);</span>
-<span class="w">		</span><span class="n">printf</span><span class="p">(</span><span class="s">&quot;%lld</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">[</span><span class="n">n</span><span class="p">]);</span>
+<span class="w">		</span><span class="n">scanf</span><span class="p">(</span><span class="s">"%lld"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">n</span><span class="p">);</span>
+<span class="w">		</span><span class="n">printf</span><span class="p">(</span><span class="s">"%lld</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">[</span><span class="n">n</span><span class="p">]);</span>
 <span class="w">	</span><span class="p">}</span>
 <span class="w">	</span>
 <span class="w">	</span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>

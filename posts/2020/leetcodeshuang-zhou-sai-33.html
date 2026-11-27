@@ -108,7 +108,7 @@
 <span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">1000</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">str</span><span class="p">;</span>
 <span class="w">        </span>
 <span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">str</span><span class="p">.</span><span class="n">size</span><span class="p">();</span>
-<span class="w">        </span><span class="n">string</span><span class="w"> </span><span class="n">ans</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">;</span>
+<span class="w">        </span><span class="n">string</span><span class="w"> </span><span class="n">ans</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">;</span>
 <span class="w">        </span>
 <span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">cnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="w">        </span><span class="k">for</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="mi">-1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">--</span><span class="p">)</span>
@@ -116,14 +116,14 @@
 <span class="w">            </span><span class="n">ans</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">str</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
 <span class="w">            </span><span class="k">if</span><span class="p">(</span><span class="n">cnt</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span>
 <span class="w">            </span><span class="p">{</span>
-<span class="w">                </span><span class="n">ans</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="s">&quot;.&quot;</span><span class="p">;</span>
+<span class="w">                </span><span class="n">ans</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="s">"."</span><span class="p">;</span>
 <span class="w">                </span><span class="n">cnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="w">                </span><span class="k">continue</span><span class="p">;</span>
 <span class="w">            </span><span class="p">}</span><span class="w"> </span>
 <span class="w">            </span><span class="n">cnt</span><span class="o">++</span><span class="p">;</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">        </span>
-<span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">ans</span><span class="p">[</span><span class="n">ans</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="mi">-1</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">&#39;.&#39;</span><span class="p">)</span><span class="w"> </span><span class="n">ans</span><span class="p">.</span><span class="n">erase</span><span class="p">(</span><span class="n">ans</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="mi">-1</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">ans</span><span class="p">[</span><span class="n">ans</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="mi">-1</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'.'</span><span class="p">)</span><span class="w"> </span><span class="n">ans</span><span class="p">.</span><span class="n">erase</span><span class="p">(</span><span class="n">ans</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="mi">-1</span><span class="p">);</span>
 <span class="w">        </span>
 <span class="w">        </span><span class="n">reverse</span><span class="p">(</span><span class="n">ans</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span><span class="w"> </span><span class="n">ans</span><span class="p">.</span><span class="n">end</span><span class="p">());</span>
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ans</span><span class="p">;</span>
@@ -162,8 +162,8 @@
 <p>给定一个目标序列，求使用以上方法将一个全零序列调整至目标序列所需要的最少调用次数。</p>
 <p>首先贪心地思考，要让调用次数最少，那肯定尝试尽可能多地去使用操作2，那么我们就要找到操作2的执行次数是由什么来决定的。</p>
 <p>遇事不决分析样例，写两组看看：</p>
-<p><strong>[图片缺失]</strong> 原图：<a href="https://pic.leetcode-cn.com/1598149203-kcmwap-image.png">https://pic.leetcode-cn.com/1598149203-kcmwap-image.png</a></p>
-<p><strong>[图片缺失]</strong> 原图：<a href="https://pic.leetcode-cn.com/1598149241-gcCBeJ-image.png">https://pic.leetcode-cn.com/1598149241-gcCBeJ-image.png</a></p><figcaption>图源：<a href="https://leetcode-cn.com/problems/minimum-numbers-of-function-calls-to-make-target-array/solution/cshuang-bai-shu-xue-wen-ti-bu-yao-tai-jiu-jie-by-d/" target="_blank" rel="noreferrer noopener" aria-label="Durant（在新窗口打开）">Durant</a></figcaption></figure>
+<p class="img-missing">[图片缺失] <a href="https://pic.leetcode-cn.com/1598149203-kcmwap-image.png" rel="nofollow">原图片链接（已失效）</a></p>
+<p class="img-missing">[图片缺失] <a href="https://pic.leetcode-cn.com/1598149241-gcCBeJ-image.png" rel="nofollow">原图片链接（已失效）</a></p><figcaption>图源：<a href="https://leetcode-cn.com/problems/minimum-numbers-of-function-calls-to-make-target-array/solution/cshuang-bai-shu-xue-wen-ti-bu-yao-tai-jiu-jie-by-d/" target="_blank" rel="noreferrer noopener" aria-label="Durant（在新窗口打开）">Durant</a></figcaption></figure>
 <p>可以看到，整个过程中操作2的执行次数与序列最大值有关(或者说就是序列最大值执行操作2的次数)，所以我们可以把思路放在这上面。</p>
 <p>遍历nums数组，对每个数进行枚举。如果它是偶数，就循环除2直到无法再除，统计除2次数用以维护最大除2操作数；如果它是奇数，就-1，模拟操作1的过程，将这个次数累加到总操作数中，因为每个数+1的操作是独立的，应该直接累积到最后答案里。</p>
 <p>最后的答案就是累计的+1操作数与维护得到的最大除2操作数之和。</p>
