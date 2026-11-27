@@ -289,56 +289,49 @@ Maven依赖：</p>
 </code></pre>
 <h4>数据库</h4>
 <p>完成了maven的配置之后，就可以开始考虑做数据库了。在做配置之前，首先建库建表。</p>
-<pre><code class="language-sql ">create database javafinal;
-
-create table books (
-    bookName varchar(100) not null comment '书名',
-    ISBN char(13) not null  comment 'ISBN',
-    classNo tinyint not null  comment '分类号',
-    bookAmount int(10) not null comment '在管本数',
-    author varchar(50) not null comment '作者',
-    primary key (ISBN)
-) ENGINE=INNODB DEFAULT CHARSET=utf8
-
-insert into books (bookName, ISBN, classNo, bookAmount, author) values
-('数字电子技术', '7-111-01342-5', 1, 5, '刘全盛'),
-('CAD/CAM原理与应用', '7-111-06372-4', 1, 7, '蔡颖'),
-('微观经济学', '7-301-04868-8', 2, 10, '朱善利');
-
-create table managers (
-    managerName varchar(100) not null comment '管理员姓名',
-    managerId int(10) comment '唯一id',
-    managerPwd varchar(20) not null comment '登录密码',
-    primary key(managerId)
-) ENGINE=INNODB DEFAULT CHARSET=utf8
-
-insert into managers (managerName, managerId, managerPwd) values
-('李四', 2019100001,'123456'),
-('张三', 2019100002, '123456');
-
-create table users (
-    loanNo int(10) not null comment '借书人学号',
-    loanName varchar(100) comment '借书人姓名',
-    sex varchar(10) not null comment '借书人性别',
-    classNo int(8) not null comment '借书人班级',
-    major varchar(100) not null comment '借书人专业',
-    primary key (loanNo)
-) ENGINE=INNODB DEFAULT CHARSET=utf8
-
-create table loan (
-    loanNo int(10) not null comment '借书人学号',
-    ISBN char(13) comment 'ISBN',
-    borrowDate datetime not null,
-    primary key (loanNo, ISBN),
-    foreign key (loanNo) references users(loanNo),
-    foreign key (ISBN) references books(ISBN)
-) ENGINE=INNODB DEFAULT CHARSET=utf8
-
-create view myView(loanNo, loanName, classNo, major, ISBN, bookName, bookClassNo, borrowDate)
-as select a.loanNo, a.loanName, a.classNo, a.major, b.ISBN, b.bookName, b.classNo, c.borrowDate
-from users a, books b, loan c
-where a.loanNo = c.loanNo and b.ISBN = c.ISBN;
-</code></pre>
+<div class="highlight"><pre><span></span><span class="k">create</span><span class="w"> </span><span class="k">database</span><span class="w"> </span><span class="n">javafinal</span><span class="p">;</span>
+<p><span class="k">create</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="n">books</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">bookName</span><span class="w"> </span><span class="nb">varchar</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="k">comment</span><span class="w"> </span><span class="s1">'书名'</span><span class="p">,</span>
+<span class="w">    </span><span class="n">ISBN</span><span class="w"> </span><span class="nb">char</span><span class="p">(</span><span class="mi">13</span><span class="p">)</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span><span class="w">  </span><span class="k">comment</span><span class="w"> </span><span class="s1">'ISBN'</span><span class="p">,</span>
+<span class="w">    </span><span class="n">classNo</span><span class="w"> </span><span class="n">tinyint</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span><span class="w">  </span><span class="k">comment</span><span class="w"> </span><span class="s1">'分类号'</span><span class="p">,</span>
+<span class="w">    </span><span class="n">bookAmount</span><span class="w"> </span><span class="nb">int</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="k">comment</span><span class="w"> </span><span class="s1">'在管本数'</span><span class="p">,</span>
+<span class="w">    </span><span class="n">author</span><span class="w"> </span><span class="nb">varchar</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="k">comment</span><span class="w"> </span><span class="s1">'作者'</span><span class="p">,</span>
+<span class="w">    </span><span class="k">primary</span><span class="w"> </span><span class="k">key</span><span class="w"> </span><span class="p">(</span><span class="n">ISBN</span><span class="p">)</span>
+<span class="p">)</span><span class="w"> </span><span class="n">ENGINE</span><span class="o">=</span><span class="n">INNODB</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="n">CHARSET</span><span class="o">=</span><span class="n">utf8</span></p>
+<p><span class="k">insert</span><span class="w"> </span><span class="k">into</span><span class="w"> </span><span class="n">books</span><span class="w"> </span><span class="p">(</span><span class="n">bookName</span><span class="p">,</span><span class="w"> </span><span class="n">ISBN</span><span class="p">,</span><span class="w"> </span><span class="n">classNo</span><span class="p">,</span><span class="w"> </span><span class="n">bookAmount</span><span class="p">,</span><span class="w"> </span><span class="n">author</span><span class="p">)</span><span class="w"> </span><span class="k">values</span>
+<span class="p">(</span><span class="s1">'数字电子技术'</span><span class="p">,</span><span class="w"> </span><span class="s1">'7-111-01342-5'</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="s1">'刘全盛'</span><span class="p">),</span>
+<span class="p">(</span><span class="s1">'CAD/CAM原理与应用'</span><span class="p">,</span><span class="w"> </span><span class="s1">'7-111-06372-4'</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="s1">'蔡颖'</span><span class="p">),</span>
+<span class="p">(</span><span class="s1">'微观经济学'</span><span class="p">,</span><span class="w"> </span><span class="s1">'7-301-04868-8'</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="s1">'朱善利'</span><span class="p">);</span></p>
+<p><span class="k">create</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="n">managers</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">managerName</span><span class="w"> </span><span class="nb">varchar</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="k">comment</span><span class="w"> </span><span class="s1">'管理员姓名'</span><span class="p">,</span>
+<span class="w">    </span><span class="n">managerId</span><span class="w"> </span><span class="nb">int</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="k">comment</span><span class="w"> </span><span class="s1">'唯一id'</span><span class="p">,</span>
+<span class="w">    </span><span class="n">managerPwd</span><span class="w"> </span><span class="nb">varchar</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="k">comment</span><span class="w"> </span><span class="s1">'登录密码'</span><span class="p">,</span>
+<span class="w">    </span><span class="k">primary</span><span class="w"> </span><span class="k">key</span><span class="p">(</span><span class="n">managerId</span><span class="p">)</span>
+<span class="p">)</span><span class="w"> </span><span class="n">ENGINE</span><span class="o">=</span><span class="n">INNODB</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="n">CHARSET</span><span class="o">=</span><span class="n">utf8</span></p>
+<p><span class="k">insert</span><span class="w"> </span><span class="k">into</span><span class="w"> </span><span class="n">managers</span><span class="w"> </span><span class="p">(</span><span class="n">managerName</span><span class="p">,</span><span class="w"> </span><span class="n">managerId</span><span class="p">,</span><span class="w"> </span><span class="n">managerPwd</span><span class="p">)</span><span class="w"> </span><span class="k">values</span>
+<span class="p">(</span><span class="s1">'李四'</span><span class="p">,</span><span class="w"> </span><span class="mi">2019100001</span><span class="p">,</span><span class="s1">'123456'</span><span class="p">),</span>
+<span class="p">(</span><span class="s1">'张三'</span><span class="p">,</span><span class="w"> </span><span class="mi">2019100002</span><span class="p">,</span><span class="w"> </span><span class="s1">'123456'</span><span class="p">);</span></p>
+<p><span class="k">create</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="n">users</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">loanNo</span><span class="w"> </span><span class="nb">int</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="k">comment</span><span class="w"> </span><span class="s1">'借书人学号'</span><span class="p">,</span>
+<span class="w">    </span><span class="n">loanName</span><span class="w"> </span><span class="nb">varchar</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="k">comment</span><span class="w"> </span><span class="s1">'借书人姓名'</span><span class="p">,</span>
+<span class="w">    </span><span class="n">sex</span><span class="w"> </span><span class="nb">varchar</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="k">comment</span><span class="w"> </span><span class="s1">'借书人性别'</span><span class="p">,</span>
+<span class="w">    </span><span class="n">classNo</span><span class="w"> </span><span class="nb">int</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="k">comment</span><span class="w"> </span><span class="s1">'借书人班级'</span><span class="p">,</span>
+<span class="w">    </span><span class="n">major</span><span class="w"> </span><span class="nb">varchar</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="k">comment</span><span class="w"> </span><span class="s1">'借书人专业'</span><span class="p">,</span>
+<span class="w">    </span><span class="k">primary</span><span class="w"> </span><span class="k">key</span><span class="w"> </span><span class="p">(</span><span class="n">loanNo</span><span class="p">)</span>
+<span class="p">)</span><span class="w"> </span><span class="n">ENGINE</span><span class="o">=</span><span class="n">INNODB</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="n">CHARSET</span><span class="o">=</span><span class="n">utf8</span></p>
+<p><span class="k">create</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="n">loan</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">loanNo</span><span class="w"> </span><span class="nb">int</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="k">comment</span><span class="w"> </span><span class="s1">'借书人学号'</span><span class="p">,</span>
+<span class="w">    </span><span class="n">ISBN</span><span class="w"> </span><span class="nb">char</span><span class="p">(</span><span class="mi">13</span><span class="p">)</span><span class="w"> </span><span class="k">comment</span><span class="w"> </span><span class="s1">'ISBN'</span><span class="p">,</span>
+<span class="w">    </span><span class="n">borrowDate</span><span class="w"> </span><span class="n">datetime</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="k">null</span><span class="p">,</span>
+<span class="w">    </span><span class="k">primary</span><span class="w"> </span><span class="k">key</span><span class="w"> </span><span class="p">(</span><span class="n">loanNo</span><span class="p">,</span><span class="w"> </span><span class="n">ISBN</span><span class="p">),</span>
+<span class="w">    </span><span class="k">foreign</span><span class="w"> </span><span class="k">key</span><span class="w"> </span><span class="p">(</span><span class="n">loanNo</span><span class="p">)</span><span class="w"> </span><span class="k">references</span><span class="w"> </span><span class="n">users</span><span class="p">(</span><span class="n">loanNo</span><span class="p">),</span>
+<span class="w">    </span><span class="k">foreign</span><span class="w"> </span><span class="k">key</span><span class="w"> </span><span class="p">(</span><span class="n">ISBN</span><span class="p">)</span><span class="w"> </span><span class="k">references</span><span class="w"> </span><span class="n">books</span><span class="p">(</span><span class="n">ISBN</span><span class="p">)</span>
+<span class="p">)</span><span class="w"> </span><span class="n">ENGINE</span><span class="o">=</span><span class="n">INNODB</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="n">CHARSET</span><span class="o">=</span><span class="n">utf8</span></p>
+<p><span class="k">create</span><span class="w"> </span><span class="k">view</span><span class="w"> </span><span class="n">myView</span><span class="p">(</span><span class="n">loanNo</span><span class="p">,</span><span class="w"> </span><span class="n">loanName</span><span class="p">,</span><span class="w"> </span><span class="n">classNo</span><span class="p">,</span><span class="w"> </span><span class="n">major</span><span class="p">,</span><span class="w"> </span><span class="n">ISBN</span><span class="p">,</span><span class="w"> </span><span class="n">bookName</span><span class="p">,</span><span class="w"> </span><span class="n">bookClassNo</span><span class="p">,</span><span class="w"> </span><span class="n">borrowDate</span><span class="p">)</span>
+<span class="k">as</span><span class="w"> </span><span class="k">select</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">loanNo</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">loanName</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">classNo</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">major</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">ISBN</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">bookName</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">classNo</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">borrowDate</span>
+<span class="k">from</span><span class="w"> </span><span class="n">users</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">books</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">loan</span><span class="w"> </span><span class="k">c</span>
+<span class="k">where</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">loanNo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">loanNo</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">ISBN</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">ISBN</span><span class="p">;</span>
+</pre></div></p>
 <p>库和表建完之后，就要配置mybatis了。我们没有采用传统的jdbc来做dao，这两者的优劣关系可以自行查阅相关知识，这里碍于篇幅不做展开。
 Mybatis-config配置文件：</p>
 <pre data-language=XML><code class="language-markup ">&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
@@ -374,26 +367,23 @@ jdbc.password=&lt;!-- 你的数据库密码 --&gt;
 </code></pre>
 <p>使用Mybatis做dao要配置相关的mapper文件并创建与之配套的mapper类，这里用最早期版本的图书实体对象做一个展示。
 BookMapper.java：</p>
-<pre><code class="language-java ">package com.edisoncgh.dao;
-
-// 别忘了引用图书对象
-import com.edisoncgh.pojo.Book;
-
-import java.util.List;
-
-public interface BookMapper {
-    //增加一本书
-    int addBook(Books book);
-    //删除一本书
-    int deleteBookById(@Param("bookId") int id);
-    //更新一本书
-    int updateBook(Books book);
-    //查询一本书
-    Books findBookById(@Param("bookId")int id);
-    //查询所有的书
-    List&lt;Books&gt; findAllBook();
-}
-</code></pre>
+<div class="highlight"><pre><span></span><span class="kn">package</span><span class="w"> </span><span class="nn">com.edisoncgh.dao</span><span class="p">;</span>
+<p><span class="c1">// 别忘了引用图书对象</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">com.edisoncgh.pojo.Book</span><span class="p">;</span></p>
+<p><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.List</span><span class="p">;</span></p>
+<p><span class="kd">public</span><span class="w"> </span><span class="kd">interface</span> <span class="nc">BookMapper</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">//增加一本书</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="nf">addBook</span><span class="p">(</span><span class="n">Books</span><span class="w"> </span><span class="n">book</span><span class="p">);</span>
+<span class="w">    </span><span class="c1">//删除一本书</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="nf">deleteBookById</span><span class="p">(</span><span class="nd">@Param</span><span class="p">(</span><span class="s">&quot;bookId&quot;</span><span class="p">)</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">id</span><span class="p">);</span>
+<span class="w">    </span><span class="c1">//更新一本书</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="nf">updateBook</span><span class="p">(</span><span class="n">Books</span><span class="w"> </span><span class="n">book</span><span class="p">);</span>
+<span class="w">    </span><span class="c1">//查询一本书</span>
+<span class="w">    </span><span class="n">Books</span><span class="w"> </span><span class="nf">findBookById</span><span class="p">(</span><span class="nd">@Param</span><span class="p">(</span><span class="s">&quot;bookId&quot;</span><span class="p">)</span><span class="kt">int</span><span class="w"> </span><span class="n">id</span><span class="p">);</span>
+<span class="w">    </span><span class="c1">//查询所有的书</span>
+<span class="w">    </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Books</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">findAllBook</span><span class="p">();</span>
+<span class="p">}</span>
+</pre></div></p>
 <p>BookMapper.xml配置文件</p>
 <pre data-language=XML><code class="language-markup ">&lt;?xml version="1.0" encoding="UTF-8" ?&gt;
 &lt;!DOCTYPE mapper
@@ -609,302 +599,258 @@ spring整合service(spring-service.xml)：</p>
 明确了需求，就从最基本的图书实体开始写吧。</p>
 <h4>实体类</h4>
 <p>图书的实体类很简单，有基础属性和get/set方法就行。</p>
-<pre><code class="language-java ">package com.edisoncgh.pojo;
-
-public class Book {
-    private String ISBN;
-
-    private String bookName;
-
-    private Byte classNo;
-
-    private Integer bookAmount;
-
-    private String author;
-
-    public String getISBN() {
-        return ISBN;
-    }
-
-    public void setISBN(String ISBN) {
-        this.ISBN = ISBN == null ? null : ISBN.trim();
-    }
-
-    public String getBookName() {
-        return bookName;
-    }
-
-    public void setBookName(String bookName) {
-        this.bookName = bookName == null ? null : bookName.trim();
-    }
-
-    public Byte getClassNo() {
-        return classNo;
-    }
-
-    public void setClassNo(Byte classNo) {
-        this.classNo = classNo;
-    }
-
-    public Integer getBookAmount() {
-        return bookAmount;
-    }
-
-    public void setBookAmount(Integer bookAmount) {
-        this.bookAmount = bookAmount;
-    }
-
-    public String getAuthor() {
-        return author;
-    }
-
-    public void setAuthor(String author) {
-        this.author = author == null ? null : author.trim();
-    }
-}
-</code></pre>
+<div class="highlight"><pre><span></span><span class="kn">package</span><span class="w"> </span><span class="nn">com.edisoncgh.pojo</span><span class="p">;</span>
+<p><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Book</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">ISBN</span><span class="p">;</span></p>
+<p><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">bookName</span><span class="p">;</span></p>
+<p><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">Byte</span><span class="w"> </span><span class="n">classNo</span><span class="p">;</span></p>
+<p><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">Integer</span><span class="w"> </span><span class="n">bookAmount</span><span class="p">;</span></p>
+<p><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">author</span><span class="p">;</span></p>
+<p><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">getISBN</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ISBN</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span></p>
+<p><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">setISBN</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">ISBN</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">ISBN</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ISBN</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ISBN</span><span class="p">.</span><span class="na">trim</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span></p>
+<p><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">getBookName</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">bookName</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span></p>
+<p><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">setBookName</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">bookName</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">bookName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bookName</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">bookName</span><span class="p">.</span><span class="na">trim</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span></p>
+<p><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">Byte</span><span class="w"> </span><span class="nf">getClassNo</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">classNo</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span></p>
+<p><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">setClassNo</span><span class="p">(</span><span class="n">Byte</span><span class="w"> </span><span class="n">classNo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">classNo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">classNo</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span></p>
+<p><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">Integer</span><span class="w"> </span><span class="nf">getBookAmount</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">bookAmount</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span></p>
+<p><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">setBookAmount</span><span class="p">(</span><span class="n">Integer</span><span class="w"> </span><span class="n">bookAmount</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">bookAmount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bookAmount</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span></p>
+<p><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">getAuthor</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">author</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span></p>
+<p><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">setAuthor</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">author</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">author</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">author</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">author</span><span class="p">.</span><span class="na">trim</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div></p>
 <p>实体类是所有功能实现的基础。</p>
 <h4>Service层</h4>
 <p>首先搞一个BookService接口，他在service包里。Service层的作用是实现数据交互的逻辑。
 我们虽然在DAO层里实现了所有可能需要用到的数据访问手段，但dao层在ssm结构里只用于封装方法，提供接口，但并不进行操作。Service层的任务正是根据实际业务需求，去具体地调用dao层的方法，然后把拿到的切合需求的数据传给下一层。</p>
 <p>BookService接口</p>
-<pre><code class="language-java ">package com.edisoncgh.service;
-
-import com.edisoncgh.pojo.Book;
-import org.apache.ibatis.annotations.Param;
-
-import java.util.List;
-
-public interface BookService {
-    /**
-     * 增加一本书
-     * @param book 书的实体对象
-     * @return 成功与否
-     */
-    boolean addBook(Book book);
-
-    /**
-     * 删除一本书
-     * @param ISBN 书的ISBN
-     * @return 成功与否
-     */
-    boolean deleteBookById(@Param("ISBN") String ISBN);
-
-    /**
-     * 更新目标书籍的信息
-     * @param book 书的实体对象
-     * @return 成功与否
-     */
-    boolean updateBook(Book book);
-
-    /**
-     * 按id查询一本书
-     * @param ISBN 目标ISBN
-     * @return 查询到的书的实体对象
-     */
-    Book findBookById(@Param("ISBN") String ISBN);
-
-    /**
-     * 返回库中所有书
-     * @return 库中所有书的对象列表
-     */
-    List&lt;Book&gt; findAllBook();
-}
-</code></pre>
+<div class="highlight"><pre><span></span><span class="kn">package</span><span class="w"> </span><span class="nn">com.edisoncgh.service</span><span class="p">;</span>
+<p><span class="kn">import</span><span class="w"> </span><span class="nn">com.edisoncgh.pojo.Book</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.apache.ibatis.annotations.Param</span><span class="p">;</span></p>
+<p><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.List</span><span class="p">;</span></p>
+<p><span class="kd">public</span><span class="w"> </span><span class="kd">interface</span> <span class="nc">BookService</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="cm">/**</span>
+<span class="cm">     * 增加一本书</span>
+<span class="cm">     * @param book 书的实体对象</span>
+<span class="cm">     * @return 成功与否</span>
+<span class="cm">     */</span>
+<span class="w">    </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">addBook</span><span class="p">(</span><span class="n">Book</span><span class="w"> </span><span class="n">book</span><span class="p">);</span></p>
+<p><span class="w">    </span><span class="cm">/**</span>
+<span class="cm">     * 删除一本书</span>
+<span class="cm">     * @param ISBN 书的ISBN</span>
+<span class="cm">     * @return 成功与否</span>
+<span class="cm">     */</span>
+<span class="w">    </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">deleteBookById</span><span class="p">(</span><span class="nd">@Param</span><span class="p">(</span><span class="s">&quot;ISBN&quot;</span><span class="p">)</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">ISBN</span><span class="p">);</span></p>
+<p><span class="w">    </span><span class="cm">/**</span>
+<span class="cm">     * 更新目标书籍的信息</span>
+<span class="cm">     * @param book 书的实体对象</span>
+<span class="cm">     * @return 成功与否</span>
+<span class="cm">     */</span>
+<span class="w">    </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">updateBook</span><span class="p">(</span><span class="n">Book</span><span class="w"> </span><span class="n">book</span><span class="p">);</span></p>
+<p><span class="w">    </span><span class="cm">/**</span>
+<span class="cm">     * 按id查询一本书</span>
+<span class="cm">     * @param ISBN 目标ISBN</span>
+<span class="cm">     * @return 查询到的书的实体对象</span>
+<span class="cm">     */</span>
+<span class="w">    </span><span class="n">Book</span><span class="w"> </span><span class="nf">findBookById</span><span class="p">(</span><span class="nd">@Param</span><span class="p">(</span><span class="s">&quot;ISBN&quot;</span><span class="p">)</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">ISBN</span><span class="p">);</span></p>
+<p><span class="w">    </span><span class="cm">/**</span>
+<span class="cm">     * 返回库中所有书</span>
+<span class="cm">     * @return 库中所有书的对象列表</span>
+<span class="cm">     */</span>
+<span class="w">    </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Book</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">findAllBook</span><span class="p">();</span>
+<span class="p">}</span>
+</pre></div></p>
 <p>BookServiceImpl实现类：</p>
-<pre><code class="language-java ">package com.edisoncgh.service.impl;
-
-import com.edisoncgh.dao.BookMapper;
-import com.edisoncgh.pojo.Book;
-import com.edisoncgh.pojo.BookExample;
-import com.edisoncgh.service.BookService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-
-import java.util.List;
-
-/**
- * BookServiceImpl注入到IOC容器中
- * 通过@Service和@Autowired注解实现
- * 可参考：https://blog.csdn.net/yangguosb/article/details/84594129
- */
-@Service
-public class BookServiceImpl implements BookService {
-    // 设置一个set接口来调用dao层的操作
-    private BookMapper bookMapper;
-    // @Autowired注解如果加在变量上会提示"Field injection is not recommended"
-    // 所以我选择加载构造方法上
-    // 可参考：https://blog.csdn.net/zhangjingao/article/details/81094529
-
-    @Autowired
-    public void setBookMapper(BookMapper bookMapper) {
-        this.bookMapper = bookMapper;
-    }
-
-    @Override
-    public boolean addBook(Book book) {
-        return bookMapper.insert(book)&gt;0;
-    }
-
-    @Override
-    public boolean deleteBookById(String ISBN) {
-        return bookMapper.deleteByPrimaryKey(ISBN)&gt;0;
-    }
-
-    @Override
-    public boolean updateBook(Book book) {
-        return bookMapper.updateByPrimaryKey(book)&gt;0;
-    }
-
-    @Override
-    public Book findBookById(String ISBN) {
-        return bookMapper.selectByPrimaryKey(ISBN);
-    }
-
-    @Override
-    public List&lt;Book&gt; findAllBook() {
-        BookExample bookExample = new BookExample();
-        return bookMapper.selectByExample(bookExample);
-    }
-}
-</code></pre>
+<div class="highlight"><pre><span></span><span class="kn">package</span><span class="w"> </span><span class="nn">com.edisoncgh.service.impl</span><span class="p">;</span>
+<p><span class="kn">import</span><span class="w"> </span><span class="nn">com.edisoncgh.dao.BookMapper</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">com.edisoncgh.pojo.Book</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">com.edisoncgh.pojo.BookExample</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">com.edisoncgh.service.BookService</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.beans.factory.annotation.Autowired</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.stereotype.Service</span><span class="p">;</span></p>
+<p><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.List</span><span class="p">;</span></p>
+<p><span class="cm">/**</span>
+<span class="cm"> * BookServiceImpl注入到IOC容器中</span>
+<span class="cm"> * 通过@Service和@Autowired注解实现</span>
+<span class="cm"> * 可参考：https://blog.csdn.net/yangguosb/article/details/84594129</span>
+<span class="cm"> */</span>
+<span class="nd">@Service</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">BookServiceImpl</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">BookService</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 设置一个set接口来调用dao层的操作</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">BookMapper</span><span class="w"> </span><span class="n">bookMapper</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">// @Autowired注解如果加在变量上会提示&quot;Field injection is not recommended&quot;</span>
+<span class="w">    </span><span class="c1">// 所以我选择加载构造方法上</span>
+<span class="w">    </span><span class="c1">// 可参考：https://blog.csdn.net/zhangjingao/article/details/81094529</span></p>
+<p><span class="w">    </span><span class="nd">@Autowired</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">setBookMapper</span><span class="p">(</span><span class="n">BookMapper</span><span class="w"> </span><span class="n">bookMapper</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">bookMapper</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bookMapper</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span></p>
+<p><span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">addBook</span><span class="p">(</span><span class="n">Book</span><span class="w"> </span><span class="n">book</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">bookMapper</span><span class="p">.</span><span class="na">insert</span><span class="p">(</span><span class="n">book</span><span class="p">)</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span></p>
+<p><span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">deleteBookById</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">ISBN</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">bookMapper</span><span class="p">.</span><span class="na">deleteByPrimaryKey</span><span class="p">(</span><span class="n">ISBN</span><span class="p">)</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span></p>
+<p><span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">updateBook</span><span class="p">(</span><span class="n">Book</span><span class="w"> </span><span class="n">book</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">bookMapper</span><span class="p">.</span><span class="na">updateByPrimaryKey</span><span class="p">(</span><span class="n">book</span><span class="p">)</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span></p>
+<p><span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">Book</span><span class="w"> </span><span class="nf">findBookById</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">ISBN</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">bookMapper</span><span class="p">.</span><span class="na">selectByPrimaryKey</span><span class="p">(</span><span class="n">ISBN</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span></p>
+<p><span class="w">    </span><span class="nd">@Override</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Book</span><span class="o">&gt;</span><span class="w"> </span><span class="nf">findAllBook</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">BookExample</span><span class="w"> </span><span class="n">bookExample</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">BookExample</span><span class="p">();</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">bookMapper</span><span class="p">.</span><span class="na">selectByExample</span><span class="p">(</span><span class="n">bookExample</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div></p>
 <h4>controller层</h4>
 <p>controller层在ssm三层结构中只负责接受和处理请求。请求一般从前端页面post，然后我们会在controller层里具体地去处理它们。每一个处理请求的方法会被分配一个url用以定位。
 事实上，即使大多数方法都有与自己同名的jsp页面，这也并不代表着URL指向的是这个页面。就像我们前文提到的一样，url只用于定位方法，也就是说我们可以只用一个前端页面来实现所有功能，并不需要给每一个业务需求都配一个jsp页面(表单页面除外)，这在原理上是可行的。</p>
 <p>BookContrller类：</p>
-<pre><code class="language-java ">package com.edisoncgh.controller;
-
-import com.edisoncgh.pojo.Book;
-import com.edisoncgh.service.BookService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.RequestMapping;
-
-import java.util.List;
-
-@Controller
-@RequestMapping("/book")
-public class BookController {
-    // controller调service层
-    @Autowired
-    @Qualifier("BookServiceImpl")
-    private BookService bookService;
-
-    // 查询全部书籍，返回一个书籍展示页面
-    @RequestMapping("/allBook")
-    public String list(Model model) {
-        List&lt;Book&gt; list = bookService.findAllBook();
-        model.addAttribute("list", list);
-        return "allBook";
-    }
-
-    // 跳转到新增书籍页面
-    @RequestMapping("/toAddBook")
-    public String toAddPaper() {
-        return "addBook";
-    }
-
-    // 新增书籍的请求
-    @RequestMapping("/addBook")
-    public String addPaper(Book book) {
-        bookService.addBook(book);
-        return "redirect:/book/allBook";
-    }
-
-    // 跳转到修改页面
-    @RequestMapping("/toUpdate")
-    public  String toUpdatePage(String ISBN,Model model) {
-        Book book = bookService.findBookById(ISBN);
-        model.addAttribute("QBook", book);
-        return "updateBook";
-    }
-
-    // 修改书籍
-    @RequestMapping("/updateBook")
-    public String updateBook(Book book) {
-        boolean feedback = bookService.updateBook(book);
-        if (feedback) {
-            System.out.println("添加成功:"+book);
-        }
-        return "redirect:/book/allBook";
-    }
-
-    // 删除书籍
-    @RequestMapping("/deleteBook")
-    public String deleteBook(String ISBN) {
-        bookService.deleteBookById(ISBN);
-        return "redirect:/book/allBook";
-    }
-}
-</code></pre>
+<div class="highlight"><pre><span></span><span class="kn">package</span><span class="w"> </span><span class="nn">com.edisoncgh.controller</span><span class="p">;</span>
+<p><span class="kn">import</span><span class="w"> </span><span class="nn">com.edisoncgh.pojo.Book</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">com.edisoncgh.service.BookService</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.beans.factory.annotation.Autowired</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.beans.factory.annotation.Qualifier</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.stereotype.Controller</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.ui.Model</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">org.springframework.web.bind.annotation.RequestMapping</span><span class="p">;</span></p>
+<p><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.List</span><span class="p">;</span></p>
+<p><span class="nd">@Controller</span>
+<span class="nd">@RequestMapping</span><span class="p">(</span><span class="s">&quot;/book&quot;</span><span class="p">)</span>
+<span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">BookController</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// controller调service层</span>
+<span class="w">    </span><span class="nd">@Autowired</span>
+<span class="w">    </span><span class="nd">@Qualifier</span><span class="p">(</span><span class="s">&quot;BookServiceImpl&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">BookService</span><span class="w"> </span><span class="n">bookService</span><span class="p">;</span></p>
+<p><span class="w">    </span><span class="c1">// 查询全部书籍，返回一个书籍展示页面</span>
+<span class="w">    </span><span class="nd">@RequestMapping</span><span class="p">(</span><span class="s">&quot;/allBook&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">list</span><span class="p">(</span><span class="n">Model</span><span class="w"> </span><span class="n">model</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">List</span><span class="o">&lt;</span><span class="n">Book</span><span class="o">&gt;</span><span class="w"> </span><span class="n">list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bookService</span><span class="p">.</span><span class="na">findAllBook</span><span class="p">();</span>
+<span class="w">        </span><span class="n">model</span><span class="p">.</span><span class="na">addAttribute</span><span class="p">(</span><span class="s">&quot;list&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">list</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;allBook&quot;</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span></p>
+<p><span class="w">    </span><span class="c1">// 跳转到新增书籍页面</span>
+<span class="w">    </span><span class="nd">@RequestMapping</span><span class="p">(</span><span class="s">&quot;/toAddBook&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">toAddPaper</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;addBook&quot;</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span></p>
+<p><span class="w">    </span><span class="c1">// 新增书籍的请求</span>
+<span class="w">    </span><span class="nd">@RequestMapping</span><span class="p">(</span><span class="s">&quot;/addBook&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">addPaper</span><span class="p">(</span><span class="n">Book</span><span class="w"> </span><span class="n">book</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">bookService</span><span class="p">.</span><span class="na">addBook</span><span class="p">(</span><span class="n">book</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;redirect:/book/allBook&quot;</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span></p>
+<p><span class="w">    </span><span class="c1">// 跳转到修改页面</span>
+<span class="w">    </span><span class="nd">@RequestMapping</span><span class="p">(</span><span class="s">&quot;/toUpdate&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">public</span><span class="w">  </span><span class="n">String</span><span class="w"> </span><span class="nf">toUpdatePage</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">ISBN</span><span class="p">,</span><span class="n">Model</span><span class="w"> </span><span class="n">model</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Book</span><span class="w"> </span><span class="n">book</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bookService</span><span class="p">.</span><span class="na">findBookById</span><span class="p">(</span><span class="n">ISBN</span><span class="p">);</span>
+<span class="w">        </span><span class="n">model</span><span class="p">.</span><span class="na">addAttribute</span><span class="p">(</span><span class="s">&quot;QBook&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">book</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;updateBook&quot;</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span></p>
+<p><span class="w">    </span><span class="c1">// 修改书籍</span>
+<span class="w">    </span><span class="nd">@RequestMapping</span><span class="p">(</span><span class="s">&quot;/updateBook&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">updateBook</span><span class="p">(</span><span class="n">Book</span><span class="w"> </span><span class="n">book</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">boolean</span><span class="w"> </span><span class="n">feedback</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bookService</span><span class="p">.</span><span class="na">updateBook</span><span class="p">(</span><span class="n">book</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">feedback</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;添加成功:&quot;</span><span class="o">+</span><span class="n">book</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;redirect:/book/allBook&quot;</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span></p>
+<p><span class="w">    </span><span class="c1">// 删除书籍</span>
+<span class="w">    </span><span class="nd">@RequestMapping</span><span class="p">(</span><span class="s">&quot;/deleteBook&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">deleteBook</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">ISBN</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">bookService</span><span class="p">.</span><span class="na">deleteBookById</span><span class="p">(</span><span class="n">ISBN</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">&quot;redirect:/book/allBook&quot;</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div></p>
 <p>这样就实现了我们预计的所有功能。</p>
 <h4>视图层</h4>
 <p>为了开发的方便，我们采用了bootstrap框架来做页面的响应化和美化。这里展示的是最早版本图书页面，因为它用于内测调试，结构简单清晰。</p>
 <p>allbook.jsp</p>
-<pre><code class="language-java ">&lt;%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %&gt;
-&lt;%@ page contentType="text/html;charset=UTF-8" language="java" %&gt;
-&lt;html&gt;
-&lt;head&gt;
-    &lt;title&gt;书籍展示&lt;/title&gt;
-    &lt;!-- 引入 Bootstrap --&gt;
-    &lt;link href="https://cdn.bootcss.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet"&gt;
-&lt;/head&gt;
-&lt;body&gt;
-    &lt;div class="container"&gt;
-        &lt;div class="row clearfix"&gt;
-            &lt;div class="col-md-12 column"&gt;
-                &lt;div class="page-header"&gt;
-                    &lt;h1&gt;书籍列表————显示所有书籍&lt;/h1&gt;
-                &lt;/div&gt;
-            &lt;/div&gt;
-        &lt;/div&gt;
-
-        &lt;div class="row"&gt;
-            &lt;div class="col-md-4 column"&gt;
-                &lt;a class="btn btn-primary" href="${pageContext.request.contextPath}/book/toAddBook"&gt;新增书籍&lt;/a&gt;
-            &lt;/div&gt;
-        &lt;/div&gt;
-
-        &lt;div class="row clearfix"&gt;
-            &lt;div class="col-md-12 column"&gt;
-                &lt;table class="table table-hover table-striped"&gt;
-                    &lt;thead&gt;
-                        &lt;tr&gt;
-                            &lt;th&gt;ISBN&lt;/th&gt;
-                            &lt;th&gt;书籍名称&lt;/th&gt;
-                            &lt;th&gt;书籍数量&lt;/th&gt;
-                            &lt;th&gt;书籍作者&lt;/th&gt;
-                            &lt;th&gt;书籍分类&lt;/th&gt;
-                            &lt;th&gt;操作&lt;/th&gt;
-                        &lt;/tr&gt;
-                    &lt;/thead&gt;
-                    &lt;tbody&gt;
-                    &lt;c:forEach var="book" items="${list}"&gt;
-                        &lt;tr&gt;
-                            &lt;td&gt;${book.ISBN}&lt;/td&gt;
-                            &lt;td&gt;${book.bookName}&lt;/td&gt;
-                            &lt;td&gt;${book.bookAmount}&lt;/td&gt;
-                            &lt;td&gt;${book.author}&lt;/td&gt;
-                            &lt;td&gt;${book.classNo}&lt;/td&gt;
-                            &lt;td&gt;
-                                &lt;a href="${pageContext.request.contextPath}/book/toUpdate?id=${book.ISBN}"&gt;修改&lt;/a&gt;
-                                  |  
-                                &lt;a href="${pageContext.request.contextPath}/book/deleteBook?id=${book.ISBN}"&gt;删除&lt;/a&gt;
-                            &lt;/td&gt;
-                        &lt;/tr&gt;
-                    &lt;/c:forEach&gt;
-                    &lt;/tbody&gt;
-                &lt;/table&gt;
-            &lt;/div&gt;
-        &lt;/div&gt;
-
-
-    &lt;/div&gt;
-&lt;/body&gt;
-&lt;/html&gt;
-</code></pre>
+<div class="highlight"><pre><span></span><span class="o">&lt;%</span><span class="err">@</span><span class="w"> </span><span class="n">taglib</span><span class="w"> </span><span class="n">prefix</span><span class="o">=</span><span class="s">"c"</span><span class="w"> </span><span class="n">uri</span><span class="o">=</span><span class="s">"http://java.sun.com/jsp/jstl/core"</span><span class="w"> </span><span class="o">%&gt;</span>
+<span class="o">&lt;%</span><span class="err">@</span><span class="w"> </span><span class="n">page</span><span class="w"> </span><span class="n">contentType</span><span class="o">=</span><span class="s">"text/html;charset=UTF-8"</span><span class="w"> </span><span class="n">language</span><span class="o">=</span><span class="s">"java"</span><span class="w"> </span><span class="o">%&gt;</span>
+<span class="o">&lt;</span><span class="n">html</span><span class="o">&gt;</span>
+<span class="o">&lt;</span><span class="n">head</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="o">&lt;</span><span class="n">title</span><span class="o">&gt;</span><span class="n">书籍展示</span><span class="o">&lt;/</span><span class="n">title</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="o">&lt;!--</span><span class="w"> </span><span class="n">引入</span><span class="w"> </span><span class="n">Bootstrap</span><span class="w"> </span><span class="o">--&gt;</span>
+<span class="w">    </span><span class="o">&lt;</span><span class="n">link</span><span class="w"> </span><span class="n">href</span><span class="o">=</span><span class="s">"https://cdn.bootcss.com/bootstrap/3.3.7/css/bootstrap.min.css"</span><span class="w"> </span><span class="n">rel</span><span class="o">=</span><span class="s">"stylesheet"</span><span class="o">&gt;</span>
+<span class="o">&lt;/</span><span class="n">head</span><span class="o">&gt;</span>
+<span class="o">&lt;</span><span class="n">body</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="o">&lt;</span><span class="n">div</span><span class="w"> </span><span class="kd">class</span><span class="err">="</span><span class="nc">container</span><span class="s">"&gt;</span>
+<span class="s">        &lt;div class="</span><span class="n">row</span><span class="w"> </span><span class="n">clearfix</span><span class="s">"&gt;</span>
+<span class="s">            &lt;div class="</span><span class="n">col</span><span class="o">-</span><span class="n">md</span><span class="o">-</span><span class="mi">12</span><span class="w"> </span><span class="n">column</span><span class="s">"&gt;</span>
+<span class="s">                &lt;div class="</span><span class="n">page</span><span class="o">-</span><span class="n">header</span><span class="s">"&gt;</span>
+<span class="s">                    &lt;h1&gt;书籍列表————显示所有书籍&lt;/h1&gt;</span>
+<span class="s">                &lt;/div&gt;</span>
+<span class="s">            &lt;/div&gt;</span>
+<span class="s">        &lt;/div&gt;</span>
+<p><span class="s">        &lt;div class=&quot;</span><span class="n">row</span><span class="s">&quot;&gt;</span>
+<span class="s">            &lt;div class=&quot;</span><span class="n">col</span><span class="o">-</span><span class="n">md</span><span class="o">-</span><span class="mi">4</span><span class="w"> </span><span class="n">column</span><span class="s">&quot;&gt;</span>
+<span class="s">                &lt;a class=&quot;</span><span class="n">btn</span><span class="w"> </span><span class="n">btn</span><span class="o">-</span><span class="n">primary</span><span class="s">&quot; href=&quot;</span><span class="n">$</span><span class="p">{</span><span class="n">pageContext</span><span class="p">.</span><span class="na">request</span><span class="p">.</span><span class="na">contextPath</span><span class="p">}</span><span class="o">/</span><span class="n">book</span><span class="o">/</span><span class="n">toAddBook</span><span class="s">&quot;&gt;新增书籍&lt;/a&gt;</span>
+<span class="s">            &lt;/div&gt;</span>
+<span class="s">        &lt;/div&gt;</span></p>
+<p><span class="s">        &lt;div class=&quot;</span><span class="n">row</span><span class="w"> </span><span class="n">clearfix</span><span class="s">&quot;&gt;</span>
+<span class="s">            &lt;div class=&quot;</span><span class="n">col</span><span class="o">-</span><span class="n">md</span><span class="o">-</span><span class="mi">12</span><span class="w"> </span><span class="n">column</span><span class="s">&quot;&gt;</span>
+<span class="s">                &lt;table class=&quot;</span><span class="n">table</span><span class="w"> </span><span class="n">table</span><span class="o">-</span><span class="n">hover</span><span class="w"> </span><span class="n">table</span><span class="o">-</span><span class="n">striped</span><span class="s">&quot;&gt;</span>
+<span class="s">                    &lt;thead&gt;</span>
+<span class="s">                        &lt;tr&gt;</span>
+<span class="s">                            &lt;th&gt;ISBN&lt;/th&gt;</span>
+<span class="s">                            &lt;th&gt;书籍名称&lt;/th&gt;</span>
+<span class="s">                            &lt;th&gt;书籍数量&lt;/th&gt;</span>
+<span class="s">                            &lt;th&gt;书籍作者&lt;/th&gt;</span>
+<span class="s">                            &lt;th&gt;书籍分类&lt;/th&gt;</span>
+<span class="s">                            &lt;th&gt;操作&lt;/th&gt;</span>
+<span class="s">                        &lt;/tr&gt;</span>
+<span class="s">                    &lt;/thead&gt;</span>
+<span class="s">                    &lt;tbody&gt;</span>
+<span class="s">                    &lt;c:forEach var=&quot;</span><span class="n">book</span><span class="s">&quot; items=&quot;</span><span class="n">$</span><span class="p">{</span><span class="n">list</span><span class="p">}</span><span class="s">&quot;&gt;</span>
+<span class="s">                        &lt;tr&gt;</span>
+<span class="s">                            &lt;td&gt;${book.ISBN}&lt;/td&gt;</span>
+<span class="s">                            &lt;td&gt;${book.bookName}&lt;/td&gt;</span>
+<span class="s">                            &lt;td&gt;${book.bookAmount}&lt;/td&gt;</span>
+<span class="s">                            &lt;td&gt;${book.author}&lt;/td&gt;</span>
+<span class="s">                            &lt;td&gt;${book.classNo}&lt;/td&gt;</span>
+<span class="s">                            &lt;td&gt;</span>
+<span class="s">                                &lt;a href=&quot;</span><span class="n">$</span><span class="p">{</span><span class="n">pageContext</span><span class="p">.</span><span class="na">request</span><span class="p">.</span><span class="na">contextPath</span><span class="p">}</span><span class="o">/</span><span class="n">book</span><span class="o">/</span><span class="n">toUpdate</span><span class="o">?</span><span class="n">id</span><span class="o">=</span><span class="n">$</span><span class="p">{</span><span class="n">book</span><span class="p">.</span><span class="na">ISBN</span><span class="p">}</span><span class="s">&quot;&gt;修改&lt;/a&gt;</span>
+<span class="s">                                  |  </span>
+<span class="s">                                &lt;a href=&quot;</span><span class="n">$</span><span class="p">{</span><span class="n">pageContext</span><span class="p">.</span><span class="na">request</span><span class="p">.</span><span class="na">contextPath</span><span class="p">}</span><span class="o">/</span><span class="n">book</span><span class="o">/</span><span class="n">deleteBook</span><span class="o">?</span><span class="n">id</span><span class="o">=</span><span class="n">$</span><span class="p">{</span><span class="n">book</span><span class="p">.</span><span class="na">ISBN</span><span class="p">}</span><span class="s">&quot;&gt;删除&lt;/a&gt;</span>
+<span class="s">                            &lt;/td&gt;</span>
+<span class="s">                        &lt;/tr&gt;</span>
+<span class="s">                    &lt;/c:forEach&gt;</span>
+<span class="s">                    &lt;/tbody&gt;</span>
+<span class="s">                &lt;/table&gt;</span>
+<span class="s">            &lt;/div&gt;</span>
+<span class="s">        &lt;/div&gt;</span></p>
+<p><span class="s">    &lt;/div&gt;</span>
+<span class="s">&lt;/body&gt;</span>
+<span class="s">&lt;/html&gt;</span>
+</pre></div></p>
 <h3>结语</h3>
 <p>到这里，SSM框架的开发流程基本就结束了，更多的功能开发在流程上只是对上述内容的简单重复而已，也就不再赘述。</p>
 

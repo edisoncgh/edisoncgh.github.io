@@ -157,65 +157,63 @@
 <ol>
 <li>验证码生成</li>
 </ol>
-<pre><code class="language-java ">public class ImageServlet extends HttpServlet {
-   public void createCode(HttpServletRequest request, HttpServletResponse response) throws IOException {
-      BufferedImage img = new BufferedImage(68, 22, BufferedImage.TYPE_INT_RGB);
-      // 创建画布
-      Graphics canvas = img.getGraphics();
-      // 初始化颜色
-      Color color = new Color(200,150,255);
-      canvas.setColor(color);
-      canvas.fillRect(0,0,68,22);
-
-      // 验证码中可能出现的字符
-      char[] ch = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".toCharArray();
-      // 初始化随机
-      Random random = new Random();
-      int len = ch.length;
-      // 将生成出来的验证码缓存成字符串，方便传到session中进行验证
-      StringBuffer stringBuffer = new StringBuffer();
-      for(int i = 0; i &lt; 4; i++) {
-            int index = random.nextInt(len);
-            // 颜色随机
-            canvas.setColor(new Color(random.nextInt(88), random.nextInt(188), random.nextInt(255)));
-            canvas.drawString(ch[index] + "", (i * 15) + 3, 18);
-            // 缓存验证码文字
-            stringBuffer.append(ch[index]);
-      }
-      // 将验证码传入session
-      request.getSession().setAttribute("picCode", stringBuffer.toString());
-      // 展示验证码
-      ImageIO.write(img, "JPG", response.getOutputStream());
-   }
-}
-</code></pre>
+<div class="highlight"><pre><span></span><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">ImageServlet</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">HttpServlet</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">createCode</span><span class="p">(</span><span class="n">HttpServletRequest</span><span class="w"> </span><span class="n">request</span><span class="p">,</span><span class="w"> </span><span class="n">HttpServletResponse</span><span class="w"> </span><span class="n">response</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="n">BufferedImage</span><span class="w"> </span><span class="n">img</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">BufferedImage</span><span class="p">(</span><span class="mi">68</span><span class="p">,</span><span class="w"> </span><span class="mi">22</span><span class="p">,</span><span class="w"> </span><span class="n">BufferedImage</span><span class="p">.</span><span class="na">TYPE_INT_RGB</span><span class="p">);</span>
+<span class="w">      </span><span class="c1">// 创建画布</span>
+<span class="w">      </span><span class="n">Graphics</span><span class="w"> </span><span class="n">canvas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">img</span><span class="p">.</span><span class="na">getGraphics</span><span class="p">();</span>
+<span class="w">      </span><span class="c1">// 初始化颜色</span>
+<span class="w">      </span><span class="n">Color</span><span class="w"> </span><span class="n">color</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Color</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span><span class="mi">150</span><span class="p">,</span><span class="mi">255</span><span class="p">);</span>
+<span class="w">      </span><span class="n">canvas</span><span class="p">.</span><span class="na">setColor</span><span class="p">(</span><span class="n">color</span><span class="p">);</span>
+<span class="w">      </span><span class="n">canvas</span><span class="p">.</span><span class="na">fillRect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">68</span><span class="p">,</span><span class="mi">22</span><span class="p">);</span>
+<p><span class="w">      </span><span class="c1">// 验证码中可能出现的字符</span>
+<span class="w">      </span><span class="kt">char</span><span class="o">[]</span><span class="w"> </span><span class="n">ch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789&quot;</span><span class="p">.</span><span class="na">toCharArray</span><span class="p">();</span>
+<span class="w">      </span><span class="c1">// 初始化随机</span>
+<span class="w">      </span><span class="n">Random</span><span class="w"> </span><span class="n">random</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Random</span><span class="p">();</span>
+<span class="w">      </span><span class="kt">int</span><span class="w"> </span><span class="n">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ch</span><span class="p">.</span><span class="na">length</span><span class="p">;</span>
+<span class="w">      </span><span class="c1">// 将生成出来的验证码缓存成字符串，方便传到session中进行验证</span>
+<span class="w">      </span><span class="n">StringBuffer</span><span class="w"> </span><span class="n">stringBuffer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">StringBuffer</span><span class="p">();</span>
+<span class="w">      </span><span class="k">for</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">random</span><span class="p">.</span><span class="na">nextInt</span><span class="p">(</span><span class="n">len</span><span class="p">);</span>
+<span class="w">            </span><span class="c1">// 颜色随机</span>
+<span class="w">            </span><span class="n">canvas</span><span class="p">.</span><span class="na">setColor</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Color</span><span class="p">(</span><span class="n">random</span><span class="p">.</span><span class="na">nextInt</span><span class="p">(</span><span class="mi">88</span><span class="p">),</span><span class="w"> </span><span class="n">random</span><span class="p">.</span><span class="na">nextInt</span><span class="p">(</span><span class="mi">188</span><span class="p">),</span><span class="w"> </span><span class="n">random</span><span class="p">.</span><span class="na">nextInt</span><span class="p">(</span><span class="mi">255</span><span class="p">)));</span>
+<span class="w">            </span><span class="n">canvas</span><span class="p">.</span><span class="na">drawString</span><span class="p">(</span><span class="n">ch</span><span class="o">[</span><span class="n">index</span><span class="o">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">15</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">18</span><span class="p">);</span>
+<span class="w">            </span><span class="c1">// 缓存验证码文字</span>
+<span class="w">            </span><span class="n">stringBuffer</span><span class="p">.</span><span class="na">append</span><span class="p">(</span><span class="n">ch</span><span class="o">[</span><span class="n">index</span><span class="o">]</span><span class="p">);</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">      </span><span class="c1">// 将验证码传入session</span>
+<span class="w">      </span><span class="n">request</span><span class="p">.</span><span class="na">getSession</span><span class="p">().</span><span class="na">setAttribute</span><span class="p">(</span><span class="s">&quot;picCode&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">stringBuffer</span><span class="p">.</span><span class="na">toString</span><span class="p">());</span>
+<span class="w">      </span><span class="c1">// 展示验证码</span>
+<span class="w">      </span><span class="n">ImageIO</span><span class="p">.</span><span class="na">write</span><span class="p">(</span><span class="n">img</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;JPG&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">response</span><span class="p">.</span><span class="na">getOutputStream</span><span class="p">());</span>
+<span class="w">   </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div></p>
 <ol start="2">
 <li>验证码校验</li>
 </ol>
-<pre><code class="language-java ">public class CheckServlet extends HttpServlet {
-   public void check(HttpServletRequest request, HttpServletResponse response) throws IOException {
-      // 从session获取生成出来的验证码
-      String picCode = (String)request.getSession().getAttribute("picCode");
-      // 通过http协议从前端获取用户输入的验证码
-      String VerificationCode = request.getParameter("VerificationCode");
-      // 设置输出的编码格式
-      response.setContentType("text/html;charset=UTF-8");
-      // 初始化输出流
-      PrintWriter out = response.getWriter();
+<div class="highlight"><pre><span></span><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">CheckServlet</span><span class="w"> </span><span class="kd">extends</span><span class="w"> </span><span class="n">HttpServlet</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="n">HttpServletRequest</span><span class="w"> </span><span class="n">request</span><span class="p">,</span><span class="w"> </span><span class="n">HttpServletResponse</span><span class="w"> </span><span class="n">response</span><span class="p">)</span><span class="w"> </span><span class="kd">throws</span><span class="w"> </span><span class="n">IOException</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="c1">// 从session获取生成出来的验证码</span>
+<span class="w">      </span><span class="n">String</span><span class="w"> </span><span class="n">picCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">String</span><span class="p">)</span><span class="n">request</span><span class="p">.</span><span class="na">getSession</span><span class="p">().</span><span class="na">getAttribute</span><span class="p">(</span><span class="s">"picCode"</span><span class="p">);</span>
+<span class="w">      </span><span class="c1">// 通过http协议从前端获取用户输入的验证码</span>
+<span class="w">      </span><span class="n">String</span><span class="w"> </span><span class="n">VerificationCode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">request</span><span class="p">.</span><span class="na">getParameter</span><span class="p">(</span><span class="s">"VerificationCode"</span><span class="p">);</span>
+<span class="w">      </span><span class="c1">// 设置输出的编码格式</span>
+<span class="w">      </span><span class="n">response</span><span class="p">.</span><span class="na">setContentType</span><span class="p">(</span><span class="s">"text/html;charset=UTF-8"</span><span class="p">);</span>
+<span class="w">      </span><span class="c1">// 初始化输出流</span>
+<span class="w">      </span><span class="n">PrintWriter</span><span class="w"> </span><span class="n">out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">response</span><span class="p">.</span><span class="na">getWriter</span><span class="p">();</span>
+<p><span class="w">      </span><span class="c1">// 验证码校验，无视大小写</span>
+<span class="w">      </span><span class="k">if</span><span class="p">(</span><span class="n">VerificationCode</span><span class="p">.</span><span class="na">equalsIgnoreCase</span><span class="p">(</span><span class="n">picCode</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;验证成功&quot;</span><span class="p">);</span>
+<span class="w">      </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;验证失败&quot;</span><span class="p">);</span>
+<span class="w">      </span><span class="p">}</span></p>
+<p><span class="w">      </span><span class="c1">// 释放</span>
+<span class="w">      </span><span class="n">out</span><span class="p">.</span><span class="na">flush</span><span class="p">();</span>
+<span class="w">      </span><span class="n">out</span><span class="p">.</span><span class="na">close</span><span class="p">();</span>
+<span class="w">   </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div></p>
 
-      // 验证码校验，无视大小写
-      if(VerificationCode.equalsIgnoreCase(picCode)) {
-            out.println("验证成功");
-      } else {
-            out.println("验证失败");
-      }
-
-      // 释放
-      out.flush();
-      out.close();
-   }
-}
-</code></pre>
         </div>
         
         <footer class="post-footer" style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--color-border); color: var(--color-text-secondary); font-size: 0.875rem;">

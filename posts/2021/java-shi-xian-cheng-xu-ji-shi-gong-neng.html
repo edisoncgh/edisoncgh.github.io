@@ -91,32 +91,30 @@
         <div class="post-content">
             <p>系统开发中，常常需要在特定时刻执行特定的任务，Java支持定时任务功能。请实现定时任务执行功能。
 原理很简单，通过线程睡眠来起到定时的效果。创建一个线程，然后让它在while里一直睡眠，到时间唤醒即可。</p>
-<pre><code class="language-java ">package com.edisoncgh.timer;
+<div class="highlight"><pre><span></span><span class="kn">package</span><span class="w"> </span><span class="nn">com.edisoncgh.timer</span><span class="p">;</span>
+<p><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Test</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="c1">// 设置时间间隔，单位ms</span>
+<span class="w">      </span><span class="kt">int</span><span class="w"> </span><span class="n">timeInterval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1000</span><span class="p">;</span>
+<span class="w">      </span><span class="n">Runnable</span><span class="w"> </span><span class="n">runnable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Runnable</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">         </span><span class="nd">@Override</span>
+<span class="w">         </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">run</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">while</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">               </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">&quot;尝试定时&quot;</span><span class="p">);</span></p>
+<p><span class="w">               </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                  </span><span class="n">Thread</span><span class="p">.</span><span class="na">sleep</span><span class="p">(</span><span class="n">timeInterval</span><span class="p">);</span>
+<span class="w">               </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">Exception</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                  </span><span class="n">e</span><span class="p">.</span><span class="na">toString</span><span class="p">();</span>
+<span class="w">               </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">         </span><span class="p">}</span>
+<span class="w">      </span><span class="p">};</span>
+<span class="w">      </span><span class="n">Thread</span><span class="w"> </span><span class="n">thread</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Thread</span><span class="p">(</span><span class="n">runnable</span><span class="p">);</span>
+<span class="w">      </span><span class="n">thread</span><span class="p">.</span><span class="na">start</span><span class="p">();</span>
+<span class="w">   </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div></p>
 
-public class Test {
-   public static void main(String[] args) {
-      // 设置时间间隔，单位ms
-      int timeInterval = 1000;
-      Runnable runnable = new Runnable() {
-         @Override
-         public void run() {
-            while(1) {
-               System.out.println("尝试定时");
-
-               try {
-                  Thread.sleep(timeInterval);
-               } catch (Exception e) {
-                  e.toString();
-               }
-            }
-         }
-      };
-      Thread thread = new Thread(runnable);
-      thread.start();
-   }
-}
-
-</code></pre>
         </div>
         
         <footer class="post-footer" style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--color-border); color: var(--color-text-secondary); font-size: 0.875rem;">

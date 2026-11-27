@@ -102,52 +102,52 @@
 <h3>思路</h3>
 <p>统计个数优先考虑字典。先把文章里的标点和多余空格处理掉，然后把整篇文章处理成一个单词列表，再去count这个列表里的元素就可以了。最后做一下排序。</p>
 <h3>代码</h3>
-<pre><code class="language-python ">#-*- coding: UTF-8 -*-
-# 需求：输出单个文件中的前 N 个最常出现的英语单词。
+<div class="highlight"><pre><span></span><span class="c1">#-*- coding: UTF-8 -*-</span>
+<span class="c1"># 需求：输出单个文件中的前 N 个最常出现的英语单词。</span>
+<p><span class="c1"># 获取文本内容，分隔单词</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_words</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+<span class="n">content</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+<span class="c1"># 处理标点符号</span>
+<span class="n">content</span> <span class="o">=</span> <span class="n">content</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;,&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
+<span class="n">content</span> <span class="o">=</span> <span class="n">content</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
+<span class="n">content</span> <span class="o">=</span> <span class="n">content</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;!&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
+<span class="n">content</span> <span class="o">=</span> <span class="n">content</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;?&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
+<span class="c1"># 处理首尾空格</span>
+<span class="n">content</span> <span class="o">=</span> <span class="n">content</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+<span class="c1"># 生成单词列表</span>
+<span class="n">words</span> <span class="o">=</span> <span class="p">[</span><span class="n">word</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">content</span><span class="o">.</span><span class="n">split</span><span class="p">()]</span>
+<span class="c1"># print(words)</span>
+<span class="k">return</span> <span class="n">words</span>
+<span class="c1"># 单词计数</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">count_words</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
+<span class="c1"># 获取单词列表</span>
+<span class="n">words</span> <span class="o">=</span> <span class="n">get_words</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
+<span class="c1"># 通过列表生成字典</span>
+<span class="n">words_amount</span> <span class="o">=</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">words</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="c1"># 遍历单词</span>
+<span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">words_amount</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+<span class="c1"># 计数统计</span>
+<span class="n">cnt</span> <span class="o">=</span> <span class="n">words</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="n">word</span><span class="p">)</span>
+<span class="n">words_amount</span><span class="p">[</span><span class="n">word</span><span class="p">]</span> <span class="o">=</span> <span class="n">cnt</span>
+<span class="c1"># 根据频数降序排序</span>
+<span class="n">words_amount</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span>
+<span class="n">words_amount</span><span class="o">.</span><span class="n">items</span><span class="p">(),</span>
+<span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span><span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
+<span class="n">reverse</span><span class="o">=</span><span class="kc">True</span>
+<span class="p">)</span>
+<span class="k">return</span> <span class="n">words_amount</span>
+<span class="c1"># 主函数</span>
+<span class="k">if</span> <span class="vm"><strong>name</strong></span> <span class="o">==</span> <span class="s2">&quot;<strong>main</strong>&quot;</span><span class="p">:</span>
+<span class="n">N</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="n">filename</span> <span class="o">=</span> <span class="s2">&quot;experiment_1/text.txt&quot;</span>
+<span class="n">words_amount</span> <span class="o">=</span> <span class="n">count_words</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="n">filename</span><span class="p">)</span>
+<span class="c1"># print(words_amount)</span>
+<span class="c1"># 遍历前N个元素取答案</span>
+<span class="k">for</span> <span class="n">el</span> <span class="ow">in</span> <span class="n">words_amount</span><span class="p">[:</span><span class="n">N</span><span class="p">]:</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="si">{0:&lt;8}</span><span class="s1"> : </span><span class="si">{1}</span><span class="s1">'</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">el</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">el</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+</pre></div></p>
 
-# 获取文本内容，分隔单词
-def get_words(filename):
-    with open(filename) as f:
-        content = f.read()
-        # 处理标点符号
-        content = content.replace(",", "")
-        content = content.replace(".", "")
-        content = content.replace("!", "")
-        content = content.replace("?", "")
-        # 处理首尾空格
-        content = content.strip()
-        # 生成单词列表
-        words = [word.lower() for word in content.split()]
-        # print(words)
-        return words
-# 单词计数
-def count_words(filename):
-    # 获取单词列表
-    words = get_words(filename)
-    # 通过列表生成字典
-    words_amount = dict.fromkeys(words, 0)
-    # 遍历单词
-    for word in words_amount.keys():
-        # 计数统计
-        cnt = words.count(word)
-        words_amount[word] = cnt
-    # 根据频数降序排序
-    words_amount = sorted(
-        words_amount.items(), 
-        key=lambda x:x[1], 
-        reverse=True
-    )
-    return words_amount
-# 主函数
-if __name__ == "__main__":
-    N = 10
-    filename = "experiment_1/text.txt"
-    words_amount = count_words(filename=filename)
-    # print(words_amount)
-    # 遍历前N个元素取答案
-    for el in words_amount[:N]:
-        print('{0:&lt;8} : {1}'.format(el[0], el[1]))
-</code></pre>
         </div>
         
         <footer class="post-footer" style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--color-border); color: var(--color-text-secondary); font-size: 0.875rem;">

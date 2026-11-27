@@ -93,36 +93,35 @@
         <div class="post-content">
             <p><a href="https://leetcode-cn.com/problems/factorial-trailing-zeroes/comments/">传送门</a>
 对于任意一个数，×10就能使它尾部多一个0。分析一下样例，n=5时n!=1<em>2</em>3<em>4</em>5=120，其实就是1<em>3</em>4<em>(2</em>5) = 12 * 10。即，产生一个末尾0的原因是累乘的数里能凑一个“10”出来。那么我们只需要统计相乘的n个数有能凑几个10就行。更进一步简化， 由于10=2*5，且固定的范围内，因子5总是比因子2要少。所以，可以直接统计所有累乘的因子里5的数量。</p>
-<pre><code class="language-cpp ">class Solution {
-public:
-    int trailingZeroes(int n) {
-        if (n == 0) return 0;
+<div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">trailingZeroes</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<p><span class="w">        </span><span class="cm">/<em></span>
+<span class="cm">         * 对于任意一个数，×10就能使它尾部多一个0</span>
+<span class="cm">         * 分析一下样例，n=5时n!=1</em>2<em>3</em>4<em>5=120，其实就是1</em>3<em>4</em>(2<em>5) = 12 * 10</span>
+<span class="cm">         * 即，产生一个末尾0的原因是累乘的数里能凑一个“10”出来</span>
+<span class="cm">         * 那么我们只需要统计相乘的n个数有能凑几个10就行</span>
+<span class="cm">         * 更进一步简化， 由于10=2</em>5，且固定的范围内，因子5总是比因子2要少</span>
+<span class="cm">         * 所以，可以直接统计所有累乘的因子里5的数量。</span>
+<span class="cm">         */</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">cnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<span class="w">            </span><span class="k">while</span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">cnt</span><span class="o">++</span><span class="p">;</span>
+<span class="w">                    </span><span class="n">j</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<span class="w">                </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="k">break</span><span class="p">;</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span></p>
+<p><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">cnt</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+</pre></div></p>
 
-        /*
-         * 对于任意一个数，×10就能使它尾部多一个0
-         * 分析一下样例，n=5时n!=1*2*3*4*5=120，其实就是1*3*4*(2*5) = 12 * 10
-         * 即，产生一个末尾0的原因是累乘的数里能凑一个“10”出来
-         * 那么我们只需要统计相乘的n个数有能凑几个10就行
-         * 更进一步简化， 由于10=2*5，且固定的范围内，因子5总是比因子2要少
-         * 所以，可以直接统计所有累乘的因子里5的数量。
-         */
-        int cnt = 0;
-        for (int i = 1; i &lt;= n; i++) {
-            int j = i;
-            while(j &gt; 0) {
-                if (j % 5 == 0) {
-                    cnt++;
-                    j /= 5;
-                } else {
-                    break;
-                }
-            }
-        }
-
-        return cnt;
-    }
-};
-</code></pre>
         </div>
         
         <footer class="post-footer" style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--color-border); color: var(--color-text-secondary); font-size: 0.875rem;">

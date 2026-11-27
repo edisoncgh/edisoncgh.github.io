@@ -116,53 +116,53 @@
 <ol>
 <li>标识符</li>
 </ol>
-<pre><code class="language-cpp ">//包含下划线在内的26个字母大小写
-letter -&gt; A|B|C|D|E|...|a|b|c|d|e|...|_ 
-// 0-9共计十个数字
-digit -&gt; 0|1|2|...|9 
-// 由字母或下划线开头的，并由字母、数字及下划线组成的不限长度的非空串
-id -&gt; letter(letter|digit)* 
-</code></pre>
+<div class="highlight"><pre><span></span><span class="c1">//包含下划线在内的26个字母大小写</span>
+<span class="n">letter</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">A</span><span class="o">|</span><span class="n">B</span><span class="o">|</span><span class="n">C</span><span class="o">|</span><span class="n">D</span><span class="o">|</span><span class="n">E</span><span class="o">|</span><span class="p">...</span><span class="o">|</span><span class="n">a</span><span class="o">|</span><span class="n">b</span><span class="o">|</span><span class="n">c</span><span class="o">|</span><span class="n">d</span><span class="o">|</span><span class="n">e</span><span class="o">|</span><span class="p">...</span><span class="o">|</span><span class="n">_</span><span class="w"> </span>
+<span class="c1">// 0-9共计十个数字</span>
+<span class="n">digit</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="mi">0</span><span class="o">|</span><span class="mi">1</span><span class="o">|</span><span class="mi">2</span><span class="o">|</span><span class="p">...</span><span class="o">|</span><span class="mi">9</span><span class="w"> </span>
+<span class="c1">// 由字母或下划线开头的，并由字母、数字及下划线组成的不限长度的非空串</span>
+<span class="n">id</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">letter</span><span class="p">(</span><span class="n">letter</span><span class="o">|</span><span class="n">digit</span><span class="p">)</span><span class="o">*</span>
+</pre></div>
 <ol start="2">
 <li>无符号数</li>
 </ol>
-<pre><code class="language-cpp ">// 单个数位为0-9任意一个数字
-digit -&gt; 0|1|2|...|9
-// 正整数，即若干个数字组成的不限长度的非空串
-digits -&gt; digit(digit*)
-// 可能存在的小数（分数）部分是由小数点"."开头不限长度的可空串
-optionalFraction -&gt; . (digits|ε)*
-// 可能存在的指数部分是由"E"开头的，正负号居中，不限长度数字结尾的可空串
-// Ex即10^x
-optionalExponent -&gt; (E(+|-)digits)|ε
-// 一个无符号数即由以上定义串连而成
-number -&gt; digits optionalFraction optionalExponent
-</code></pre>
+<div class="highlight"><pre><span></span><span class="c1">// 单个数位为0-9任意一个数字</span>
+<span class="n">digit</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="mi">0</span><span class="o">|</span><span class="mi">1</span><span class="o">|</span><span class="mi">2</span><span class="o">|</span><span class="p">...</span><span class="o">|</span><span class="mi">9</span>
+<span class="c1">// 正整数，即若干个数字组成的不限长度的非空串</span>
+<span class="n">digits</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">digit</span><span class="p">(</span><span class="n">digit</span><span class="o">*</span><span class="p">)</span>
+<span class="c1">// 可能存在的小数（分数）部分是由小数点"."开头不限长度的可空串</span>
+<span class="n">optionalFraction</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">.</span><span class="w"> </span><span class="p">(</span><span class="n">digits</span><span class="o">|</span><span class="n">ε</span><span class="p">)</span><span class="o">*</span>
+<span class="c1">// 可能存在的指数部分是由"E"开头的，正负号居中，不限长度数字结尾的可空串</span>
+<span class="c1">// Ex即10^x</span>
+<span class="n">optionalExponent</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">(</span><span class="n">E</span><span class="p">(</span><span class="o">+|-</span><span class="p">)</span><span class="n">digits</span><span class="p">)</span><span class="o">|</span><span class="n">ε</span>
+<span class="c1">// 一个无符号数即由以上定义串连而成</span>
+<span class="n">number</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">digits</span><span class="w"> </span><span class="n">optionalFraction</span><span class="w"> </span><span class="n">optionalExponent</span>
+</pre></div>
 <ol start="3">
 <li>运算符</li>
 </ol>
-<pre><code class="language-cpp ">// 加法运算包括自增运算符
-plus -&gt; +|(+|ε)
-// 减法运算包括自减运算符
-minus -&gt; -|(-|ε)
-// 乘法运算包括乘方运算符
-times -&gt; *(*|ε)
-// 除法运算
-divide -&gt; /
-// 关系符号
-relation -&gt; =|&gt;|&lt;
-// 逻辑运算符
-logical -&gt; &amp;|!|^||
-// 括号
-bracket -&gt; )|(|]|[|}|{
-// 取模
-mod -&gt; %
-</code></pre>
+<div class="highlight"><pre><span></span><span class="c1">// 加法运算包括自增运算符</span>
+<span class="n">plus</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="o">+|</span><span class="p">(</span><span class="o">+|</span><span class="n">ε</span><span class="p">)</span>
+<span class="c1">// 减法运算包括自减运算符</span>
+<span class="n">minus</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="o">-|</span><span class="p">(</span><span class="o">-|</span><span class="n">ε</span><span class="p">)</span>
+<span class="c1">// 乘法运算包括乘方运算符</span>
+<span class="n">times</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="o">*</span><span class="p">(</span><span class="o">*|</span><span class="n">ε</span><span class="p">)</span>
+<span class="c1">// 除法运算</span>
+<span class="n">divide</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="o">/</span>
+<span class="c1">// 关系符号</span>
+<span class="n">relation</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="o">=|&gt;|&lt;</span>
+<span class="c1">// 逻辑运算符</span>
+<span class="n">logical</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="o">&amp;|!|^||</span>
+<span class="c1">// 括号</span>
+<span class="n">bracket</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="p">)</span><span class="o">|</span><span class="p">(</span><span class="o">|</span><span class="p">]</span><span class="o">|</span><span class="p">[</span><span class="o">|</span><span class="p">}</span><span class="o">|</span><span class="p">{</span>
+<span class="c1">// 取模</span>
+<span class="n">mod</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="o">%</span>
+</pre></div>
 <ol start="4">
 <li>标点符号</li>
 </ol>
-<pre><code class="language-cpp ">punctuation -&gt; :|,|?|.
-</code></pre>
+<div class="highlight"><pre><span></span><span class="n">punctuation</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="o">:|</span><span class="p">,</span><span class="o">|?|</span><span class="p">.</span>
+</pre></div>
 <h2>三、Python语言正则定义的状态转换图</h2>
 <img src="https://s3.bmp.ovh/imgs/2022/03/a96afb557dd459e7.png" alt="avatar" />
 <h2>四、Python语言状态转换图的代码思路（基于Python）</h2>
@@ -171,115 +171,105 @@ mod -&gt; %
 <img src="https://s3.bmp.ovh/imgs/2022/04/05/ce2041eaba710dd2.png" alt="avatar" /></li>
 <li>实现代码</li>
 </ol>
-<pre><code class="language-python ">from calendar import IllegalMonthError
-import sys
-import string
-import re
+<div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">calendar</span><span class="w"> </span><span class="kn">import</span> <span class="n">IllegalMonthError</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">string</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<p><span class="c1"># 文件路径</span>
+<span class="nb">dir</span> <span class="o">=</span> <span class="s2">&quot;test.in&quot;</span></p>
+<p><span class="c1"># 关键字</span>
+<span class="n">keywords</span> <span class="o">=</span> <span class="p">[</span>
+<span class="s1">'False'</span><span class="p">,</span> <span class="s1">'True'</span><span class="p">,</span>
+<span class="s1">'finally'</span><span class="p">,</span><span class="s1">'class'</span><span class="p">,</span><span class="s1">'return'</span><span class="p">,</span><span class="s1">'def'</span><span class="p">,</span><span class="s1">'global'</span><span class="p">,</span><span class="s1">'yield'</span><span class="p">,</span><span class="s1">'lambda'</span><span class="p">,</span>
+<span class="s1">'print'</span><span class="p">,</span><span class="s1">'sum'</span><span class="p">,</span><span class="s1">'int'</span><span class="p">,</span><span class="s1">'str'</span><span class="p">,</span>
+<span class="s1">'isNone'</span><span class="p">,</span><span class="s1">'and'</span><span class="p">,</span><span class="s1">'not'</span><span class="p">,</span><span class="s1">'with'</span><span class="p">,</span><span class="s1">'as'</span><span class="p">,</span><span class="s1">'or'</span><span class="p">,</span><span class="s1">'except'</span><span class="p">,</span><span class="s1">'in'</span><span class="p">,</span>
+<span class="s1">'continue'</span><span class="p">,</span><span class="s1">'for'</span><span class="p">,</span><span class="s1">'from'</span><span class="p">,</span><span class="s1">'while'</span><span class="p">,</span><span class="s1">'break'</span><span class="p">,</span>
+<span class="s1">'elif'</span><span class="p">,</span><span class="s1">'if'</span><span class="p">,</span><span class="s1">'else'</span><span class="p">,</span>
+<span class="s1">'pass'</span><span class="p">,</span><span class="s1">'import'</span><span class="p">,</span><span class="s1">'assert'</span><span class="p">,</span><span class="s1">'except'</span>
+<span class="p">]</span></p>
+<p><span class="c1"># 符号</span>
+<span class="n">symbols</span> <span class="o">=</span> <span class="p">[</span>
+<span class="s1">'+'</span><span class="p">,</span><span class="s1">'-'</span><span class="p">,</span><span class="s1">'*'</span><span class="p">,</span><span class="s1">'/'</span><span class="p">,</span>
+<span class="s1">'&amp;'</span><span class="p">,</span><span class="s1">'|'</span><span class="p">,</span><span class="s1">'!'</span><span class="p">,</span><span class="s1">'^'</span><span class="p">,</span>
+<span class="s1">'&gt;'</span><span class="p">,</span><span class="s1">'&lt;'</span><span class="p">,</span><span class="s1">'='</span><span class="p">,</span>
+<span class="s1">'('</span><span class="p">,</span><span class="s1">')'</span><span class="p">,</span><span class="s1">'['</span><span class="p">,</span><span class="s1">']'</span><span class="p">,</span><span class="s1">'{'</span><span class="p">,</span><span class="s1">'}'</span><span class="p">,</span>
+<span class="s1">','</span><span class="p">,</span><span class="s1">'?'</span><span class="p">,</span><span class="s1">':'</span><span class="p">,</span><span class="s1">'.'</span><span class="p">,</span>
+<span class="s1">'</span><span class="se">'</span><span class="s1">'</span><span class="p">,</span> <span class="s1">'</span><span class="se">&quot;</span><span class="s1">'</span>
+<span class="p">]</span></p>
+<p><span class="c1"># 状态编码</span>
+<span class="n">keywords_size</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">keywords</span><span class="p">)</span>
+<span class="n">symbols_size</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">symbols</span><span class="p">)</span>
+<span class="n">is_variable</span> <span class="o">=</span> <span class="n">keywords_size</span> <span class="o">+</span> <span class="n">symbols_size</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="n">is_constant</span> <span class="o">=</span> <span class="n">is_variable</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="n">illegal_word</span> <span class="o">=</span> <span class="n">is_constant</span> <span class="o">+</span> <span class="mi">1</span></p>
+<p><span class="k">def</span><span class="w"> </span><span class="nf">process_irrelevant_words</span><span class="p">(</span><span class="n">sourcefile</span><span class="p">):</span>
+<span class="n">sourcefiletext</span> <span class="o">=</span> <span class="n">sourcefile</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+<span class="n">sourcefiletext</span> <span class="o">=</span> <span class="n">sourcefiletext</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="s2">&quot; &quot;</span><span class="p">)</span>
+<span class="n">wordsDict</span> <span class="o">=</span> <span class="n">sourcefiletext</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">)</span>
+<span class="k">return</span> <span class="n">wordsDict</span></p>
+<p><span class="k">def</span><span class="w"> </span><span class="nf">classification_words</span><span class="p">(</span><span class="n">wordsDict</span><span class="p">):</span>
+<span class="n">result</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">wordsDict</span><span class="p">:</span>
+<span class="k">if</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">keywords</span><span class="p">:</span>
+<span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">standardize</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="n">keywords</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">word</span><span class="p">)))</span>
+<span class="k">elif</span> <span class="n">word</span> <span class="ow">in</span> <span class="n">symbols</span><span class="p">:</span>
+<span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">standardize</span><span class="p">(</span><span class="n">word</span><span class="p">,</span> <span class="n">keywords_size</span> <span class="o">+</span> <span class="n">symbols</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">word</span><span class="p">)))</span>
+<span class="k">else</span><span class="p">:</span>
+<span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">keywords</span><span class="p">:</span>
+<span class="k">while</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">word</span><span class="p">:</span>
+<span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">standardize</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">keywords</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">key</span><span class="p">)))</span>
+<span class="n">word</span> <span class="o">=</span> <span class="n">word</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span></p>
+<pre><code>        &lt;span class=&quot;k&quot;&gt;for&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;symbol&lt;/span&gt; &lt;span class=&quot;ow&quot;&gt;in&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;symbols&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt;
+            &lt;span class=&quot;k&quot;&gt;while&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;symbol&lt;/span&gt; &lt;span class=&quot;ow&quot;&gt;in&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;word&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt;
+                &lt;span class=&quot;n&quot;&gt;result&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;append&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;standardize&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;symbol&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;keywords_size&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;+&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;symbols&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;index&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;symbol&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)))&lt;/span&gt;
+                &lt;span class=&quot;n&quot;&gt;word&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;word&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;replace&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;symbol&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;s2&quot;&gt;&quot;&quot;&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;mi&quot;&gt;1&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;)&lt;/span&gt;
 
-# 文件路径
-dir = "test.in"
+        &lt;span class=&quot;k&quot;&gt;if&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;re&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;findall&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;re&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;compile&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;sa&quot;&gt;r&lt;/span&gt;&lt;span class=&quot;s1&quot;&gt;'[A-Za-z]'&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;re&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;S&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;),&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;word&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;):&lt;/span&gt;
+            &lt;span class=&quot;k&quot;&gt;if&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;word&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;[&lt;/span&gt;&lt;span class=&quot;mi&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;]&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;isdigit&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;():&lt;/span&gt;
+                &lt;span class=&quot;n&quot;&gt;result&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;append&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;standardize&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;word&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;illegal_word&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;))&lt;/span&gt;
+            &lt;span class=&quot;k&quot;&gt;else&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt;
+                &lt;span class=&quot;n&quot;&gt;result&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;append&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;standardize&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;word&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;is_variable&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;))&lt;/span&gt;
+        &lt;span class=&quot;k&quot;&gt;else&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt;
+            &lt;span class=&quot;k&quot;&gt;if&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;word&lt;/span&gt; &lt;span class=&quot;o&quot;&gt;!=&lt;/span&gt; &lt;span class=&quot;s1&quot;&gt;''&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;:&lt;/span&gt;
+                &lt;span class=&quot;n&quot;&gt;result&lt;/span&gt;&lt;span class=&quot;o&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;append&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;standardize&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;n&quot;&gt;word&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;,&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;is_constant&lt;/span&gt;&lt;span class=&quot;p&quot;&gt;))&lt;/span&gt;
 
-# 关键字
-keywords = [
-    'False', 'True',
-    'finally','class','return','def','global','yield','lambda',
-    'print','sum','int','str',
-    'isNone','and','not','with','as','or','except','in',
-    'continue','for','from','while','break',
-    'elif','if','else',
-    'pass','import','assert','except'
-]
-
-# 符号
-symbols = [
-    '+','-','*','/',
-    '&amp;','|','!','^',
-    '&gt;','&lt;','=',
-    '(',')','[',']','{','}',
-    ',','?',':','.',
-    '\'', '\"'
-]
-
-# 状态编码
-keywords_size = len(keywords)
-symbols_size = len(symbols)
-is_variable = keywords_size + symbols_size + 1
-is_constant = is_variable + 1
-illegal_word = is_constant + 1
-
-def process_irrelevant_words(sourcefile):
-    sourcefiletext = sourcefile.read()
-    sourcefiletext = sourcefiletext.replace("\n", " ")
-    wordsDict = sourcefiletext.split(" ")
-    return wordsDict
-
-def classification_words(wordsDict):
-    result = []
-    for word in wordsDict:
-        if word in keywords:
-            result.append(standardize(word, keywords.index(word)))
-        elif word in symbols:
-            result.append(standardize(word, keywords_size + symbols.index(word)))
-        else:
-            for key in keywords:
-                while key in word:
-                    result.append(standardize(key, keywords.index(key)))
-                    word = word.replace(key, "", 1)
-
-            for symbol in symbols:
-                while symbol in word:
-                    result.append(standardize(symbol, keywords_size + symbols.index(symbol)))
-                    word = word.replace(symbol, "", 1)
-
-            if re.findall(re.compile(r'[A-Za-z]',re.S),word):
-                if word[0].isdigit():
-                    result.append(standardize(word, illegal_word))
-                else:
-                    result.append(standardize(word, is_variable))
-            else:
-                if word != '':
-                    result.append(standardize(word, is_constant))
-
-    return result
-
-def standardize(letters, state):
-    if state &lt; keywords_size:
-        return "keyword:" + '(' + str(state) + ', ' + letters + ')'
-    elif state &lt; symbols_size + keywords_size:
-        return "symbol:" + '(' + str(state) + ', ' + letters + ')'
-    elif state == is_variable:
-        return "variable:" + '(' + str(state) + ', ' + letters + ')'
-    elif state == is_constant:
-        return "constant:" + '(' + str(state) + ', ' + letters + ')'
-    else:
-        return letters + " is an illegal token!" 
-
-def print_result(res):
-    for el in res:
-        print(el)
-
-def main():
-    with open(dir) as file:
-        wd = process_irrelevant_words(file)
-        res = classification_words(wd)
-        print_result(res)
-
-if __name__ == '__main__':
-    main()
+&lt;span class=&quot;k&quot;&gt;return&lt;/span&gt; &lt;span class=&quot;n&quot;&gt;result&lt;/span&gt;
 </code></pre>
+<p><span class="k">def</span><span class="w"> </span><span class="nf">standardize</span><span class="p">(</span><span class="n">letters</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
+<span class="k">if</span> <span class="n">state</span> <span class="o">&lt;</span> <span class="n">keywords_size</span><span class="p">:</span>
+<span class="k">return</span> <span class="s2">&quot;keyword:&quot;</span> <span class="o">+</span> <span class="s1">'('</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">state</span><span class="p">)</span> <span class="o">+</span> <span class="s1">', '</span> <span class="o">+</span> <span class="n">letters</span> <span class="o">+</span> <span class="s1">')'</span>
+<span class="k">elif</span> <span class="n">state</span> <span class="o">&lt;</span> <span class="n">symbols_size</span> <span class="o">+</span> <span class="n">keywords_size</span><span class="p">:</span>
+<span class="k">return</span> <span class="s2">&quot;symbol:&quot;</span> <span class="o">+</span> <span class="s1">'('</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">state</span><span class="p">)</span> <span class="o">+</span> <span class="s1">', '</span> <span class="o">+</span> <span class="n">letters</span> <span class="o">+</span> <span class="s1">')'</span>
+<span class="k">elif</span> <span class="n">state</span> <span class="o">==</span> <span class="n">is_variable</span><span class="p">:</span>
+<span class="k">return</span> <span class="s2">&quot;variable:&quot;</span> <span class="o">+</span> <span class="s1">'('</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">state</span><span class="p">)</span> <span class="o">+</span> <span class="s1">', '</span> <span class="o">+</span> <span class="n">letters</span> <span class="o">+</span> <span class="s1">')'</span>
+<span class="k">elif</span> <span class="n">state</span> <span class="o">==</span> <span class="n">is_constant</span><span class="p">:</span>
+<span class="k">return</span> <span class="s2">&quot;constant:&quot;</span> <span class="o">+</span> <span class="s1">'('</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">state</span><span class="p">)</span> <span class="o">+</span> <span class="s1">', '</span> <span class="o">+</span> <span class="n">letters</span> <span class="o">+</span> <span class="s1">')'</span>
+<span class="k">else</span><span class="p">:</span>
+<span class="k">return</span> <span class="n">letters</span> <span class="o">+</span> <span class="s2">&quot; is an illegal token!&quot;</span></p>
+<p><span class="k">def</span><span class="w"> </span><span class="nf">print_result</span><span class="p">(</span><span class="n">res</span><span class="p">):</span>
+<span class="k">for</span> <span class="n">el</span> <span class="ow">in</span> <span class="n">res</span><span class="p">:</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">el</span><span class="p">)</span></p>
+<p><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="nb">dir</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+<span class="n">wd</span> <span class="o">=</span> <span class="n">process_irrelevant_words</span><span class="p">(</span><span class="n">file</span><span class="p">)</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">classification_words</span><span class="p">(</span><span class="n">wd</span><span class="p">)</span>
+<span class="n">print_result</span><span class="p">(</span><span class="n">res</span><span class="p">)</span></p>
+<p><span class="k">if</span> <span class="vm"><strong>name</strong></span> <span class="o">==</span> <span class="s1">'<strong>main</strong>'</span><span class="p">:</span>
+<span class="n">main</span><span class="p">()</span>
+</pre></div></p>
 <ol start="3">
 <li>测试结果
 测试样例</li>
 </ol>
-<pre><code class="language-python ">1abcd
-import
-for i in abcde
-print(x)
-if:
-elif:
-else
-(a &gt; b) ? a = b : b = a
-</code></pre>
+<div class="highlight"><pre><span></span><span class="mi">1</span><span class="n">abcd</span>
+<span class="kn">import</span>
+<span class="nn">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">abcde</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="k">if</span><span class="p">:</span>
+<span class="k">elif</span><span class="p">:</span>
+<span class="k">else</span>
+<span class="p">(</span><span class="n">a</span> <span class="o">&gt;</span> <span class="n">b</span><span class="p">)</span> <span class="err">?</span> <span class="n">a</span> <span class="o">=</span> <span class="n">b</span> <span class="p">:</span> <span class="n">b</span> <span class="o">=</span> <span class="n">a</span>
+</pre></div>
 <p>测试结果</p>
 <pre><code class="">1abcd is an illegal token!
 variable:(56, abcde)
